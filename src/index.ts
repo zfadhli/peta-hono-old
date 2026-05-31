@@ -6,6 +6,7 @@ export type { HtmlContext, ScalarUIOptions } from "./scalar.ts";
 export { serveScalarUI } from "./scalar.ts";
 export { registerAdapter, SpecContext, toOpenAPISchema } from "./schemas.ts";
 export { buildOpenAPISpec, getOpenAPISpec } from "./spec.ts";
+export { validate } from "./validate.ts";
 export type {
 	Infer,
 	InfoObject,
