@@ -3,6 +3,7 @@ import { type } from "arktype";
 import { Hono } from "hono";
 import { init } from "../src/adapters/arktype.ts";
 import { honoScanner } from "../src/hono-scanner.ts";
+import { loadRoutes } from "../src/index.ts";
 import {
 	defineRoute,
 	getRouteMeta,
@@ -757,6 +758,25 @@ describe("honoScanner", () => {
 		expect(honoScanner.scan({})).toEqual([]);
 		expect(honoScanner.scan(null)).toEqual([]);
 		expect(honoScanner.scan(undefined)).toEqual([]);
+	});
+});
+
+// ---------------------------------------------------------------------------
+// loader.ts
+// ---------------------------------------------------------------------------
+describe("loadRoutes", () => {
+	it("loads and mounts route modules", async () => {
+		const app = new Hono();
+		await loadRoutes(app, "test/fixtures/routes");
+		const spec = getOpenAPISpec(app, { title: "T", version: "1.0.0" });
+		expect(spec.paths!["/test"]?.get?.summary).toBe("Test route");
+	});
+
+	it("does not crash on invalid directories", async () => {
+		const app = new Hono();
+		await loadRoutes(app, "test/fixtures/empty");
+		const spec = getOpenAPISpec(app, { title: "T", version: "1.0.0" });
+		expect(spec.paths).toEqual({});
 	});
 });
 

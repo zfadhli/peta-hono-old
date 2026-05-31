@@ -8,6 +8,7 @@ Define routes once with Standard Schema types (ArkType, Zod, Valibot) — get an
 
 - **Standard Schema first** — works with any Standard Schema library (ArkType built-in)
 - **Auto-validation** — schemas from `defineRoute()` generate runtime validators. Invalid requests return `{ error: 'Validation failed', issues }` with status 400 before the handler runs.
+- **Auto-load routes** — `loadRoutes()` discovers and mounts route modules from the filesystem
 - **Shorthand responses** — `200: Pet` instead of `200: { description, content: { 'application/json': { schema: Pet } } }`
 - **Status code autocomplete** — `StatusCode` type provides autocomplete for `200`, `201`, `400`, `404`, `500`, etc.
 - **OpenAPI 3.1** — full JSON Schema 2020-12 compatibility
@@ -45,7 +46,7 @@ app.get('/pets/:id', defineRoute({
 app.get('/pets', defineRoute({
   summary: 'List all pets',
   query: type({ limit: 'string', offset: 'string' }),
-  responses: { 200: type({ items: Pet }) },
+  responses: { 200: type({ items: type({ id: 'number', name: 'string', species: 'string' }) }) },
   handler: (c) => c.json([{ id: 1, name: 'Fido', species: 'dog' }]),
 }))
 
@@ -136,6 +137,28 @@ serveScalarUI({
 ```
 
 Uses the `<scalar-api-reference>` web component. The CDN URL is configurable for pinning versions or self-hosting.
+
+### `loadRoutes(app, dir)`
+
+Discovers and mounts route modules from a directory. Each subdirectory with an `index.ts` exporting a Hono instance (default export) is mounted at `/${name}`.
+
+```ts
+import { loadRoutes } from 'peta-hono'
+
+await loadRoutes(app, './routes')
+```
+
+Convention:
+
+```
+routes/
+  pets/
+    index.ts    → export default new Hono()   → mounted at /pets
+  species/
+    index.ts    → export default new Hono()   → mounted at /species
+```
+
+Also accepts factory functions (`export function routes()`: Hono). Errors in individual route files are logged via `console.warn` — a bad route doesn't crash the app.
 
 ### `SpecContext`
 
@@ -245,7 +268,7 @@ if (ctx.warnings.length > 0) {
 
 ```bash
 bun run build    # tsdown → dist/index.mjs + dist/index.d.mts
-bun run test     # 75 tests
+bun run test     # 77 tests
 ```
 
 ## License
