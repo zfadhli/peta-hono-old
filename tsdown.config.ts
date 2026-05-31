@@ -6,7 +6,6 @@ export default defineConfig({
   target: 'esnext',
   dts: true,
   clean: true,
-  ext: 'js',
   deps: {
     neverBundle: ['hono', 'hono/validator'],
   },

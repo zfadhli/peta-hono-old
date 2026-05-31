@@ -3,6 +3,7 @@ export interface ScalarUIOptions {
   title?: string
   theme?: string
   showSidebar?: boolean
+  cdnUrl?: string
 }
 
 export interface HtmlContext {
@@ -23,6 +24,7 @@ function generateScalarHTML(options: ScalarUIOptions): string {
   const title = options.title ?? 'API Reference'
   const theme = options.theme ?? 'purple'
   const showSidebar = options.showSidebar ?? true
+  const cdnUrl = options.cdnUrl ?? 'https://cdn.jsdelivr.net/npm/@scalar/api-reference'
 
   return `<!doctype html>
 <html lang="en">
@@ -36,7 +38,7 @@ function generateScalarHTML(options: ScalarUIOptions): string {
   </style>
 </head>
 <body>
-  <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference" crossorigin></script>
+  <script src="${escapeHtml(cdnUrl)}" crossorigin></script>
   <scalar-api-reference
     url="${specUrl}"
     theme="${theme}"
