@@ -1,0 +1,47 @@
+import { readdirSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { Hono } from "hono";
+
+/**
+ * Load routes from a directory where each subdirectory contains an index.ts
+ * that exports a Hono app (default export) or a function that returns one.
+ *
+ * Convention:
+ *   routes/
+ *     pets/
+ *       index.ts    → export default new Hono()  or  export function routes()
+ *     species/
+ *       index.ts    → export default new Hono()  or  export function routes()
+ *
+ * Each sub-router is mounted at `/${subdirectoryName}`.
+ */
+export async function loadRoutes(app: Hono, dir: string): Promise<void> {
+	const resolvedDir = resolve(dir);
+	const entries = readdirSync(resolvedDir);
+
+	for (const entry of entries) {
+		const fullPath = join(resolvedDir, entry);
+		if (!statSync(fullPath).isDirectory()) continue;
+
+		try {
+			const mod = await import(join(fullPath, "index.ts"));
+			const router: unknown =
+				mod.default ?? mod.routes ?? mod.router;
+
+			if (router instanceof Hono) {
+				app.route(`/${entry}`, router);
+			} else if (typeof router === "function") {
+				const result = router();
+				if (result instanceof Hono) {
+					app.route(`/${entry}`, result);
+				}
+			}
+		} catch (err) {
+			console.warn(
+				`[peta-hono] could not load routes from "${entry}": ${
+					err instanceof Error ? err.message : err
+				}`,
+			);
+		}
+	}
+}

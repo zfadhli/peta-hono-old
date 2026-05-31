@@ -1,16 +1,13 @@
 import { Hono } from "hono";
 import { cors } from "hono/cors";
-import { getOpenAPISpec, serveScalarUI } from "../../src/index.ts";
-import { createPetsRouter } from "./routes/pets/index.ts";
-import { createSpeciesRouter } from "./routes/species/index.ts";
+import { getOpenAPISpec, loadRoutes, serveScalarUI } from "../../src/index.ts";
 
 const app = new Hono();
 
 app.use("*", cors());
 
-// Mount sub-routers
-app.route("/pets", createPetsRouter());
-app.route("/species", createSpeciesRouter());
+// Auto-load routes from ./routes directory
+await loadRoutes(app, new URL("./routes", import.meta.url).pathname);
 
 // Health check (not in OpenAPI docs — no defineRoute)
 app.get("/health", (c) => c.json({ status: "ok" }));

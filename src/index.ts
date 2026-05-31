@@ -1,3 +1,4 @@
+export { loadRoutes } from "./loader.ts";
 export { init as registerArkType } from "./adapters/arktype.ts";
 export { honoScanner } from "./hono-scanner.ts";
 export type { ValidationErrorHandler } from "./route.ts";
