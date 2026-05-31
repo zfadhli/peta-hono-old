@@ -54,7 +54,7 @@ app.post(
 			const body = await c.req.json();
 			if (!body?.name) return c.json({ error: "name is required" }, 400);
 			const pet = { id: nextId++, name: body.name, species: body.species };
-			pets.push(pet as any);
+			pets.push(pet as (typeof pets)[number]);
 			return c.json(pet, 201);
 		},
 	}),

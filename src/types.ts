@@ -21,14 +21,16 @@ export type SchemaAdapter = (
 ) => SchemaObject | undefined | null;
 
 /** Extract the output type from any Standard Schema */
+type Unwrap<T> = T extends Promise<infer U> ? U : T;
+
 export type Infer<T> = T extends {
 	"~standard": {
-		validate: (
-			value: unknown,
-		) => { value?: infer O } | Promise<{ value?: infer O }>;
+		validate: (...args: any[]) => infer R;
 	};
 }
-	? O
+	? Unwrap<R> extends { value?: infer O }
+		? O
+		: never
 	: never;
 
 export interface InfoObject {
