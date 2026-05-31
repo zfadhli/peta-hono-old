@@ -1,0 +1,19 @@
+{
+  "name": "peta-hono",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "hono": "^4.7.0",
+    "arktype": "^2.1.0"
+  },
+  "scripts": {
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

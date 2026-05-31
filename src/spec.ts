@@ -1,0 +1,245 @@
+import type {
+  OpenAPIObject,
+  InfoObject,
+  PathsObject,
+  PathItemObject,
+  OperationObject,
+  ParameterObject,
+  ResponsesObject,
+  SchemaObject,
+  RouteEntry,
+  RouteScanner,
+} from './types.ts'
+import { SpecContext, isStandardSchema } from './schemas.ts'
+import { honoScanner } from './hono-scanner.ts'
+
+// ---------------------------------------------------------------------------
+// Status code → default description map
+// ---------------------------------------------------------------------------
+const STATUS_DESCRIPTIONS = {
+  '200': 'OK',
+  '201': 'Created',
+  '202': 'Accepted',
+  '204': 'No Content',
+  '301': 'Moved Permanently',
+  '304': 'Not Modified',
+  '400': 'Bad Request',
+  '401': 'Unauthorized',
+  '403': 'Forbidden',
+  '404': 'Not Found',
+  '405': 'Method Not Allowed',
+  '409': 'Conflict',
+  '422': 'Unprocessable Entity',
+  '429': 'Too Many Requests',
+  '500': 'Internal Server Error',
+  '502': 'Bad Gateway',
+  '503': 'Service Unavailable',
+} as const satisfies Record<string, string>
+
+// ---------------------------------------------------------------------------
+// Response normalization
+// ---------------------------------------------------------------------------
+function normalizeResponse(
+  status: string,
+  value: unknown,
+): { description: string; content?: Record<string, { schema: unknown }> } {
+  if (typeof value === 'string') {
+    return { description: value }
+  }
+  if (isStandardSchema(value)) {
+    return {
+      description: (STATUS_DESCRIPTIONS as Record<string, string | undefined>)[status] ?? status,
+      content: { 'application/json': { schema: value } },
+    }
+  }
+  const obj = value as Record<string, unknown>
+  return {
+    description: (obj.description as string) ?? (STATUS_DESCRIPTIONS as Record<string, string | undefined>)[status] ?? status,
+    ...(obj.content ? { content: obj.content as Record<string, { schema: unknown }> } : {}),
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Request body normalization
+// ---------------------------------------------------------------------------
+function normalizeRequestBody(
+  value: unknown,
+): { description?: string; required?: boolean; content: Record<string, { schema: unknown }> } | undefined {
+  if (value === null || value === undefined) return undefined
+  if (isStandardSchema(value)) {
+    return {
+      required: true,
+      content: { 'application/json': { schema: value } },
+    }
+  }
+  return value as { description?: string; required?: boolean; content: Record<string, { schema: unknown }> }
+}
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+function parsePathParams(path: string): string[] {
+  const params: string[] = []
+  const regex = /:(\w+)/g
+  let match: RegExpExecArray | null
+  while ((match = regex.exec(path)) !== null) {
+    params.push(match[1]!)
+  }
+  return params
+}
+
+function extractProperties(
+  schema: SchemaObject,
+): Array<{ name: string; schema: SchemaObject; required: boolean }> {
+  const props = schema.properties as Record<string, unknown> | undefined
+  if (!props) return []
+
+  const requiredSet = new Set<string>(
+    Array.isArray(schema.required) ? (schema.required as string[]) : [],
+  )
+
+  return Object.entries(props).map(([name, propSchema]) => ({
+    name,
+    schema: propSchema as SchemaObject,
+    required: requiredSet.has(name),
+  }))
+}
+
+function autoOperationId(method: string, path: string): string {
+  const cleanPath = path
+    .replace(/\{|\}/g, '')
+    .replace(/:\w+/g, (m) => `By${m[1]!.toUpperCase() + m.slice(2)}`)
+    .replace(/\/+/g, '/')
+    .replace(/^\//, '')
+  const segments = cleanPath.split('/').filter(Boolean)
+  return method.toLowerCase() + segments.map((s) => s[0]!.toUpperCase() + s.slice(1)).join('')
+}
+
+function autoTags(path: string): string[] {
+  const segment = path.replace(/^\//, '').split('/').filter(Boolean)[0]
+  if (!segment || segment.startsWith(':')) return []
+  return [segment]
+}
+
+// ---------------------------------------------------------------------------
+// Spec builder
+// ---------------------------------------------------------------------------
+export function buildOpenAPISpec(
+  routes: RouteEntry[],
+  info: InfoObject,
+  context?: SpecContext,
+): OpenAPIObject {
+  const ctx = context ?? new SpecContext()
+  const s = (schema: unknown) => ctx.toOpenAPISchema(schema)
+  const paths: PathsObject = {}
+
+  for (const { path, method, config } of routes) {
+    const pathItem = paths[path] ??= {}
+
+    const parameters: ParameterObject[] = []
+
+    const pathParams = parsePathParams(path)
+    if (pathParams.length > 0 && config.params) {
+      const paramsSchema = s(config.params)
+      const paramDefs = extractProperties(paramsSchema)
+      for (const param of pathParams) {
+        const def = paramDefs.find((p) => p.name === param)
+        parameters.push({
+          name: param,
+          in: 'path',
+          required: true,
+          schema: def?.schema ?? { type: 'string' },
+        })
+      }
+    }
+
+    if (config.query) {
+      const querySchema = s(config.query)
+      for (const param of extractProperties(querySchema)) {
+        parameters.push({
+          name: param.name,
+          in: 'query',
+          required: param.required,
+          schema: param.schema,
+        })
+      }
+    }
+
+    if (config.headers) {
+      const headersSchema = s(config.headers)
+      for (const param of extractProperties(headersSchema)) {
+        parameters.push({
+          name: param.name,
+          in: 'header',
+          required: param.required,
+          schema: param.schema,
+        })
+      }
+    }
+
+    const operation: OperationObject = {
+      operationId: config.operationId ?? autoOperationId(method, path),
+    }
+    if (config.summary) operation.summary = config.summary
+    if (config.description) operation.description = config.description
+    if (config.tags) operation.tags = config.tags
+    else operation.tags = autoTags(path)
+    if (parameters.length > 0) operation.parameters = parameters
+
+    if (config.requestBody) {
+      const normalized = normalizeRequestBody(config.requestBody)
+      if (normalized) {
+        const content: Record<string, { schema: SchemaObject }> = {}
+        for (const [mediaType, { schema }] of Object.entries(normalized.content)) {
+          content[mediaType] = { schema: s(schema) }
+        }
+        operation.requestBody = {
+          description: normalized.description,
+          required: normalized.required,
+          content,
+        }
+      }
+    }
+
+    const responses: ResponsesObject = {}
+    for (const [status, rawResponse] of Object.entries(config.responses)) {
+      const normalized = normalizeResponse(status, rawResponse)
+      const resp: { description: string; content?: Record<string, { schema: SchemaObject }> } = {
+        description: normalized.description,
+      }
+      if (normalized.content) {
+        const content: Record<string, { schema: SchemaObject }> = {}
+        for (const [mediaType, { schema }] of Object.entries(normalized.content)) {
+          content[mediaType] = { schema: s(schema) }
+        }
+        resp.content = content
+      }
+      responses[status] = resp
+    }
+    operation.responses = responses
+
+    const methodLower = method.toLowerCase()
+    const validMethods = ['get', 'post', 'put', 'delete', 'patch'] as const satisfies readonly (keyof PathItemObject)[]
+    const key = validMethods.includes(methodLower as typeof validMethods[number])
+      ? (methodLower as typeof validMethods[number])
+      : undefined
+    if (key) {
+      pathItem[key] = operation
+    }
+  }
+
+  return {
+    openapi: '3.1.0',
+    info,
+    paths,
+  }
+}
+
+export function getOpenAPISpec(
+  app: unknown,
+  info: InfoObject,
+  scanner: RouteScanner = honoScanner,
+  context?: SpecContext,
+): OpenAPIObject {
+  return buildOpenAPISpec(scanner.scan(app), info, context)
+}
