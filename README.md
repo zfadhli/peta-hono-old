@@ -54,7 +54,7 @@ app.post('/pets', defineRoute({
   requestBody: type({ name: 'string>0', species: "'cat'|'dog'" }),
   responses: { 201: Pet, 400: 'Invalid input' },
   handler: async (c) => {
-    const body = await c.req.json()  // validated before the handler runs
+    const body = await c.req.json() as typeof Pet.infer  // typed body
     return c.json(body, 201)
   },
 }))
@@ -96,19 +96,20 @@ Standard Schema values in `requestBody`, `query`, `params`, `headers` generate H
 
 The handler's `c` parameter is inferred as Hono's `Context` — no `any` needed. Read validated data via `await c.req.json()` (body), `c.req.query()` (query), `c.req.param()` (params).
 
-Use `Infer` to extract the output type from a Standard Schema for typed casts:
+For typed access, use the schema's built-in type extractor:
 
 ```ts
-import type { Infer } from 'peta-hono'
+import { type } from 'arktype'
 
 const Pet = type({ name: 'string>0', species: "'cat'|'dog'" })
-// Infer<typeof Pet> = { name: string; species: 'cat' | 'dog' }
 
 handler: async (c) => {
-  const body = await c.req.json() as Infer<typeof Pet>
-  // body.name, body.species are typed
+  const body = await c.req.json() as typeof Pet.infer
+  // body.name: string, body.species: 'cat' | 'dog'
 }
 ```
+
+ArkType provides `typeof schema.infer` natively. For other vendors (Zod, Valibot), use peta-hono's `Infer<T>` type helper.
 
 ### `getOpenAPISpec(app, info, scanner?, context?)`
 
@@ -164,17 +165,20 @@ Default returns `{ error: 'Validation failed', issues }` with status 400. The ha
 
 ### `Infer<T>`
 
-Extracts the output type from a Standard Schema — useful for typing `c.req.json()` results.
+Extracts the output type from a Standard Schema — useful for typing `c.req.json()` results with non-ArkType vendors.
 
 ```ts
 import type { Infer } from 'peta-hono'
+import { z } from 'zod'
 
-const Pet = type({ name: 'string>0', species: "'cat'|'dog'" })
+const Pet = z.object({ name: z.string(), species: z.string() })
 body = await c.req.json() as Infer<typeof Pet>
-// body: { name: string; species: 'cat' | 'dog' }
+// body: { name: string; species: string }
 ```
 
-Works with both sync and async `validate` methods (ArkType, Zod, Valibot).
+Works with both sync and async `validate` methods.
+
+For ArkType schemas, use the built-in `typeof schema.infer` instead (it handles ArkType's intersection types correctly).
 
 ### `StatusCode`
 
