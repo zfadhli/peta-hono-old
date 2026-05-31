@@ -1,6 +1,6 @@
 import { type } from "arktype";
 import { Hono } from "hono";
-import { defineRoute, getOpenAPISpec, serveScalarUI, validate } from "../src/index.ts";
+import { defineRoute, getOpenAPISpec, serveScalarUI } from "../src/index.ts";
 
 const app = new Hono();
 
@@ -44,18 +44,14 @@ app.get(
 	}),
 );
 
-const validateCreatePet = validate("json", CreatePet);
-const validateUpdatePet = validate("json", UpdatePet);
-
 app.post(
 	"/pets",
-	validateCreatePet,
 	defineRoute({
 		summary: "Create a pet",
 		requestBody: CreatePet,
 		responses: { 201: Pet, 400: "Invalid input" },
-		handler: (c) => {
-			const body = c.req.valid("json") as typeof CreatePet.infer;
+		handler: async (c) => {
+			const body = await c.req.json() as typeof CreatePet.infer;
 			if (!body?.name) return c.json({ error: "name is required" }, 400);
 			const pet = { id: nextId++, name: body.name, species: body.species };
 			pets.push(pet as (typeof pets)[number]);
@@ -79,16 +75,15 @@ app.get(
 
 app.patch(
 	"/pets/:id",
-	validateUpdatePet,
 	defineRoute({
 		summary: "Update a pet",
 		params: type({ id: "string" }),
 		requestBody: UpdatePet,
 		responses: { 200: Pet, 404: "Not found" },
-		handler: (c) => {
+		handler: async (c) => {
 			const pet = pets.find((p) => p.id === Number(c.req.param("id")));
 			if (!pet) return c.json({ error: "not found" }, 404);
-			const body = c.req.valid("json") as typeof UpdatePet.infer;
+			const body = await c.req.json() as typeof UpdatePet.infer;
 			if (body?.name) pet.name = body.name;
 			if (body?.species) pet.species = body.species;
 			return c.json(pet);

@@ -2,7 +2,7 @@ import { type } from "arktype";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
-import { defineRoute, getOpenAPISpec, serveScalarUI, validate } from "../src/index.ts";
+import { defineRoute, getOpenAPISpec, serveScalarUI } from "../src/index.ts";
 
 const app = new Hono();
 
@@ -39,18 +39,14 @@ const todos: Array<{
 
 const NotFound = { 404: ErrorResponse };
 
-const validateCreateTodo = validate("json", CreateTodo);
-const validateUpdateTodo = validate("json", UpdateTodo);
-
 app.post(
 	"/todos",
-	validateCreateTodo,
 	defineRoute({
 		summary: "Create a todo",
 		requestBody: CreateTodo,
 		responses: { 201: Todo, 400: ErrorResponse },
-		handler: (c) => {
-			const body = c.req.valid("json") as typeof CreateTodo.infer;
+		handler: async (c) => {
+			const body = await c.req.json() as typeof CreateTodo.infer;
 			if (!body?.title?.trim())
 				return c.json({ error: "title is required" }, 400);
 			const todo = {
@@ -102,16 +98,15 @@ app.get(
 
 app.patch(
 	"/todos/:id",
-	validateUpdateTodo,
 	defineRoute({
 		summary: "Update a todo",
 		params: type({ id: "string" }),
 		requestBody: UpdateTodo,
 		responses: { 200: Todo, ...NotFound },
-		handler: (c) => {
+		handler: async (c) => {
 			const todo = todos.find((t) => t.id === Number(c.req.param("id")));
 			if (!todo) return c.json({ error: "not found" }, 404);
-			const body = c.req.valid("json") as typeof UpdateTodo.infer;
+			const body = await c.req.json() as typeof UpdateTodo.infer;
 			if (body?.title?.trim()) todo.title = body.title.trim();
 			if (body?.completed !== undefined) todo.completed = body.completed;
 			return c.json(todo);
