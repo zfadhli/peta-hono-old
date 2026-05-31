@@ -1,7 +1,6 @@
-import { beforeAll, describe, expect, it } from "bun:test";
+import { describe, expect, it } from "bun:test";
 import { type } from "arktype";
 import { Hono } from "hono";
-import { init } from "../src/adapters/arktype.ts";
 import { honoScanner } from "../src/hono-scanner.ts";
 import { loadRoutes } from "../src/index.ts";
 import {
@@ -10,18 +9,8 @@ import {
 	setOnValidationError,
 } from "../src/route.ts";
 import { serveScalarUI } from "../src/scalar.ts";
-import {
-	isStandardSchema,
-	registerAdapter,
-	SpecContext,
-	toOpenAPISchema,
-} from "../src/schemas.ts";
 import { buildOpenAPISpec, getOpenAPISpec } from "../src/spec.ts";
 import type { RouteScanner } from "../src/types.ts";
-
-beforeAll(() => {
-	init();
-});
 
 // ---------------------------------------------------------------------------
 // route.ts
@@ -88,317 +77,6 @@ describe("defineRoute", () => {
 		expect(meta!.tags).toEqual(["pets"]);
 		expect((meta!.requestBody as any)?.required).toBe(true);
 		expect((meta!.responses["400"] as any)?.description).toBe("Bad request");
-	});
-});
-
-// ---------------------------------------------------------------------------
-// schemas.ts
-// ---------------------------------------------------------------------------
-describe("toOpenAPISchema", () => {
-	it("converts ArkType object schema", () => {
-		const schema = type({ name: "string", age: "number" });
-		const result = toOpenAPISchema(schema);
-
-		expect(result.type).toBe("object");
-		expect(result.properties).toBeDefined();
-		expect((result.properties as any).name.type).toBe("string");
-		expect((result.properties as any).age.type).toBe("number");
-		expect(result.required).toContain("name");
-		expect(result.required).toContain("age");
-	});
-
-	it("converts ArkType string schema", () => {
-		const schema = type("string");
-		const result = toOpenAPISchema(schema);
-
-		expect(result.type).toBe("string");
-	});
-
-	it("converts ArkType union schema", () => {
-		const schema = type("'cat'|'dog'");
-		const result = toOpenAPISchema(schema);
-
-		expect(result.enum).toBeDefined();
-		expect(result.enum).toContain("cat");
-		expect(result.enum).toContain("dog");
-	});
-
-	it("passes through plain JSON Schema objects", () => {
-		const schema = { type: "object", properties: { x: { type: "string" } } };
-		const result = toOpenAPISchema(schema);
-
-		expect(result).toBe(schema);
-	});
-
-	it("returns empty object for null", () => {
-		expect(toOpenAPISchema(null)).toEqual({});
-	});
-
-	it("returns empty object for undefined", () => {
-		expect(toOpenAPISchema(undefined)).toEqual({});
-	});
-
-	it("handles unknown schema types gracefully", () => {
-		const result = toOpenAPISchema(42);
-		expect(result).toEqual({});
-	});
-
-	it("allows registering custom adapter", () => {
-		registerAdapter("test-vendor", (schema: unknown) => {
-			const s = schema as Record<string, unknown>;
-			if (s.description)
-				return { type: "string", description: s.description as string };
-			return undefined;
-		});
-
-		const fakeSchema = {
-			"~standard": { vendor: "test-vendor", validate: () => ({ value: "" }) },
-			description: "from custom adapter",
-		};
-		const result = toOpenAPISchema(fakeSchema);
-
-		expect(result).toEqual({
-			type: "string",
-			description: "from custom adapter",
-		});
-	});
-});
-
-// ---------------------------------------------------------------------------
-// isStandardSchema
-// ---------------------------------------------------------------------------
-describe("isStandardSchema", () => {
-	it("returns true for ArkType schemas", () => {
-		expect(isStandardSchema(type({ name: "string" }))).toBe(true);
-		expect(isStandardSchema(type("string"))).toBe(true);
-	});
-
-	it("returns true for objects with ~standard.vendor", () => {
-		const valid = {
-			"~standard": { vendor: "anything", validate: () => ({ value: "" }) },
-		};
-		expect(isStandardSchema(valid)).toBe(true);
-	});
-
-	it("returns false for null and undefined", () => {
-		expect(isStandardSchema(null)).toBe(false);
-		expect(isStandardSchema(undefined)).toBe(false);
-	});
-
-	it("returns false for primitives", () => {
-		expect(isStandardSchema("string")).toBe(false);
-		expect(isStandardSchema(42)).toBe(false);
-		expect(isStandardSchema(true)).toBe(false);
-	});
-
-	it("returns false for objects without ~standard", () => {
-		expect(isStandardSchema({})).toBe(false);
-		expect(isStandardSchema({ type: "object" })).toBe(false);
-	});
-
-	it("returns false for objects without vendor string", () => {
-		const noVendor = { "~standard": { validate: () => ({ value: "" }) } };
-		expect(isStandardSchema(noVendor)).toBe(false);
-	});
-});
-
-// ---------------------------------------------------------------------------
-// SpecContext
-// ---------------------------------------------------------------------------
-describe("SpecContext", () => {
-	it("clones default adapters on construction", () => {
-		const ctx = new SpecContext();
-		expect(ctx.toOpenAPISchema(type({ name: "string" })).type).toBe("object");
-	});
-
-	it("isolates adapter registrations from other contexts", () => {
-		const ctx1 = new SpecContext();
-		const ctx2 = new SpecContext();
-
-		const adapter = () => ({ type: "string", description: "from ctx1" });
-		ctx1.registerAdapter("custom", adapter);
-
-		const schema = {
-			"~standard": { vendor: "custom", validate: () => ({ value: "" }) },
-		};
-
-		expect(ctx1.toOpenAPISchema(schema)).toEqual({
-			type: "string",
-			description: "from ctx1",
-		});
-		// ctx2 should not have access to ctx1's adapter — schema treated as JSON Schema object
-		expect(ctx2.toOpenAPISchema(schema)).toBe(schema);
-	});
-
-	it("accepts explicit adapter map in constructor", () => {
-		const ctx = new SpecContext([["inline", () => ({ type: "number" })]]);
-		const schema = {
-			"~standard": { vendor: "inline", validate: () => ({ value: "" }) },
-		};
-		expect(ctx.toOpenAPISchema(schema)).toEqual({ type: "number" });
-	});
-
-	it("does not mutate defaultAdapters when registering", () => {
-		const ctx = new SpecContext();
-		ctx.registerAdapter("ephemeral", () => ({ type: "boolean" }));
-
-		const schema = {
-			"~standard": { vendor: "ephemeral", validate: () => ({ value: "" }) },
-		};
-
-		expect(ctx.toOpenAPISchema(schema)).toEqual({ type: "boolean" });
-		// Free function should NOT see the ephemeral adapter — schema passed through as-is
-		expect(toOpenAPISchema(schema)).toBe(schema);
-	});
-
-	it("can be passed to buildOpenAPISpec for isolation", () => {
-		const ctx = new SpecContext();
-		ctx.registerAdapter("custom-params", () => ({
-			type: "object",
-			properties: { id: { type: "string", description: "from ctx" } },
-			required: ["id"],
-		}));
-
-		const schema = {
-			"~standard": { vendor: "custom-params", validate: () => ({ value: "" }) },
-		};
-
-		const config = {
-			params: schema,
-			responses: { 200: { description: "OK" } },
-			handler: () => new Response(),
-		};
-
-		const spec = buildOpenAPISpec(
-			[{ path: "/test/:id", method: "get", config }],
-			{ title: "Test", version: "1.0.0" },
-			ctx,
-		);
-
-		const param = spec.paths!["/test/:id"]!.get!.parameters![0]!;
-		expect(param.name).toBe("id");
-		expect(param.schema.description).toBe("from ctx");
-	});
-
-	it("passing context through getOpenAPISpec", () => {
-		const ctx = new SpecContext();
-		ctx.registerAdapter("custom-resp", () => ({
-			type: "object",
-			properties: { result: { type: "string", description: "ctx" } },
-			required: ["result"],
-		}));
-
-		const schema = {
-			"~standard": { vendor: "custom-resp", validate: () => ({ value: "" }) },
-		};
-
-		const scanner: RouteScanner = {
-			scan: () => [
-				{
-					path: "/t",
-					method: "get",
-					config: {
-						responses: { 200: { content: { "application/json": { schema } } } },
-						handler: () => new Response(),
-					},
-				},
-			],
-		};
-
-		const spec = getOpenAPISpec(
-			null,
-			{ title: "Test", version: "1.0.0" },
-			scanner,
-			ctx,
-		);
-		const s = spec as any;
-		expect(
-			s.paths["/t"].get.responses["200"].content["application/json"].schema
-				.properties.result.description,
-		).toBe("ctx");
-	});
-
-	describe("warnings", () => {
-		it("is empty on clean conversion", () => {
-			const ctx = new SpecContext();
-			ctx.toOpenAPISchema(type({ name: "string" }));
-			expect(ctx.warnings).toEqual([]);
-		});
-
-		it("warns when no adapter registered for vendor", () => {
-			const ctx = new SpecContext();
-			ctx.toOpenAPISchema({
-				"~standard": {
-					vendor: "unknown-vendor",
-					validate: () => ({ value: "" }),
-				},
-			});
-			expect(ctx.warnings).toHaveLength(1);
-			expect(ctx.warnings[0]).toContain("unknown-vendor");
-		});
-
-		it("warns when adapter returns no schema", () => {
-			const ctx = new SpecContext();
-			ctx.registerAdapter("returns-nothing", () => undefined);
-			ctx.toOpenAPISchema({
-				"~standard": {
-					vendor: "returns-nothing",
-					validate: () => ({ value: "" }),
-				},
-			});
-			expect(ctx.warnings).toHaveLength(1);
-			expect(ctx.warnings[0]).toContain("returned no schema");
-		});
-
-		it("warns on non-object, non-schema value", () => {
-			const ctx = new SpecContext();
-			ctx.toOpenAPISchema(42);
-			expect(ctx.warnings).toHaveLength(1);
-			expect(ctx.warnings[0]).toContain("number");
-		});
-
-		it("warns when adapter throws", () => {
-			const ctx = new SpecContext();
-			ctx.registerAdapter("throws", () => {
-				throw new Error("boom");
-			});
-			ctx.toOpenAPISchema({
-				"~standard": { vendor: "throws", validate: () => ({ value: "" }) },
-			});
-			expect(ctx.warnings).toHaveLength(1);
-			expect(ctx.warnings[0]).toContain("boom");
-		});
-
-		it("does not warn for null or undefined", () => {
-			const ctx = new SpecContext();
-			ctx.toOpenAPISchema(null);
-			ctx.toOpenAPISchema(undefined);
-			expect(ctx.warnings).toEqual([]);
-		});
-
-		it("collects multiple warnings", () => {
-			const ctx = new SpecContext();
-			ctx.toOpenAPISchema(42);
-			ctx.toOpenAPISchema(true);
-			ctx.toOpenAPISchema("string");
-			expect(ctx.warnings).toHaveLength(3);
-		});
-
-		it("warnings are readable after buildOpenAPISpec", () => {
-			const ctx = new SpecContext();
-			const config = {
-				query: 42 as any,
-				responses: { 200: { description: "OK" } },
-				handler: () => new Response(),
-			};
-			buildOpenAPISpec(
-				[{ path: "/test", method: "get", config }],
-				{ title: "T", version: "1.0.0" },
-				ctx,
-			);
-			expect(ctx.warnings.length).toBeGreaterThan(0);
-			expect(ctx.warnings[0]).toContain("number");
-		});
 	});
 });
 
@@ -767,14 +445,14 @@ describe("honoScanner", () => {
 describe("loadRoutes", () => {
 	it("loads and mounts route modules", async () => {
 		const app = new Hono();
-		await loadRoutes(app, "test/fixtures/routes");
+		await loadRoutes(app, "examples/structured/routes");
 		const spec = getOpenAPISpec(app, { title: "T", version: "1.0.0" });
-		expect(spec.paths!["/test"]?.get?.summary).toBe("Test route");
+		expect(spec.paths!["/pets"]?.get?.summary).toBe("List all pets");
 	});
 
 	it("does not crash on invalid directories", async () => {
 		const app = new Hono();
-		await loadRoutes(app, "test/fixtures/empty");
+		await loadRoutes(app, "/tmp/non-existent");
 		const spec = getOpenAPISpec(app, { title: "T", version: "1.0.0" });
 		expect(spec.paths).toEqual({});
 	});

@@ -1,9 +1,12 @@
 import type { Context, MiddlewareHandler } from "hono";
 import { validator } from "hono/validator";
-import { isStandardSchema } from "./schemas.ts";
 import type { RouteConfig } from "./types.ts";
 
 const OPENAPI_META = Symbol("openapi-meta");
+
+function isArkType(schema: unknown): boolean {
+	return typeof schema === "function" && "toJsonSchema" in schema;
+}
 
 // ---------------------------------------------------------------------------
 // Validation error handler — customize the response on validation failure
@@ -32,16 +35,16 @@ function buildValidators(
 ): MiddlewareHandler[] {
 	const mw: MiddlewareHandler[] = [];
 
-	if (config.requestBody && isStandardSchema(config.requestBody)) {
+	if (config.requestBody && isArkType(config.requestBody)) {
 		mw.push(createValidator("json", config.requestBody));
 	}
-	if (config.query && isStandardSchema(config.query)) {
+	if (config.query && isArkType(config.query)) {
 		mw.push(createValidator("query", config.query));
 	}
-	if (config.params && isStandardSchema(config.params)) {
+	if (config.params && isArkType(config.params)) {
 		mw.push(createValidator("param", config.params));
 	}
-	if (config.headers && isStandardSchema(config.headers)) {
+	if (config.headers && isArkType(config.headers)) {
 		mw.push(createValidator("header", config.headers));
 	}
 

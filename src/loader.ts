@@ -17,7 +17,14 @@ import { Hono } from "hono";
  */
 export async function loadRoutes(app: Hono, dir: string): Promise<void> {
 	const resolvedDir = resolve(dir);
-	const entries = readdirSync(resolvedDir);
+
+	let entries: string[];
+	try {
+		entries = readdirSync(resolvedDir);
+	} catch {
+		console.warn(`[peta-hono] could not read routes directory: ${dir}`);
+		return;
+	}
 
 	for (const entry of entries) {
 		const fullPath = join(resolvedDir, entry);
@@ -25,8 +32,7 @@ export async function loadRoutes(app: Hono, dir: string): Promise<void> {
 
 		try {
 			const mod = await import(join(fullPath, "index.ts"));
-			const router: unknown =
-				mod.default ?? mod.routes ?? mod.router;
+			const router: unknown = mod.default ?? mod.routes ?? mod.router;
 
 			if (router instanceof Hono) {
 				app.route(`/${entry}`, router);

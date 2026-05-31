@@ -1,5 +1,5 @@
 import { honoScanner } from "./hono-scanner.ts";
-import { isStandardSchema, SpecContext } from "./schemas.ts";
+import { toOpenAPISchema } from "./schemas.ts";
 import type {
 	InfoObject,
 	OpenAPIObject,
@@ -12,6 +12,10 @@ import type {
 	RouteScanner,
 	SchemaObject,
 } from "./types.ts";
+
+function isArkType(value: unknown): boolean {
+	return typeof value === "function" && "toJsonSchema" in value;
+}
 
 // ---------------------------------------------------------------------------
 // Status code → default description map
@@ -46,7 +50,7 @@ function normalizeResponse(
 	if (typeof value === "string") {
 		return { description: value };
 	}
-	if (isStandardSchema(value)) {
+	if (isArkType(value)) {
 		return {
 			description:
 				(STATUS_DESCRIPTIONS as Record<string, string | undefined>)[status] ??
@@ -77,7 +81,7 @@ function normalizeRequestBody(value: unknown):
 	  }
 	| undefined {
 	if (value === null || value === undefined) return undefined;
-	if (isStandardSchema(value)) {
+	if (isArkType(value)) {
 		return {
 			required: true,
 			content: { "application/json": { schema: value } },
@@ -145,10 +149,8 @@ function autoTags(path: string): string[] {
 export function buildOpenAPISpec(
 	routes: RouteEntry[],
 	info: InfoObject,
-	context?: SpecContext,
 ): OpenAPIObject {
-	const ctx = context ?? new SpecContext(undefined, true);
-	const s = (schema: unknown) => ctx.toOpenAPISchema(schema);
+	const s = (schema: unknown) => toOpenAPISchema(schema);
 	const paths: PathsObject = {};
 
 	for (const { path, method, config } of routes) {
@@ -272,7 +274,6 @@ export function getOpenAPISpec(
 	app: unknown,
 	info: InfoObject,
 	scanner: RouteScanner = honoScanner,
-	context?: SpecContext,
 ): OpenAPIObject {
-	return buildOpenAPISpec(scanner.scan(app), info, context);
+	return buildOpenAPISpec(scanner.scan(app), info);
 }

@@ -46,7 +46,7 @@ app.post(
 		requestBody: CreateTodo,
 		responses: { 201: Todo, 400: ErrorResponse },
 		handler: async (c) => {
-			const body = await c.req.json() as typeof CreateTodo.infer;
+			const body = (await c.req.json()) as typeof CreateTodo.infer;
 			const todo = {
 				id: nextId++,
 				title: body.title.trim(),
@@ -104,7 +104,7 @@ app.patch(
 		handler: async (c) => {
 			const todo = todos.find((t) => t.id === Number(c.req.param("id")));
 			if (!todo) return c.json({ error: "not found" }, 404);
-			const body = await c.req.json() as typeof UpdateTodo.infer;
+			const body = (await c.req.json()) as typeof UpdateTodo.infer;
 			if (body?.title?.trim()) todo.title = body.title.trim();
 			if (body?.completed !== undefined) todo.completed = body.completed;
 			return c.json(todo);

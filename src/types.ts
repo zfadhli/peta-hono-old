@@ -1,37 +1,4 @@
-export interface StandardSchemaV2<Input = unknown, Output = Input> {
-	"~standard": {
-		version: 1 | 2;
-		vendor: string;
-		validate: (value: unknown) =>
-			| {
-					issues?: Iterable<{ message?: string; path?: (string | number)[] }>;
-					value?: Output;
-			  }
-			| Promise<{
-					issues?: Iterable<{ message?: string; path?: (string | number)[] }>;
-					value?: Output;
-			  }>;
-	};
-}
-
 export type SchemaObject = Record<string, unknown>;
-
-export type SchemaAdapter = (
-	schema: unknown,
-) => SchemaObject | undefined | null;
-
-/** Extract the output type from any Standard Schema */
-type Unwrap<T> = T extends Promise<infer U> ? U : T;
-
-export type Infer<T> = T extends {
-	"~standard": {
-		validate: (...args: any[]) => infer R;
-	};
-}
-	? Unwrap<R> extends { value?: infer O }
-		? O
-		: never
-	: never;
 
 export interface InfoObject {
 	title: string;
@@ -128,23 +95,19 @@ export type StatusCode =
 
 export type ResponseValue =
 	| string
-	| { "~standard": { vendor: string } }
+	| unknown
 	| { description?: string; content?: Record<string, { schema: unknown }> };
-
-export type StandardSchema = {
-	"~standard": { vendor: string; validate?: (v: unknown) => any };
-};
 
 export interface RouteConfig {
 	summary?: string;
 	description?: string;
 	operationId?: string;
 	tags?: string[];
-	query?: StandardSchema;
-	params?: StandardSchema;
-	headers?: StandardSchema;
+	query?: unknown;
+	params?: unknown;
+	headers?: unknown;
 	requestBody?:
-		| StandardSchema
+		| unknown
 		| {
 				description?: string;
 				required?: boolean;
