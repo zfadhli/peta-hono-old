@@ -9,6 +9,7 @@ export type { ScalarUIOptions, HtmlContext } from './scalar.ts'
 export type {
   Infer,
   RouteConfig,
+  StandardSchema,
   RouteEntry,
   StatusCode,
   RouteScanner,

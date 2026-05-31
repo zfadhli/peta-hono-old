@@ -105,16 +105,18 @@ export type ResponseValue =
   | { '~standard': { vendor: string } }
   | { description?: string; content?: Record<string, { schema: unknown }> }
 
+export type StandardSchema = { '~standard': { vendor: string; validate?: (v: unknown) => any } }
+
 export interface RouteConfig {
   summary?: string
   description?: string
   operationId?: string
   tags?: string[]
-  query?: unknown
-  params?: unknown
-  headers?: unknown
+  query?: StandardSchema
+  params?: StandardSchema
+  headers?: StandardSchema
   requestBody?:
-    | unknown
+    | StandardSchema
     | {
         description?: string
         required?: boolean
