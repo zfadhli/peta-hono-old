@@ -1,19 +1,33 @@
 {
   "name": "peta-hono",
-  "module": "index.ts",
+  "version": "0.1.0",
+  "private": false,
   "type": "module",
-  "private": true,
+  "description": "OpenAPI + Scalar docs for Hono, powered by Standard Schema",
+  "license": "MIT",
+  "files": [
+    "src/",
+    "README.md"
+  ],
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
   "dependencies": {
-    "hono": "^4.7.0",
-    "arktype": "^2.1.0"
+    "hono": "^4"
+  },
+  "optionalDependencies": {
+    "arktype": "^2"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
   },
   "scripts": {
     "test": "bun test"
   },
   "devDependencies": {
     "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^5"
   }
 }

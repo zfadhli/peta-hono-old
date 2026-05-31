@@ -5,11 +5,13 @@
     "": {
       "name": "peta-hono",
       "dependencies": {
-        "arktype": "^2.1.0",
-        "hono": "^4.7.0",
+        "hono": "^4",
       },
       "devDependencies": {
         "@types/bun": "latest",
+      },
+      "optionalDependencies": {
+        "arktype": "^2",
       },
       "peerDependencies": {
         "typescript": "^5",
