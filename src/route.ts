@@ -17,8 +17,10 @@ let onValidationError: ValidationErrorHandler = (issues, c) => {
   return c.json({ error: 'Validation failed', issues }, 400)
 }
 
-export function setOnValidationError(handler: ValidationErrorHandler): void {
+export function setOnValidationError(handler: ValidationErrorHandler): () => void {
+  const prev = onValidationError
   onValidationError = handler
+  return () => { onValidationError = prev }
 }
 
 function buildValidators(config: Omit<RouteConfig, 'handler'>): MiddlewareHandler[] {

@@ -7,6 +7,7 @@ import { init } from '../src/adapters/arktype.ts'
 import { buildOpenAPISpec, getOpenAPISpec } from '../src/spec.ts'
 import { honoScanner } from '../src/hono-scanner.ts'
 import type { RouteScanner } from '../src/types.ts'
+import { setOnValidationError } from '../src/route.ts'
 import { serveScalarUI } from '../src/scalar.ts'
 
 beforeAll(() => {
@@ -898,6 +899,117 @@ describe('shorthand integration with Hono', () => {
     const s = spec as any
     expect(s.paths['/pets'].get.responses['200'].description).toBe('OK')
     expect(s.paths['/pets'].get.responses['200'].content['application/json'].schema.properties).toBeDefined()
+  })
+})
+
+// ---------------------------------------------------------------------------
+// Runtime validation
+// ---------------------------------------------------------------------------
+describe('runtime validation', () => {
+  it('returns 400 for invalid request body', async () => {
+    const app = new Hono()
+
+    app.post('/pets', defineRoute({
+      requestBody: type({ name: 'string>0' }),
+      responses: { 201: { description: 'Created' } },
+      handler: (c) => c.json({ ok: true }, 201),
+    }))
+
+    const res = await app.request('/pets', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: '' }),
+    })
+    const body: any = await res.json()
+
+    expect(res.status).toBe(400)
+    expect(body.error).toBe('Validation failed')
+    expect(Array.isArray(body.issues)).toBe(true)
+  })
+
+  it('passes valid request body through to handler', async () => {
+    const app = new Hono()
+
+    app.post('/pets', defineRoute({
+      requestBody: type({ name: 'string>0' }),
+      responses: { 201: { description: 'Created' } },
+      handler: async (c) => {
+        const body = await c.req.json()
+        return c.json(body, 201)
+      },
+    }))
+
+    const res = await app.request('/pets', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: 'Fido' }),
+    })
+
+    expect(res.status).toBe(201)
+    expect(await res.json()).toEqual({ name: 'Fido' })
+  })
+
+  it('validates query parameters', async () => {
+    const app = new Hono()
+
+    app.get('/search', defineRoute({
+      query: type({ q: 'string>0' }),
+      responses: { 200: { description: 'OK' } },
+      handler: (c) => c.json({ ok: true }),
+    }))
+
+    const res = await app.request('/search?q=')
+    expect(res.status).toBe(400)
+  })
+
+  it('validates path parameters', async () => {
+    const app = new Hono()
+
+    app.get('/users/:id', defineRoute({
+      params: type({ id: 'number' }),
+      responses: { 200: { description: 'OK' } },
+      handler: (c) => c.json({ ok: true }),
+    }))
+
+    const res = await app.request('/users/abc')
+    expect(res.status).toBe(400)
+  })
+
+  it('validates headers', async () => {
+    const app = new Hono()
+
+    app.get('/protected', defineRoute({
+      headers: type({ 'x-api-key': 'string>0' }),
+      responses: { 200: { description: 'OK' } },
+      handler: (c) => c.json({ ok: true }),
+    }))
+
+    const res = await app.request('/protected', {
+      headers: { 'x-api-key': '' },
+    })
+    expect(res.status).toBe(400)
+  })
+
+  it('respects custom validation error handler', async () => {
+    const restore = setOnValidationError((issues, c) => c.json({ error: 'Invalid' }, 422))
+
+    const app = new Hono()
+    app.post('/pets', defineRoute({
+      requestBody: type({ name: 'string>0' }),
+      responses: { 201: { description: 'Created' } },
+      handler: (c) => c.json({ ok: true }, 201),
+    }))
+
+    const res = await app.request('/pets', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: '' }),
+    })
+
+    expect(res.status).toBe(422)
+    expect((await res.json()) as any).toEqual({ error: 'Invalid' })
+
+    restore()
   })
 })
 
