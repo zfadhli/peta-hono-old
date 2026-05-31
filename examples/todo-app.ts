@@ -47,8 +47,6 @@ app.post(
 		responses: { 201: Todo, 400: ErrorResponse },
 		handler: async (c) => {
 			const body = await c.req.json() as typeof CreateTodo.infer;
-			if (!body?.title?.trim())
-				return c.json({ error: "title is required" }, 400);
 			const todo = {
 				id: nextId++,
 				title: body.title.trim(),

@@ -52,7 +52,6 @@ app.post(
 		responses: { 201: Pet, 400: "Invalid input" },
 		handler: async (c) => {
 			const body = await c.req.json() as typeof CreatePet.infer;
-			if (!body?.name) return c.json({ error: "name is required" }, 400);
 			const pet = { id: nextId++, name: body.name, species: body.species };
 			pets.push(pet as (typeof pets)[number]);
 			return c.json(pet, 201);
