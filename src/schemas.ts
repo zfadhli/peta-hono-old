@@ -36,10 +36,12 @@ export function registerAdapter(vendor: string, adapter: SchemaAdapter): void {
 export class SpecContext {
   readonly #adapters: Map<string, SchemaAdapter>
   readonly #warnings: string[] = []
+  readonly #consoleWarn: boolean
 
-  constructor(adapters?: Iterable<[string, SchemaAdapter]>) {
+  constructor(adapters?: Iterable<[string, SchemaAdapter]>, consoleWarn = false) {
     ensureBuiltins()
     this.#adapters = adapters ? new Map(adapters) : new Map(defaultAdapters)
+    this.#consoleWarn = consoleWarn
   }
 
   get warnings(): readonly string[] {
@@ -48,6 +50,9 @@ export class SpecContext {
 
   #warn(msg: string): void {
     this.#warnings.push(msg)
+    if (this.#consoleWarn) {
+      console.warn('[peta-hono]', msg)
+    }
   }
 
   registerAdapter(vendor: string, adapter: SchemaAdapter): void {
@@ -89,5 +94,5 @@ export class SpecContext {
 // ---------------------------------------------------------------------------
 export function toOpenAPISchema(schema: unknown): SchemaObject {
   ensureBuiltins()
-  return new SpecContext().toOpenAPISchema(schema)
+  return new SpecContext(undefined, true).toOpenAPISchema(schema)
 }

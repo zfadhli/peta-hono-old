@@ -129,7 +129,7 @@ export function buildOpenAPISpec(
   info: InfoObject,
   context?: SpecContext,
 ): OpenAPIObject {
-  const ctx = context ?? new SpecContext()
+  const ctx = context ?? new SpecContext(undefined, true)
   const s = (schema: unknown) => ctx.toOpenAPISchema(schema)
   const paths: PathsObject = {}
 
