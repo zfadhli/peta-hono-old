@@ -87,4 +87,4 @@ app.get('/docs', serveScalarUI({ specUrl: '/openapi.json', title: 'Pet Store API
 
 const port = Number(process.env.PORT) || 3099
 console.log(`Listening on http://localhost:${port}\nDocs at http://localhost:${port}/docs`)
-;(Bun as any).serve({ fetch: app.fetch, port })
+;Bun.serve({ fetch: app.fetch, port }) // For Node: `npm i @hono/node-server` + `serve({ fetch, port })` from it

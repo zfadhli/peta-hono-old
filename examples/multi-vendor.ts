@@ -58,7 +58,7 @@ async function main() {
   await tryRegisterAdapter('valibot', 'valibot-to-json-schema', (s: any) => s)
   const port = Number(process.env.PORT) || 3098
   console.log(`Listening on http://localhost:${port}\nDocs at http://localhost:${port}/docs`)
-  ;(Bun as any).serve({ fetch: app.fetch, port })
+  ;Bun.serve({ fetch: app.fetch, port }) // For Node: `npm i @hono/node-server` + `serve({ fetch, port })` from it
 }
 
 main()
