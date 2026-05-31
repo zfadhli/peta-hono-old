@@ -1,5 +1,5 @@
 import { defineRoute, buildOpenAPISpec, getOpenAPISpec, SpecContext, toOpenAPISchema, honoScanner } from '../src/index.ts'
-import type { OpenAPIObject, SchemaObject, RouteEntry, RouteScanner } from '../src/index.ts'
+import type { Infer, OpenAPIObject, SchemaObject, RouteEntry, RouteScanner } from '../src/index.ts'
 import type { Context } from 'hono'
 
 type AssertEqual<T, U> = [T] extends [U] ? ([U] extends [T] ? true : false) : false
@@ -41,3 +41,13 @@ const _ctxSpec = buildOpenAPISpec([], { title: 'T', version: '1.0.0' }, new Spec
 
 // 9. getOpenAPISpec accepts optional scanner + optional context
 const _fullSpec = getOpenAPISpec(null, { title: 'T', version: '1.0.0' }, undefined, new SpecContext())
+
+// 10. Infer extracts output type from Standard Schema
+type _InferObject = Infer<{ '~standard': { vendor: 'x'; validate: (v: unknown) => { value?: { name: string } } } }>
+type _InferObjectTest = Expect<AssertEqual<_InferObject, { name: string }>>
+
+// 11. Infer extracts output type with Promise return
+type _InferPromise = Infer<{ '~standard': { vendor: 'x'; validate: (v: unknown) => Promise<{ value?: number }> } }>
+type _InferPromiseTest = Expect<AssertEqual<_InferPromise, number>>
+
+// 12. Infer's never branch is unreachable when used correctly — no test needed

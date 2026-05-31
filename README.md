@@ -96,6 +96,20 @@ Standard Schema values in `requestBody`, `query`, `params`, `headers` generate H
 
 The handler's `c` parameter is inferred as Hono's `Context` — no `any` needed. Read validated data via `await c.req.json()` (body), `c.req.query()` (query), `c.req.param()` (params).
 
+Use `Infer` to extract the output type from a Standard Schema for typed casts:
+
+```ts
+import type { Infer } from 'peta-hono'
+
+const Pet = type({ name: 'string>0', species: "'cat'|'dog'" })
+// Infer<typeof Pet> = { name: string; species: 'cat' | 'dog' }
+
+handler: async (c) => {
+  const body = await c.req.json() as Infer<typeof Pet>
+  // body.name, body.species are typed
+}
+```
+
 ### `getOpenAPISpec(app, info, scanner?, context?)`
 
 Scans `app.routes` for handlers with OpenAPI metadata and builds the OpenAPI 3.1 document.
@@ -147,6 +161,20 @@ const restore = setOnValidationError((issues, c) => {
 ```
 
 Default returns `{ error: 'Validation failed', issues }` with status 400. The handler receives the validation issues array and the Hono context. Must return a `Response`.
+
+### `Infer<T>`
+
+Extracts the output type from a Standard Schema — useful for typing `c.req.json()` results.
+
+```ts
+import type { Infer } from 'peta-hono'
+
+const Pet = type({ name: 'string>0', species: "'cat'|'dog'" })
+body = await c.req.json() as Infer<typeof Pet>
+// body: { name: string; species: 'cat' | 'dog' }
+```
+
+Works with both sync and async `validate` methods (ArkType, Zod, Valibot).
 
 ### `StatusCode`
 

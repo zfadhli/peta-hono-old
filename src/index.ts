@@ -7,6 +7,7 @@ export { init as registerArkType } from './adapters/arktype.ts'
 export { serveScalarUI } from './scalar.ts'
 export type { ScalarUIOptions, HtmlContext } from './scalar.ts'
 export type {
+  Infer,
   RouteConfig,
   RouteEntry,
   StatusCode,

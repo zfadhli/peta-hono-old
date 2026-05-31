@@ -14,6 +14,12 @@ export type SchemaObject = Record<string, unknown>
 
 export type SchemaAdapter = (schema: unknown) => SchemaObject | undefined | null
 
+/** Extract the output type from any Standard Schema */
+export type Infer<T> =
+  T extends { '~standard': { validate: (value: unknown) => { value?: infer O } | Promise<{ value?: infer O }> } }
+    ? O
+    : never
+
 export interface InfoObject {
   title: string
   version: string
