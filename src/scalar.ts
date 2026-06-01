@@ -6,10 +6,6 @@ export interface ScalarUIOptions {
 	cdnUrl?: string;
 }
 
-export interface HtmlContext {
-	html(html: string): Response | Promise<Response>;
-}
-
 function escapeHtml(str: string): string {
 	return str
 		.replace(/&/g, "&amp;")
@@ -26,6 +22,7 @@ function generateScalarHTML(options: ScalarUIOptions): string {
 	const showSidebar = options.showSidebar ?? true;
 	const cdnUrl =
 		options.cdnUrl ?? "https://cdn.jsdelivr.net/npm/@scalar/api-reference";
+	const config = escapeHtml(JSON.stringify({ theme, showSidebar }));
 
 	return `<!doctype html>
 <html lang="en">
@@ -39,19 +36,17 @@ function generateScalarHTML(options: ScalarUIOptions): string {
   </style>
 </head>
 <body>
+  <div id="api-reference" data-url="${specUrl}" data-configuration="${config}"></div>
   <script src="${escapeHtml(cdnUrl)}" crossorigin></script>
-  <scalar-api-reference
-    url="${specUrl}"
-    theme="${theme}"
-    :show-sidebar="${showSidebar}"
-  ></scalar-api-reference>
 </body>
 </html>`;
 }
 
 export function serveScalarUI(
 	options: ScalarUIOptions,
-): (c: HtmlContext) => Response | Promise<Response> {
+): (c: {
+	html(html: string): Response | Promise<Response>;
+}) => Response | Promise<Response> {
 	const html = generateScalarHTML(options);
 	return (c) => c.html(html);
 }

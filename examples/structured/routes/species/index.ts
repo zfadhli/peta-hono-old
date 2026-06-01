@@ -1,5 +1,5 @@
 import { Hono } from "hono";
-import { defineRoute } from "../../../../src/index.ts";
+import { route } from "../../../../src/index.ts";
 import { CreateSpecies, Species } from "./schema.ts";
 
 const app = new Hono();
@@ -13,44 +13,41 @@ const species = [
 
 app.get(
 	"/",
-	defineRoute({
-		summary: "List all species",
-		responses: {
-			200: {
-				description: "A list of species",
-				content: {
-					"application/json": {
-						schema: {
-							type: "array",
-							items: {
-								type: "object",
-								properties: {
-									id: { type: "number" },
-									name: { type: "string" },
-								},
+	route()
+		.summary("List all species")
+		.response(200, {
+			description: "A list of species",
+			content: {
+				"application/json": {
+					schema: {
+						type: "array",
+						items: {
+							type: "object",
+							properties: {
+								id: { type: "number" },
+								name: { type: "string" },
 							},
 						},
 					},
 				},
 			},
-		},
-		handler: (c) => c.json(species),
-	}),
+		})
+		.handle((c) => c.json(species)),
 );
 
 app.post(
 	"/",
-	defineRoute({
-		summary: "Create a species",
-		requestBody: CreateSpecies,
-		responses: { 201: Species, 400: "Invalid input" },
-		handler: async (c) => {
-			const body = (await c.req.json()) as typeof CreateSpecies.infer;
+	route()
+		.summary("Create a species")
+		.requestBody(CreateSpecies)
+		.response(201, Species)
+		.response(400, "Invalid input")
+		.handle((c) => {
+			const body = c.req.valid("json");
 			const entry = { id: nextId++, name: body.name };
 			species.push(entry);
 			return c.json(entry, 201);
-		},
-	}),
+		}),
 );
 
 export default app;

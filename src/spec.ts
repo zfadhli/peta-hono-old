@@ -1,5 +1,4 @@
 import { honoScanner } from "./hono-scanner.ts";
-import { toOpenAPISchema } from "./schemas.ts";
 import type {
 	InfoObject,
 	OpenAPIObject,
@@ -15,6 +14,41 @@ import type {
 
 function isArkType(value: unknown): boolean {
 	return typeof value === "function" && "toJsonSchema" in value;
+}
+
+export function toOpenAPISchema(schema: unknown): SchemaObject {
+	if (schema === null || schema === undefined) return {};
+
+	if (isArkType(schema)) {
+		try {
+			return (
+				schema as unknown as { toJsonSchema(): Record<string, unknown> }
+			).toJsonSchema();
+		} catch (err) {
+			console.warn(
+				"[peta-hono] schema conversion failed:",
+				err instanceof Error ? err.message : err,
+			);
+			return {};
+		}
+	}
+
+	if (typeof schema === "object" && !Array.isArray(schema)) {
+		return schema as SchemaObject;
+	}
+
+	return {};
+}
+
+function mapContentSchemas(
+	content: Record<string, { schema: unknown }>,
+	convert: (schema: unknown) => SchemaObject,
+): Record<string, { schema: SchemaObject }> {
+	const result: Record<string, { schema: SchemaObject }> = {};
+	for (const [mediaType, { schema }] of Object.entries(content)) {
+		result[mediaType] = { schema: convert(schema) };
+	}
+	return result;
 }
 
 // ---------------------------------------------------------------------------
@@ -137,8 +171,10 @@ function autoOperationId(method: string, path: string): string {
 	);
 }
 
-function autoTags(path: string): string[] {
-	const segment = path.replace(/^\//, "").split("/").filter(Boolean)[0];
+function autoTags(path: string, basePath?: string): string[] {
+	const stripped =
+		basePath && path.startsWith(basePath) ? path.slice(basePath.length) : path;
+	const segment = stripped.replace(/^\//, "").split("/").filter(Boolean)[0];
 	if (!segment || segment.startsWith(":")) return [];
 	return [segment];
 }
@@ -146,14 +182,38 @@ function autoTags(path: string): string[] {
 // ---------------------------------------------------------------------------
 // Spec builder
 // ---------------------------------------------------------------------------
+const METHOD_ORDER: Record<string, number> = {
+	get: 0,
+	post: 1,
+	put: 2,
+	delete: 3,
+	patch: 4,
+};
+
 export function buildOpenAPISpec(
 	routes: RouteEntry[],
 	info: InfoObject,
+	options?: { basePath?: string },
 ): OpenAPIObject {
+	const { basePath } = options ?? {};
 	const s = (schema: unknown) => toOpenAPISchema(schema);
 	const paths: PathsObject = {};
 
-	for (const { path, method, config } of routes) {
+	const tagged = routes
+		.map((r) => ({
+			...r,
+			tag: (r.config.tags ?? autoTags(r.path, basePath))[0] ?? "__untagged",
+		}))
+		.sort((a, b) => {
+			if (a.tag !== b.tag) return a.tag < b.tag ? -1 : 1;
+			if (a.path !== b.path) return a.path < b.path ? -1 : 1;
+			return (
+				(METHOD_ORDER[a.method.toLowerCase()] ?? 99) -
+				(METHOD_ORDER[b.method.toLowerCase()] ?? 99)
+			);
+		});
+
+	for (const { path, method, config } of tagged) {
 		const pathItem = (paths[path] ??= {});
 
 		const parameters: ParameterObject[] = [];
@@ -203,22 +263,16 @@ export function buildOpenAPISpec(
 		if (config.summary) operation.summary = config.summary;
 		if (config.description) operation.description = config.description;
 		if (config.tags) operation.tags = config.tags;
-		else operation.tags = autoTags(path);
+		else operation.tags = autoTags(path, basePath);
 		if (parameters.length > 0) operation.parameters = parameters;
 
 		if (config.requestBody) {
 			const normalized = normalizeRequestBody(config.requestBody);
 			if (normalized) {
-				const content: Record<string, { schema: SchemaObject }> = {};
-				for (const [mediaType, { schema }] of Object.entries(
-					normalized.content,
-				)) {
-					content[mediaType] = { schema: s(schema) };
-				}
 				operation.requestBody = {
 					description: normalized.description,
 					required: normalized.required,
-					content,
+					content: mapContentSchemas(normalized.content, s),
 				};
 			}
 		}
@@ -233,13 +287,7 @@ export function buildOpenAPISpec(
 				description: normalized.description,
 			};
 			if (normalized.content) {
-				const content: Record<string, { schema: SchemaObject }> = {};
-				for (const [mediaType, { schema }] of Object.entries(
-					normalized.content,
-				)) {
-					content[mediaType] = { schema: s(schema) };
-				}
-				resp.content = content;
+				resp.content = mapContentSchemas(normalized.content, s);
 			}
 			responses[status] = resp;
 		}
@@ -273,7 +321,8 @@ export function buildOpenAPISpec(
 export function getOpenAPISpec(
 	app: unknown,
 	info: InfoObject,
-	scanner: RouteScanner = honoScanner,
+	scanner?: RouteScanner,
+	options?: { basePath?: string },
 ): OpenAPIObject {
-	return buildOpenAPISpec(scanner.scan(app), info);
+	return buildOpenAPISpec((scanner ?? honoScanner).scan(app), info, options);
 }

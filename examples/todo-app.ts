@@ -2,7 +2,7 @@ import { type } from "arktype";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { logger } from "hono/logger";
-import { defineRoute, getOpenAPISpec, serveScalarUI } from "../src/index.ts";
+import { getOpenAPISpec, route, serveScalarUI } from "../src/index.ts";
 
 const app = new Hono();
 
@@ -37,16 +37,15 @@ const todos: Array<{
 	createdAt: string;
 }> = [];
 
-const NotFound = { 404: ErrorResponse };
-
 app.post(
 	"/todos",
-	defineRoute({
-		summary: "Create a todo",
-		requestBody: CreateTodo,
-		responses: { 201: Todo, 400: ErrorResponse },
-		handler: async (c) => {
-			const body = (await c.req.json()) as typeof CreateTodo.infer;
+	route()
+		.summary("Create a todo")
+		.requestBody(CreateTodo)
+		.response(201, Todo)
+		.response(400, ErrorResponse)
+		.handle((c) => {
+			const body = c.req.valid("json");
 			const todo = {
 				id: nextId++,
 				title: body.title.trim(),
@@ -55,17 +54,16 @@ app.post(
 			};
 			todos.push(todo);
 			return c.json(todo, 201);
-		},
-	}),
+		}),
 );
 
 app.get(
 	"/todos",
-	defineRoute({
-		summary: "List todos",
-		query: PaginationQuery,
-		responses: { 200: type({ items: Todo }) },
-		handler: (c) => {
+	route()
+		.summary("List todos")
+		.query(PaginationQuery)
+		.response(200, type({ items: Todo }))
+		.handle((c) => {
 			const page = Number(c.req.query("page") ?? 1);
 			const limit = Number(c.req.query("limit") ?? 20);
 			const completed = c.req.query("completed");
@@ -77,54 +75,53 @@ app.get(
 			return c.json(
 				filtered.slice((page - 1) * limit, (page - 1) * limit + limit),
 			);
-		},
-	}),
+		}),
 );
 
 app.get(
 	"/todos/:id",
-	defineRoute({
-		summary: "Get a todo by ID",
-		params: type({ id: "string" }),
-		responses: { 200: Todo, ...NotFound },
-		handler: (c) => {
+	route()
+		.summary("Get a todo by ID")
+		.params(type({ id: "string" }))
+		.response(200, Todo)
+		.response(404, ErrorResponse)
+		.handle((c) => {
 			const todo = todos.find((t) => t.id === Number(c.req.param("id")));
 			return todo ? c.json(todo) : c.json({ error: "not found" }, 404);
-		},
-	}),
+		}),
 );
 
 app.patch(
 	"/todos/:id",
-	defineRoute({
-		summary: "Update a todo",
-		params: type({ id: "string" }),
-		requestBody: UpdateTodo,
-		responses: { 200: Todo, ...NotFound },
-		handler: async (c) => {
+	route()
+		.summary("Update a todo")
+		.params(type({ id: "string" }))
+		.requestBody(UpdateTodo)
+		.response(200, Todo)
+		.response(404, ErrorResponse)
+		.handle((c) => {
 			const todo = todos.find((t) => t.id === Number(c.req.param("id")));
 			if (!todo) return c.json({ error: "not found" }, 404);
-			const body = (await c.req.json()) as typeof UpdateTodo.infer;
+			const body = c.req.valid("json");
 			if (body?.title?.trim()) todo.title = body.title.trim();
 			if (body?.completed !== undefined) todo.completed = body.completed;
 			return c.json(todo);
-		},
-	}),
+		}),
 );
 
 app.delete(
 	"/todos/:id",
-	defineRoute({
-		summary: "Delete a todo",
-		params: type({ id: "string" }),
-		responses: { 204: "Deleted", ...NotFound },
-		handler: (c) => {
+	route()
+		.summary("Delete a todo")
+		.params(type({ id: "string" }))
+		.response(204, "Deleted")
+		.response(404, ErrorResponse)
+		.handle((c) => {
 			const idx = todos.findIndex((t) => t.id === Number(c.req.param("id")));
 			if (idx === -1) return c.json({ error: "not found" }, 404);
 			todos.splice(idx, 1);
 			return c.newResponse(null, 204);
-		},
-	}),
+		}),
 );
 
 app.get("/health", (c) => c.json({ status: "ok", uptime: process.uptime() }));
@@ -145,4 +142,4 @@ const port = Number(process.env.PORT) || 3097;
 console.log(
 	`Listening on http://localhost:${port}\nDocs at http://localhost:${port}/docs`,
 );
-Bun.serve({ fetch: app.fetch, port }); // For Node: `npm i @hono/node-server` + `serve({ fetch, port })` from it
+Bun.serve({ fetch: app.fetch, port });

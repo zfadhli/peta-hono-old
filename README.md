@@ -7,13 +7,13 @@ Define routes with ArkType schemas — get an OpenAPI 3.1 spec, auto-generated r
 ## Features
 
 - **ArkType-first** — schemas are ArkType types. Validation + docs from one definition.
-- **Auto-validation** — schemas in `defineRoute()` generate runtime validators. Invalid requests return `{ error: 'Validation failed', issues }` with status 400 before the handler runs.
+- **Auto-validation** — schemas in the `route()` chain generate runtime validators. Invalid requests return `{ error: 'Validation failed', issues }` with status 400 before the handler runs.
 - **Auto-load routes** — `loadRoutes()` discovers and mounts route modules from the filesystem.
 - **Shorthand responses** — `200: Pet` instead of `200: { description, content: { 'application/json': { schema: Pet } } }`.
 - **Status code autocomplete** — `StatusCode` type provides autocomplete for `200`, `201`, `400`, `404`, `500`, etc.
 - **OpenAPI 3.1** — full JSON Schema 2020-12 compatibility.
 - **Scalar UI** — one-liner to serve the Scalar API reference.
-- **`c.req.json() as typeof X.infer`** — typed body access with no extra imports.
+- **`c.req.valid('json')`** — typed body access with no extra imports or casts.
 
 ## Install
 
@@ -26,29 +26,31 @@ bun add peta-hono hono arktype
 ```ts
 import { Hono } from "hono";
 import { type } from "arktype";
-import { defineRoute, getOpenAPISpec, serveScalarUI } from "peta-hono";
+import { getOpenAPISpec, route, serveScalarUI } from "peta-hono";
 
 const app = new Hono();
 
 const Pet = type({ id: "number", name: "string>0", species: "'cat'|'dog'" });
 
-// defineRoute generates docs + runtime validation from the same schema
-app.get("/pets/:id", defineRoute({
-  summary: "Get a pet by ID",
-  params: type({ id: "string" }),
-  responses: { 200: Pet, 404: "Not found" },
-  handler: (c) => c.json({ id: 1, name: "Fido", species: "dog" }),
-}));
+// route() generates docs + runtime validation from the same schema
+app.get("/pets/:id", route()
+  .summary("Get a pet by ID")
+  .params(type({ id: "string" }))
+  .response(200, Pet)
+  .response(404, "Not found")
+  .handle((c) => c.json({ id: 1, name: "Fido", species: "dog" })),
+);
 
-app.post("/pets", defineRoute({
-  summary: "Create a pet",
-  requestBody: type({ name: "string>0", species: "'cat'|'dog'" }),
-  responses: { 201: Pet, 400: "Invalid input" },
-  handler: async (c) => {
-    const body = await c.req.json() as typeof Pet.infer;
+app.post("/pets", route()
+  .summary("Create a pet")
+  .requestBody(type({ name: "string>0", species: "'cat'|'dog'" }))
+  .response(201, Pet)
+  .response(400, "Invalid input")
+  .handle((c) => {
+    const body = c.req.valid("json");
     return c.json(body, 201);
-  },
-}));
+  }),
+);
 
 const info = { title: "Pet Store API", version: "1.0.0" };
 app.get("/openapi.json", (c) => c.json(getOpenAPISpec(app, info)));
@@ -59,43 +61,61 @@ export default app;
 
 ## API
 
-### `defineRoute(config)`
+### `route()` — chain API
 
-Returns a Hono handler with OpenAPI metadata attached and runtime validation composed in. Pass directly to `app.get()` / `app.post()`.
+Returns a `RouteBuilder` with chain methods for declaring route metadata and schemas. Terminal `.handle()` returns a Hono handler with validation composed in. Pass directly to `app.get()` / `app.post()`.
 
 ```ts
-defineRoute({
-  summary?: string
-  description?: string
-  operationId?: string
-  tags?: string[]
-  query?: ArkType type        // validates + documents query params
-  params?: ArkType type       // validates + documents path params
-  headers?: ArkType type      // validates + documents headers
-  requestBody?: ArkType type  // validates + documents request body
-  responses: Record<StatusCode,
-    | ArkType type             // 200: Pet → auto "OK" + application/json
-    | string                   // 404: 'Not found' → description only
-    | { description?: string   // full config (backward compat)
-        content?: Record<string, { schema: ArkType type }>
-      }>
-  handler: (c: Context) => Response
+route()
+  .summary(string)             // optional
+  .description(string)         // optional
+  .operationId(string)         // optional
+  .tags(...string[])           // optional
+  .deprecated(boolean?)        // optional
+  .query(ArkType type)         // validates + documents query params
+  .params(ArkType type)        // validates + documents path params
+  .headers(ArkType type)       // validates + documents headers
+  .requestBody(ArkType type)   // validates + documents request body
+  .response(status, value)     // call: value is ArkType type, string, or full config
+  .onValidationError(handler)  // per-route override for validation failure response
+  .handle(handler)             // terminal → returns Hono handler
+```
+
+Schema methods (`.requestBody`, `.query`, `.params`, `.headers`) enforce `ArkTypeSchema` at the type level — only ArkType types accepted.
+
+`.response()` accepts:
+| Value | Behavior |
+|---|---|
+| `ArkType type` | Auto "OK" description + `application/json` content |
+| `string` | Description only, no content schema |
+| `{ description?, content? }` | Full OpenAPI response object |
+
+The handler callback receives a `TypedContext` with typed `.valid()` overloads matching your declared schemas:
+
+```ts
+.handle((c) => {
+  const body = c.req.valid("json");   // typed as body schema's infer
+  const query = c.req.valid("query"); // typed as query schema's infer
+  // ...
 })
 ```
 
-ArkType values in `requestBody`, `query`, `params`, `headers` generate Hono validator middleware. On validation failure, the route returns `{ error: 'Validation failed', issues: [...] }` with status 400.
+On validation failure, the route returns `{ error: 'Validation failed', issues: [...] }` with status 400.
 
-The handler's `c` parameter is inferred as Hono's `Context`. Read validated body via `await c.req.json() as typeof X.infer`.
-
-### `getOpenAPISpec(app, info, scanner?)`
+### `getOpenAPISpec(app, info, scanner?, options?)`
 
 Scans `app.routes` for handlers with OpenAPI metadata and builds the OpenAPI 3.1 document.
 
 ```ts
-getOpenAPISpec(app: Hono, info: InfoObject, scanner?: RouteScanner): OpenAPIObject
+getOpenAPISpec(
+  app: Hono,
+  info: InfoObject,
+  scanner?: RouteScanner,
+  options?: { basePath?: string },
+): OpenAPIObject
 ```
 
-Optional `scanner` for testing or custom route discovery.
+`scanner` is optional — defaults to `honoScanner`. The `basePath` option strips a URL prefix before deriving auto-tags, so routes under `/api/pets` get tag `"pets"` instead of `"api"`.
 
 ### `serveScalarUI(options)`
 
@@ -113,14 +133,15 @@ serveScalarUI({
 
 Uses the `<scalar-api-reference>` web component. The CDN URL is configurable for pinning versions or self-hosting.
 
-### `loadRoutes(app, dir)`
+### `loadRoutes(app, dir, options?)`
 
-Discovers and mounts route modules from a directory. Each subdirectory with an `index.ts` exporting a Hono instance (default export) is mounted at `/${name}`.
+Discovers and mounts route modules from a directory. Each subdirectory with an `index.ts` exporting a Hono instance (default export) is mounted at `/${name}`, or at `${basePath}/${name}` if `basePath` is given.
 
 ```ts
 import { loadRoutes } from "peta-hono";
 
 await loadRoutes(app, "./routes");
+await loadRoutes(app, "./routes", { basePath: "/api" });  // mounts at /api/pets, /api/species
 ```
 
 Convention:
@@ -128,14 +149,18 @@ Convention:
 ```
 routes/
   pets/
-    index.ts    → export default new Hono()   → mounted at /pets
+    index.ts    → export default new Hono()   → mounted at /pets or /api/pets
   species/
-    index.ts    → export default new Hono()   → mounted at /species
+    index.ts    → export default new Hono()   → mounted at /species or /api/species
 ```
 
 Also accepts factory functions. Errors in individual route files are logged — a bad route doesn't crash the app.
 
+When using `basePath` with `loadRoutes`, pass the same `basePath` to `getOpenAPISpec` so auto-tags are derived correctly.
+
 ### `setOnValidationError(handler)`
+
+> **Deprecated.** Use `.onValidationError()` on the route chain instead. Per-route handlers take precedence over the global handler.
 
 Customize the response returned when request validation fails. Returns a restore function.
 
@@ -148,6 +173,17 @@ const restore = setOnValidationError((issues, c) => {
 ```
 
 Default returns `{ error: 'Validation failed', issues }` with status 400.
+
+Per-route override via the chain method:
+
+```ts
+route()
+  .onValidationError((issues, c) => c.json({ error: "Invalid" }, 422))
+  .requestBody(type({ name: "string>0" }))
+  .handle((c) => c.json({ ok: true }, 201));
+```
+
+The per-route handler takes precedence over the global `setOnValidationError()`.
 
 ### `StatusCode`
 
@@ -163,7 +199,7 @@ Built into `RouteConfig.responses`.
 
 ## How it works
 
-1. **`defineRoute()`** attaches the route config to the handler via a `Symbol` property. If the config contains ArkType schemas, it generates Hono validator middleware that runs before the handler and converts schemas via `toJsonSchema()` for OpenAPI docs.
+1. **`route()`** returns a `RouteBuilder`. Chain methods accumulate route metadata (summary, schemas, responses). Terminal `.handle()` attaches the config to the handler via a `Symbol` property. If schemas are present, it generates Hono validator middleware that runs before the handler and converts schemas via `toJsonSchema()` for OpenAPI docs.
 2. **`getOpenAPISpec()`** iterates `app.routes[]` (via `RouteScanner`), extracts the Symbol metadata, converts ArkType schemas to JSON Schema, and builds an OpenAPI 3.1 document.
 3. **`serveScalarUI()`** returns a handler that serves an HTML page loading the Scalar web component from CDN, pointed at the OpenAPI spec URL.
 
@@ -173,7 +209,7 @@ No Hono subclass, no monkey-patching — works with vanilla `new Hono()`.
 
 ```bash
 bun run build    # tsdown → dist/index.mjs + dist/index.d.mts
-bun run test     # 49 tests
+bun run test     # 50 tests
 ```
 
 ## License

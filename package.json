@@ -1,6 +1,6 @@
 {
   "name": "peta-hono",
-  "version": "0.1.0",
+  "version": "0.2.4",
   "private": false,
   "type": "module",
   "description": "OpenAPI + Scalar docs for Hono, powered by Standard Schema",
