@@ -31,10 +31,8 @@ export async function loadRoutes(
 		return;
 	}
 
-	const mount = (entry: string) =>
-		options?.basePath
-			? `${options.basePath.replace(/\/+$/, "")}/${entry}`
-			: `/${entry}`;
+	const basePath = options?.basePath ?? "/api";
+	const mount = (entry: string) => `${basePath.replace(/\/+$/, "")}/${entry}`;
 
 	for (const entry of entries) {
 		const fullPath = join(resolvedDir, entry);

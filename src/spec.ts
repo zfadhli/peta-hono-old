@@ -195,7 +195,7 @@ export function buildOpenAPISpec(
 	info: InfoObject,
 	options?: { basePath?: string },
 ): OpenAPIObject {
-	const { basePath } = options ?? {};
+	const basePath = options?.basePath ?? "/api";
 	const s = (schema: unknown) => toOpenAPISchema(schema);
 	const paths: PathsObject = {};
 

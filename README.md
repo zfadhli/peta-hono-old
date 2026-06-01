@@ -139,7 +139,7 @@ getOpenAPISpec(
 ): OpenAPIObject
 ```
 
-`scanner` is optional — defaults to `honoScanner`. The `basePath` option strips a URL prefix before deriving auto-tags, so routes under `/api/pets` get tag `"pets"` instead of `"api"`.
+`scanner` is optional — defaults to `honoScanner`. The `basePath` option (default `"/api"`) strips a URL prefix before deriving auto-tags, so routes under `/api/pets` get tag `"pets"` instead of `"api"`. Pass `basePath: ""` to disable prefix stripping.
 
 ### `serveScalarUI(options)`
 
@@ -159,13 +159,14 @@ Uses the `<scalar-api-reference>` web component. The CDN URL is configurable for
 
 ### `loadRoutes(app, dir, options?)`
 
-Discovers and mounts route modules from a directory. Each subdirectory with an `index.ts` exporting a Hono instance (default export) is mounted at `/${name}`, or at `${basePath}/${name}` if `basePath` is given.
+Discovers and mounts route modules from a directory. Each subdirectory with an `index.ts` exporting a Hono instance (default export) is mounted at `${basePath}/${name}` where `basePath` defaults to `"/api"`.
 
 ```ts
 import { loadRoutes } from "peta-hono";
 
-await loadRoutes(app, "./routes");
-await loadRoutes(app, "./routes", { basePath: "/api" });  // mounts at /api/pets, /api/species
+await loadRoutes(app, "./routes");                          // mounts at /api/pets, /api/species
+await loadRoutes(app, "./routes", { basePath: "/v2" });     // mounts at /v2/pets, /v2/species
+await loadRoutes(app, "./routes", { basePath: "" });        // mounts at /pets, /species
 ```
 
 Convention:
@@ -180,7 +181,7 @@ routes/
 
 Also accepts factory functions. Errors in individual route files are logged — a bad route doesn't crash the app.
 
-When using `basePath` with `loadRoutes`, pass the same `basePath` to `getOpenAPISpec` so auto-tags are derived correctly.
+Since both `loadRoutes` and `getOpenAPISpec` default to `"/api"`, auto-tags are derived correctly without extra config in most cases. For a custom `basePath`, pass the same value to both.
 
 ### `setOnValidationError(handler)`
 

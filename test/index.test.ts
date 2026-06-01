@@ -430,11 +430,11 @@ describe("honoScanner", () => {
 // loader.ts
 // ---------------------------------------------------------------------------
 describe("loadRoutes", () => {
-	it("loads and mounts route modules", async () => {
+	it("loads and mounts route modules under default /api basePath", async () => {
 		const app = new Hono();
 		await loadRoutes(app, "examples/structured/routes");
 		const spec = getOpenAPISpec(app, { title: "T", version: "1.0.0" });
-		expect(spec.paths!["/pets"]?.get?.summary).toBe("List all pets");
+		expect(spec.paths!["/api/pets"]?.get?.summary).toBe("List all pets");
 	});
 
 	it("does not crash on invalid directories", async () => {
@@ -444,20 +444,20 @@ describe("loadRoutes", () => {
 		expect(spec.paths).toEqual({});
 	});
 
-	it("mounts under basePath when provided", async () => {
+	it("mounts under custom basePath when provided", async () => {
 		const app = new Hono();
 		await loadRoutes(app, "examples/structured/routes", {
-			basePath: "/api",
+			basePath: "/v2",
 		});
 		const spec = getOpenAPISpec(
 			app,
 			{ title: "T", version: "1.0.0" },
 			undefined,
-			{ basePath: "/api" },
+			{ basePath: "/v2" },
 		);
-		expect(spec.paths!["/api/pets"]?.get?.summary).toBe("List all pets");
-		expect(spec.paths!["/api/pets"]?.get?.tags).toEqual(["pets"]);
-		expect(spec.paths!["/api/species"]?.get?.tags).toEqual(["species"]);
+		expect(spec.paths!["/v2/pets"]?.get?.summary).toBe("List all pets");
+		expect(spec.paths!["/v2/pets"]?.get?.tags).toEqual(["pets"]);
+		expect(spec.paths!["/v2/species"]?.get?.tags).toEqual(["species"]);
 	});
 });
 
@@ -781,7 +781,7 @@ describe("auto tags", () => {
 		expect(spec.paths!["/"]!.get!.tags).toEqual([]);
 	});
 
-	it("strips basePath before deriving tag", () => {
+	it("strips default /api basePath before deriving tag", () => {
 		const spec = buildOpenAPISpec(
 			[
 				{
@@ -802,7 +802,6 @@ describe("auto tags", () => {
 				},
 			],
 			{ title: "Test", version: "1.0.0" },
-			{ basePath: "/api" },
 		);
 		expect(spec.paths!["/api/pets"]!.get!.tags).toEqual(["pets"]);
 		expect(spec.paths!["/api/species"]!.post!.tags).toEqual(["species"]);
