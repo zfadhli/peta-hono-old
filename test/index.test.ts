@@ -100,7 +100,7 @@ describe("buildOpenAPISpec", () => {
 			{ title: "Test", version: "1.0.0" },
 		);
 
-		const params = spec.paths!["/pets/:id"]!.get!.parameters!;
+		const params = spec.paths!["/pets/{id}"]!.get!.parameters!;
 		expect(params).toHaveLength(1);
 		expect(params[0]!.name).toBe("id");
 		expect(params[0]!.in).toBe("path");
@@ -204,7 +204,7 @@ describe("buildOpenAPISpec", () => {
 		);
 
 		const s = spec as any;
-		const responses = s.paths["/pets/:id"].get.responses;
+		const responses = s.paths["/pets/{id}"].get.responses;
 		expect(responses["200"].description).toBe("OK");
 		expect(
 			responses["200"].content["application/json"].schema.properties,
@@ -676,8 +676,8 @@ describe("auto operationId", () => {
 		);
 		expect(spec.paths!["/pets"]!.get!.operationId).toBe("getPets");
 		expect(spec.paths!["/pets"]!.post!.operationId).toBe("postPets");
-		expect(spec.paths!["/pets/:id"]!.get!.operationId).toBe("getPetsById");
-		expect(spec.paths!["/pets/:id"]!.delete!.operationId).toBe(
+		expect(spec.paths!["/pets/{id}"]!.get!.operationId).toBe("getPetsById");
+		expect(spec.paths!["/pets/{id}"]!.delete!.operationId).toBe(
 			"deletePetsById",
 		);
 	});
@@ -741,7 +741,7 @@ describe("auto tags", () => {
 			{ title: "Test", version: "1.0.0" },
 		);
 		expect(spec.paths!["/pets"]!.get!.tags).toEqual(["pets"]);
-		expect(spec.paths!["/pets/:id"]!.get!.tags).toEqual(["pets"]);
+		expect(spec.paths!["/pets/{id}"]!.get!.tags).toEqual(["pets"]);
 		expect(spec.paths!["/users"]!.get!.tags).toEqual(["users"]);
 		expect(spec.paths!["/health/status"]!.get!.tags).toEqual(["health"]);
 	});
@@ -1269,7 +1269,7 @@ describe("integration", () => {
 		expect(s.openapi).toBe("3.1.0");
 		expect(s.info.title).toBe("Pet Store");
 
-		const getOp = s.paths["/pets/:id"].get;
+		const getOp = s.paths["/pets/{id}"].get;
 		expect(getOp.summary).toBe("Get pet");
 		expect(getOp.parameters).toHaveLength(1);
 		expect(getOp.parameters[0].name).toBe("id");

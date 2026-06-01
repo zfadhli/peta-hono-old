@@ -131,9 +131,13 @@ function normalizeRequestBody(value: unknown):
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
+function honoPathToOpenAPI(path: string): string {
+	return path.replace(/:(\w+)/g, "{$1}");
+}
+
 function parsePathParams(path: string): string[] {
 	const params: string[] = [];
-	const regex = /:(\w+)/g;
+	const regex = /{(\w+)}/g;
 	let match: RegExpExecArray | null;
 	while ((match = regex.exec(path)) !== null) {
 		params.push(match[1]!);
@@ -160,8 +164,14 @@ function extractProperties(
 
 function autoOperationId(method: string, path: string): string {
 	const cleanPath = path
-		.replace(/\{|\}/g, "")
-		.replace(/:\w+/g, (m) => `By${m[1]!.toUpperCase() + m.slice(2)}`)
+		.replace(
+			/{(\w+)}/g,
+			(_m, name) => `By${name[0]!.toUpperCase() + name.slice(1)}`,
+		)
+		.replace(
+			/:(\w+)/g,
+			(_m, name) => `By${name[0]!.toUpperCase() + name.slice(1)}`,
+		)
 		.replace(/\/+/g, "/")
 		.replace(/^\//, "");
 	const segments = cleanPath.split("/").filter(Boolean);
@@ -175,7 +185,7 @@ function autoTags(path: string, basePath?: string): string[] {
 	const stripped =
 		basePath && path.startsWith(basePath) ? path.slice(basePath.length) : path;
 	const segment = stripped.replace(/^\//, "").split("/").filter(Boolean)[0];
-	if (!segment || segment.startsWith(":")) return [];
+	if (!segment || segment.startsWith(":") || segment.startsWith("{")) return [];
 	return [segment];
 }
 
@@ -213,7 +223,8 @@ export function buildOpenAPISpec(
 			);
 		});
 
-	for (const { path, method, config } of tagged) {
+	for (const { path: rawPath, method, config } of tagged) {
+		const path = honoPathToOpenAPI(rawPath);
 		const pathItem = (paths[path] ??= {});
 
 		const parameters: ParameterObject[] = [];
