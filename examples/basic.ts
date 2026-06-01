@@ -50,8 +50,8 @@ app.post(
 		.requestBody(CreatePet)
 		.response(201, Pet)
 		.response(400, "Invalid input")
-		.handle(async (c) => {
-			const body = (await c.req.json()) as typeof CreatePet.infer;
+		.handle((c) => {
+			const body = c.req.valid("json");
 			const pet = { id: nextId++, name: body.name, species: body.species };
 			pets.push(pet as (typeof pets)[number]);
 			return c.json(pet, 201);
@@ -79,10 +79,10 @@ app.patch(
 		.requestBody(UpdatePet)
 		.response(200, Pet)
 		.response(404, "Not found")
-		.handle(async (c) => {
+		.handle((c) => {
 			const pet = pets.find((p) => p.id === Number(c.req.param("id")));
 			if (!pet) return c.json({ error: "not found" }, 404);
-			const body = (await c.req.json()) as typeof UpdatePet.infer;
+			const body = c.req.valid("json");
 			if (body?.name) pet.name = body.name;
 			if (body?.species) pet.species = body.species;
 			return c.json(pet);

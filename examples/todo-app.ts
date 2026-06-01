@@ -44,8 +44,8 @@ app.post(
 		.requestBody(CreateTodo)
 		.response(201, Todo)
 		.response(400, ErrorResponse)
-		.handle(async (c) => {
-			const body = (await c.req.json()) as typeof CreateTodo.infer;
+		.handle((c) => {
+			const body = c.req.valid("json");
 			const todo = {
 				id: nextId++,
 				title: body.title.trim(),
@@ -99,10 +99,10 @@ app.patch(
 		.requestBody(UpdateTodo)
 		.response(200, Todo)
 		.response(404, ErrorResponse)
-		.handle(async (c) => {
+		.handle((c) => {
 			const todo = todos.find((t) => t.id === Number(c.req.param("id")));
 			if (!todo) return c.json({ error: "not found" }, 404);
-			const body = (await c.req.json()) as typeof UpdateTodo.infer;
+			const body = c.req.valid("json");
 			if (body?.title?.trim()) todo.title = body.title.trim();
 			if (body?.completed !== undefined) todo.completed = body.completed;
 			return c.json(todo);

@@ -788,8 +788,8 @@ describe("runtime validation", () => {
 			route()
 				.requestBody(type({ name: "string>0" }))
 				.response(201, { description: "Created" })
-				.handle(async (c) => {
-					const body = await c.req.json();
+				.handle((c) => {
+					const body = c.req.valid("json");
 					return c.json(body, 201);
 				}),
 		);

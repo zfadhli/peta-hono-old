@@ -42,8 +42,8 @@ app.post(
 		.requestBody(CreateSpecies)
 		.response(201, Species)
 		.response(400, "Invalid input")
-		.handle(async (c) => {
-			const body = (await c.req.json()) as typeof CreateSpecies.infer;
+		.handle((c) => {
+			const body = c.req.valid("json");
 			const entry = { id: nextId++, name: body.name };
 			species.push(entry);
 			return c.json(entry, 201);
