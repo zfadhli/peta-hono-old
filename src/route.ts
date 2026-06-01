@@ -32,20 +32,10 @@ export function setOnValidationError(
 
 function createValidator(
 	target: "json" | "query" | "param" | "header",
-	schema: unknown,
+	schema: ArkTypeSchema,
 ): MiddlewareHandler {
 	return validator(target, async (value, c) => {
-		const std = (
-			schema as {
-				"~standard": {
-					validate: (v: unknown) => {
-						issues?: Iterable<unknown>;
-						value?: unknown;
-					};
-				};
-			}
-		)["~standard"];
-		const result = await std.validate(value);
+		const result = await schema["~standard"].validate(value);
 
 		if (Array.isArray(result)) {
 			return onValidationError(result, c);
@@ -78,7 +68,7 @@ export class RouteBuilder<B = never, Q = never, P = never, Hd = never> {
 		query?: unknown;
 		params?: unknown;
 		headers?: unknown;
-		responses: Record<string, unknown>;
+		responses: Record<string, ArkTypeSchema | string | Record<string, unknown>>;
 	} = { responses: {} };
 
 	summary(s: string): this {
@@ -140,16 +130,24 @@ export class RouteBuilder<B = never, Q = never, P = never, Hd = never> {
 		const validators: MiddlewareHandler[] = [];
 
 		if (this._config.requestBody != null) {
-			validators.push(createValidator("json", this._config.requestBody));
+			validators.push(
+				createValidator("json", this._config.requestBody as ArkTypeSchema),
+			);
 		}
 		if (this._config.query != null) {
-			validators.push(createValidator("query", this._config.query));
+			validators.push(
+				createValidator("query", this._config.query as ArkTypeSchema),
+			);
 		}
 		if (this._config.params != null) {
-			validators.push(createValidator("param", this._config.params));
+			validators.push(
+				createValidator("param", this._config.params as ArkTypeSchema),
+			);
 		}
 		if (this._config.headers != null) {
-			validators.push(createValidator("header", this._config.headers));
+			validators.push(
+				createValidator("header", this._config.headers as ArkTypeSchema),
+			);
 		}
 
 		const routeConfig: RouteConfig = {

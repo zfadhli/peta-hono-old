@@ -1,6 +1,13 @@
+type ArkTypeResult =
+	| { issues?: Iterable<unknown>; value?: unknown }
+	| Iterable<unknown>;
+
 export interface ArkTypeSchema {
 	toJsonSchema(): unknown;
 	infer: unknown;
+	"~standard": {
+		validate: (v: unknown) => ArkTypeResult | Promise<ArkTypeResult>;
+	};
 }
 
 export type TypedContext<B, Q, P, Hd> = import("hono").Context & {
@@ -111,7 +118,6 @@ export type StatusCode =
 
 export type ResponseValue =
 	| string
-	| unknown
 	| { description?: string; content?: Record<string, { schema: unknown }> };
 
 export interface RouteConfig {
