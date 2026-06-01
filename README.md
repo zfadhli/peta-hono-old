@@ -186,7 +186,9 @@ Uses the `<scalar-api-reference>` web component. The CDN URL is configurable for
 
 ### `loadRoutes(app, dir, options?)`
 
-Discovers and mounts route modules from a directory. Each subdirectory with an `index.ts` exporting a Hono instance (default export) is mounted at `${basePath}/${name}` where `basePath` defaults to `"/api"`.
+Discovers and mounts route modules from a directory tree. Each subdirectory with an `index.ts` exporting a Hono instance (default export) is mounted as a sub-router at `${basePath}/${name}` where `basePath` defaults to `"/api"`.
+
+Directories named `[param]` are converted to `:param` path segments for dynamic routing. Directories without `index.ts` (gaps) accumulate their path until a child directory with `index.ts` is found.
 
 ```ts
 import { loadRoutes } from "peta-hono";
@@ -201,10 +203,20 @@ Convention:
 ```
 routes/
   pets/
-    index.ts    → export default new Hono()   → mounted at /api/pets (/pets with basePath: "")
+    index.ts              → /api/pets
+    [id]/
+      index.ts            → /api/pets/:id
+      comments/
+        index.ts          → /api/pets/:id/comments
   species/
-    index.ts    → export default new Hono()   → mounted at /api/species (/species with basePath: "")
+    index.ts              → /api/species
+  admin/                          ← no index.ts (gap)
+    [id]/
+      settings/
+        index.ts          → /api/admin/:id/settings  ← mounted on app, not sub-router
 ```
+
+Each level can have its own `index.ts` — nesting is recursive and mirrors the URL structure. `[param]` directories become `:param` path segments. Gap directories (no `index.ts`) accumulate their path; the next `index.ts` found deeper mounts on the original parent at the full accumulated path.
 
 Also accepts factory functions. Errors in individual route files are logged — a bad route doesn't crash the app.
 
@@ -261,7 +273,7 @@ No Hono subclass, no monkey-patching — works with vanilla `new Hono()`.
 
 ```bash
 bun run build    # tsdown → dist/index.mjs + dist/index.d.mts
-bun run test     # 63 tests
+bun run test     # 74 tests
 ```
 
 ## License
