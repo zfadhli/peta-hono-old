@@ -7,10 +7,9 @@ export {
 	route,
 	setOnValidationError,
 } from "./route.ts";
-export type { HtmlContext, ScalarUIOptions } from "./scalar.ts";
+export type { ScalarUIOptions } from "./scalar.ts";
 export { serveScalarUI } from "./scalar.ts";
-export { toOpenAPISchema } from "./schemas.ts";
-export { buildOpenAPISpec, getOpenAPISpec } from "./spec.ts";
+export { buildOpenAPISpec, getOpenAPISpec, toOpenAPISchema } from "./spec.ts";
 export type {
 	InfoObject,
 	OpenAPIObject,

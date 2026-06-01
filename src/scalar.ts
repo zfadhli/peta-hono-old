@@ -6,10 +6,6 @@ export interface ScalarUIOptions {
 	cdnUrl?: string;
 }
 
-export interface HtmlContext {
-	html(html: string): Response | Promise<Response>;
-}
-
 function escapeHtml(str: string): string {
 	return str
 		.replace(/&/g, "&amp;")
@@ -51,7 +47,9 @@ function generateScalarHTML(options: ScalarUIOptions): string {
 
 export function serveScalarUI(
 	options: ScalarUIOptions,
-): (c: HtmlContext) => Response | Promise<Response> {
+): (c: {
+	html(html: string): Response | Promise<Response>;
+}) => Response | Promise<Response> {
 	const html = generateScalarHTML(options);
 	return (c) => c.html(html);
 }

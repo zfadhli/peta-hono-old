@@ -1,5 +1,4 @@
 import { honoScanner } from "./hono-scanner.ts";
-import { toOpenAPISchema } from "./schemas.ts";
 import type {
 	InfoObject,
 	OpenAPIObject,
@@ -15,6 +14,41 @@ import type {
 
 function isArkType(value: unknown): boolean {
 	return typeof value === "function" && "toJsonSchema" in value;
+}
+
+export function toOpenAPISchema(schema: unknown): SchemaObject {
+	if (schema === null || schema === undefined) return {};
+
+	if (isArkType(schema)) {
+		try {
+			return (
+				schema as unknown as { toJsonSchema(): Record<string, unknown> }
+			).toJsonSchema();
+		} catch (err) {
+			console.warn(
+				"[peta-hono] schema conversion failed:",
+				err instanceof Error ? err.message : err,
+			);
+			return {};
+		}
+	}
+
+	if (typeof schema === "object" && !Array.isArray(schema)) {
+		return schema as SchemaObject;
+	}
+
+	return {};
+}
+
+function mapContentSchemas(
+	content: Record<string, { schema: unknown }>,
+	convert: (schema: unknown) => SchemaObject,
+): Record<string, { schema: SchemaObject }> {
+	const result: Record<string, { schema: SchemaObject }> = {};
+	for (const [mediaType, { schema }] of Object.entries(content)) {
+		result[mediaType] = { schema: convert(schema) };
+	}
+	return result;
 }
 
 // ---------------------------------------------------------------------------
@@ -209,16 +243,10 @@ export function buildOpenAPISpec(
 		if (config.requestBody) {
 			const normalized = normalizeRequestBody(config.requestBody);
 			if (normalized) {
-				const content: Record<string, { schema: SchemaObject }> = {};
-				for (const [mediaType, { schema }] of Object.entries(
-					normalized.content,
-				)) {
-					content[mediaType] = { schema: s(schema) };
-				}
 				operation.requestBody = {
 					description: normalized.description,
 					required: normalized.required,
-					content,
+					content: mapContentSchemas(normalized.content, s),
 				};
 			}
 		}
@@ -233,13 +261,7 @@ export function buildOpenAPISpec(
 				description: normalized.description,
 			};
 			if (normalized.content) {
-				const content: Record<string, { schema: SchemaObject }> = {};
-				for (const [mediaType, { schema }] of Object.entries(
-					normalized.content,
-				)) {
-					content[mediaType] = { schema: s(schema) };
-				}
-				resp.content = content;
+				resp.content = mapContentSchemas(normalized.content, s);
 			}
 			responses[status] = resp;
 		}

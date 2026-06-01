@@ -4,6 +4,7 @@ import { Hono } from "hono";
 import { honoScanner } from "../src/hono-scanner.ts";
 import { loadRoutes } from "../src/index.ts";
 import { getRouteMeta, route, setOnValidationError } from "../src/route.ts";
+
 import { serveScalarUI } from "../src/scalar.ts";
 import { buildOpenAPISpec, getOpenAPISpec } from "../src/spec.ts";
 import type { RouteScanner } from "../src/types.ts";
@@ -23,12 +24,12 @@ describe("route()", () => {
 		expect(meta!.summary).toBe("Test route");
 	});
 
-	it("handler still works when called", () => {
+	it("handler still works when called", async () => {
 		const handler = route()
 			.response(200, { description: "OK" })
 			.handle(() => new Response("called"));
 
-		const res = handler(
+		const res = await handler(
 			{ req: { valid: () => undefined } } as any,
 			async () => {},
 		);
@@ -876,6 +877,27 @@ describe("runtime validation", () => {
 
 		restore();
 	});
+
+	it("respects per-route validation error handler via chain method", async () => {
+		const app = new Hono();
+		app.post(
+			"/pets",
+			route()
+				.onValidationError((issues, c) => c.json({ error: "Invalid" }, 422))
+				.requestBody(type({ name: "string>0" }))
+				.response(201, { description: "Created" })
+				.handle((c) => c.json({ ok: true }, 201)),
+		);
+
+		const res = await app.request("/pets", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ name: "" }),
+		});
+
+		expect(res.status).toBe(422);
+		expect(await res.json()).toEqual({ error: "Invalid" });
+	});
 });
 
 // ---------------------------------------------------------------------------
@@ -938,3 +960,7 @@ describe("integration", () => {
 		).toBe("object");
 	});
 });
+
+// ---------------------------------------------------------------------------
+// createValidator — direct unit tests for validation result branches
+// ---------------------------------------------------------------------------

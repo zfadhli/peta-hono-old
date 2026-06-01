@@ -30,20 +30,22 @@ export function setOnValidationError(
 	};
 }
 
-function createValidator(
+/** @internal */
+export function createValidator(
 	target: "json" | "query" | "param" | "header",
 	schema: ArkTypeSchema,
+	onError: ValidationErrorHandler,
 ): MiddlewareHandler {
 	return validator(target, async (value, c) => {
 		const result = await schema["~standard"].validate(value);
 
 		if (Array.isArray(result)) {
-			return onValidationError(result, c);
+			return onError(result, c);
 		}
 
 		const r = result as { issues?: Iterable<unknown>; value?: unknown };
 		if (r.issues) {
-			return onValidationError([...r.issues], c);
+			return onError([...r.issues], c);
 		}
 
 		if ("value" in r && r.value !== undefined) {
@@ -64,12 +66,20 @@ export class RouteBuilder<B = never, Q = never, P = never, Hd = never> {
 		operationId?: string;
 		tags?: string[];
 		deprecated?: boolean;
-		requestBody?: unknown;
-		query?: unknown;
-		params?: unknown;
-		headers?: unknown;
+		requestBody?: ArkTypeSchema;
+		query?: ArkTypeSchema;
+		params?: ArkTypeSchema;
+		headers?: ArkTypeSchema;
 		responses: Record<string, ArkTypeSchema | string | Record<string, unknown>>;
+		onValidationError?: ValidationErrorHandler;
 	} = { responses: {} };
+
+	private static readonly VALIDATOR_MAP = [
+		["requestBody", "json"] as const,
+		["query", "query"] as const,
+		["params", "param"] as const,
+		["headers", "header"] as const,
+	] as const;
 
 	summary(s: string): this {
 		this._config.summary = s;
@@ -124,66 +134,74 @@ export class RouteBuilder<B = never, Q = never, P = never, Hd = never> {
 		return this;
 	}
 
+	onValidationError(handler: ValidationErrorHandler): this {
+		this._config.onValidationError = handler;
+		return this;
+	}
+
 	handle(
 		handler: (c: TypedContext<B, Q, P, Hd>) => Response | Promise<Response>,
 	): MiddlewareHandler {
+		const onError = this._config.onValidationError ?? onValidationError;
+		const validators = this.buildValidators(onError);
+		const routeConfig = this.buildRouteConfig(
+			handler as (...args: unknown[]) => unknown,
+		);
+		const wrapped = this.composeHandler(validators, handler);
+		return this.attachRouteMeta(wrapped, routeConfig);
+	}
+
+	private buildValidators(
+		onError: ValidationErrorHandler,
+	): MiddlewareHandler[] {
 		const validators: MiddlewareHandler[] = [];
+		for (const [key, target] of RouteBuilder.VALIDATOR_MAP) {
+			const schema = this._config[key];
+			if (schema != null) {
+				validators.push(createValidator(target, schema, onError));
+			}
+		}
+		return validators;
+	}
 
-		if (this._config.requestBody != null) {
-			validators.push(
-				createValidator("json", this._config.requestBody as ArkTypeSchema),
-			);
-		}
-		if (this._config.query != null) {
-			validators.push(
-				createValidator("query", this._config.query as ArkTypeSchema),
-			);
-		}
-		if (this._config.params != null) {
-			validators.push(
-				createValidator("param", this._config.params as ArkTypeSchema),
-			);
-		}
-		if (this._config.headers != null) {
-			validators.push(
-				createValidator("header", this._config.headers as ArkTypeSchema),
-			);
-		}
-
-		const routeConfig: RouteConfig = {
+	private buildRouteConfig(
+		handler: (...args: unknown[]) => unknown,
+	): RouteConfig {
+		return {
 			...this._config,
 			responses: this._config.responses as RouteConfig["responses"],
-			handler: handler as (...args: unknown[]) => unknown,
+			handler,
 		};
+	}
 
-		const wrapped = (
-			validators.length === 0
-				? (c: Context) => handler(c as unknown as TypedContext<B, Q, P, Hd>)
-				: async (c: Context, next: Next) => {
-						let i = 0;
-						const run = async (): Promise<Response | undefined> => {
-							if (i < validators.length) {
-								const result = await validators[i++]!(
-									c,
-									run as unknown as Next,
-								);
-								return result ?? undefined;
-							}
-							const result = await handler(
-								c as unknown as TypedContext<B, Q, P, Hd>,
-							);
-							return result ?? undefined;
-						};
-						return run();
-					}
-		) as MiddlewareHandler;
+	private composeHandler(
+		validators: MiddlewareHandler[],
+		handler: (c: TypedContext<B, Q, P, Hd>) => Response | Promise<Response>,
+	): MiddlewareHandler {
+		return async (c: Context, _next: Next): Promise<Response | undefined> => {
+			const run = async (i: number): Promise<Response | undefined> => {
+				if (i < validators.length) {
+					const result = await validators[i]!(
+						c,
+						run.bind(null, i + 1) as unknown as Next,
+					);
+					return result ?? undefined;
+				}
+				return handler(c as unknown as TypedContext<B, Q, P, Hd>) ?? undefined;
+			};
+			return run(0);
+		};
+	}
 
-		Object.defineProperty(wrapped, OPENAPI_META, {
-			value: routeConfig,
+	private attachRouteMeta(
+		handler: MiddlewareHandler,
+		config: RouteConfig,
+	): MiddlewareHandler {
+		Object.defineProperty(handler, OPENAPI_META, {
+			value: config,
 			writable: false,
 		});
-
-		return wrapped;
+		return handler;
 	}
 }
 
