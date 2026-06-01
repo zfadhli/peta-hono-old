@@ -1,8 +1,12 @@
-import type { Context, MiddlewareHandler } from "hono";
+import type { Context, MiddlewareHandler, Next } from "hono";
 import { validator } from "hono/validator";
 import type { RouteConfig } from "./types.ts";
 
 const OPENAPI_META = Symbol("openapi-meta");
+
+interface HandlerWithMeta {
+	[OPENAPI_META]?: RouteConfig;
+}
 
 function isArkType(schema: unknown): boolean {
 	return typeof schema === "function" && "toJsonSchema" in schema;
@@ -56,9 +60,16 @@ function createValidator(
 	schema: unknown,
 ): MiddlewareHandler {
 	return validator(target, async (value, c) => {
-		const std = (schema as { "~standard": { validate: (v: unknown) => any } })[
-			"~standard"
-		];
+		const std = (
+			schema as {
+				"~standard": {
+					validate: (v: unknown) => {
+						issues?: Iterable<unknown>;
+						value?: unknown;
+					};
+				};
+			}
+		)["~standard"];
 		const result = await std.validate(value);
 
 		if (Array.isArray(result)) {
@@ -100,7 +111,7 @@ export function defineRoute<T extends (c: Context, ...args: any[]) => any>(
 		let i = 0;
 		const run = async (): Promise<Response | undefined> => {
 			if (i < validators.length) {
-				const result = await validators[i++]!(c, run as any);
+				const result = await validators[i++]!(c, run as unknown as Next);
 				return result ?? undefined;
 			}
 			const result = await handler(c, next);
@@ -118,7 +129,5 @@ export function defineRoute<T extends (c: Context, ...args: any[]) => any>(
 
 export function getRouteMeta(handler: unknown): RouteConfig | undefined {
 	if (typeof handler !== "function") return undefined;
-	return (handler as unknown as Record<symbol, unknown>)[OPENAPI_META] as
-		| RouteConfig
-		| undefined;
+	return (handler as HandlerWithMeta)[OPENAPI_META];
 }
