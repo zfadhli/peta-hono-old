@@ -180,6 +180,14 @@ function autoTags(path: string): string[] {
 // ---------------------------------------------------------------------------
 // Spec builder
 // ---------------------------------------------------------------------------
+const METHOD_ORDER: Record<string, number> = {
+	get: 0,
+	post: 1,
+	put: 2,
+	delete: 3,
+	patch: 4,
+};
+
 export function buildOpenAPISpec(
 	routes: RouteEntry[],
 	info: InfoObject,
@@ -187,7 +195,21 @@ export function buildOpenAPISpec(
 	const s = (schema: unknown) => toOpenAPISchema(schema);
 	const paths: PathsObject = {};
 
-	for (const { path, method, config } of routes) {
+	const tagged = routes
+		.map((r) => ({
+			...r,
+			tag: (r.config.tags ?? autoTags(r.path))[0] ?? "__untagged",
+		}))
+		.sort((a, b) => {
+			if (a.tag !== b.tag) return a.tag < b.tag ? -1 : 1;
+			if (a.path !== b.path) return a.path < b.path ? -1 : 1;
+			return (
+				(METHOD_ORDER[a.method.toLowerCase()] ?? 99) -
+				(METHOD_ORDER[b.method.toLowerCase()] ?? 99)
+			);
+		});
+
+	for (const { path, method, config } of tagged) {
 		const pathItem = (paths[path] ??= {});
 
 		const parameters: ParameterObject[] = [];
