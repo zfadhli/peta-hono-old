@@ -23,9 +23,7 @@ const UpdateTodo = type({
 	createdAt: "never",
 });
 const ErrorResponse = type({ error: "string" });
-const PaginationQuery = type({
-	page: "string",
-	limit: "string",
+const ListTodosQuery = type({
 	completed: "boolean | undefined",
 });
 
@@ -61,20 +59,17 @@ app.get(
 	"/todos",
 	route()
 		.summary("List todos")
-		.query(PaginationQuery)
+		.paginated()
+		.query(ListTodosQuery)
 		.response(200, type({ items: Todo }))
 		.handle((c) => {
-			const page = Number(c.req.query("page") ?? 1);
-			const limit = Number(c.req.query("limit") ?? 20);
-			const completed = c.req.query("completed");
+			const q = c.req.valid("query");
 			let filtered = [...todos];
-			if (completed === "true") filtered = filtered.filter((t) => t.completed);
-			if (completed === "false")
+			if (q.completed === true) filtered = filtered.filter((t) => t.completed);
+			if (q.completed === false)
 				filtered = filtered.filter((t) => !t.completed);
 			filtered.sort((a, b) => b.id - a.id);
-			return c.json(
-				filtered.slice((page - 1) * limit, (page - 1) * limit + limit),
-			);
+			return c.json(filtered.slice(q.offset, q.offset + q.limit));
 		}),
 );
 

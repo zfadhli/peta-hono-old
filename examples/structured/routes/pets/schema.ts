@@ -17,6 +17,5 @@ export const UpdatePet = type({
 });
 
 export const ListPetsQuery = type({
-	limit: "string",
-	offset: "string",
+	species: "'cat'|'dog'|'bird' | undefined",
 });

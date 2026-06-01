@@ -15,8 +15,6 @@ const UpdatePet = type({
 	species: "'cat'|'dog'|'bird' | undefined",
 });
 const ListPetsQuery = type({
-	limit: "string",
-	offset: "string",
 	species: "'cat'|'dog'|'bird' | undefined",
 });
 
@@ -31,15 +29,14 @@ app.get(
 	"/pets",
 	route()
 		.summary("List all pets")
+		.paginated({ maxLimit: 50 })
 		.query(ListPetsQuery)
 		.response(200, type({ items: Pet }))
 		.handle((c) => {
+			const q = c.req.valid("query");
 			let filtered = [...pets];
-			const species = c.req.query("species");
-			if (species) filtered = filtered.filter((p) => p.species === species);
-			const limit = Number(c.req.query("limit") ?? 10);
-			const offset = Number(c.req.query("offset") ?? 0);
-			return c.json(filtered.slice(offset, offset + limit));
+			if (q.species) filtered = filtered.filter((p) => p.species === q.species);
+			return c.json(filtered.slice(q.offset, q.offset + q.limit));
 		}),
 );
 

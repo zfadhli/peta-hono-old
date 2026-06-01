@@ -16,6 +16,7 @@ app.get(
 	"/",
 	route()
 		.summary("List all pets")
+		.paginated({ maxLimit: 50, defaultLimit: 10 })
 		.query(ListPetsQuery)
 		.response(200, {
 			description: "A list of pets",
@@ -28,7 +29,6 @@ app.get(
 							properties: {
 								id: { type: "number" },
 								name: { type: "string" },
-								species: { type: "string" },
 							},
 						},
 					},
@@ -36,12 +36,10 @@ app.get(
 			},
 		})
 		.handle((c) => {
+			const q = c.req.valid("query");
 			let filtered = [...pets];
-			const species = c.req.query("species");
-			if (species) filtered = filtered.filter((p) => p.species === species);
-			const limit = Number(c.req.query("limit") ?? 10);
-			const offset = Number(c.req.query("offset") ?? 0);
-			return c.json(filtered.slice(offset, offset + limit));
+			if (q.species) filtered = filtered.filter((p) => p.species === q.species);
+			return c.json(filtered.slice(q.offset, q.offset + q.limit));
 		}),
 );
 
