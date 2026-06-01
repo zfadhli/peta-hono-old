@@ -482,6 +482,13 @@ describe("serveScalarUI", () => {
 		expect(await res.text()).toContain("@scalar/api-reference");
 	});
 
+	it("loads Scalar as ESM module", async () => {
+		const handler = serveScalarUI({ specUrl: "/spec.json" });
+		const res = await handler(mockHtml(""));
+		const html = await res.text();
+		expect(html).toContain('type="module"');
+	});
+
 	it("escapes HTML in title", async () => {
 		const handler = serveScalarUI({
 			specUrl: "/spec.json",

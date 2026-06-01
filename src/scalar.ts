@@ -35,7 +35,7 @@ function generateScalarHTML(options: ScalarUIOptions): string {
   </style>
 </head>
 <body>
-  <script src="${escapeHtml(cdnUrl)}" crossorigin></script>
+  <script type="module" src="${escapeHtml(cdnUrl)}" crossorigin></script>
   <scalar-api-reference
     url="${specUrl}"
     theme="${theme}"
