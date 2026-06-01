@@ -77,6 +77,7 @@ route()
   .headers(ArkType type)       // validates + documents headers
   .requestBody(ArkType type)   // validates + documents request body
   .response(status, value)     // call: value is ArkType type, string, or full config
+  .onValidationError(handler)  // per-route override for validation failure response
   .handle(handler)             // terminal → returns Hono handler
 ```
 
@@ -163,6 +164,17 @@ const restore = setOnValidationError((issues, c) => {
 
 Default returns `{ error: 'Validation failed', issues }` with status 400.
 
+Per-route override via the chain method:
+
+```ts
+route()
+  .onValidationError((issues, c) => c.json({ error: "Invalid" }, 422))
+  .requestBody(type({ name: "string>0" }))
+  .handle((c) => c.json({ ok: true }, 201));
+```
+
+The per-route handler takes precedence over the global `setOnValidationError()`.
+
 ### `StatusCode`
 
 Union of common HTTP status codes for use in response definitions. Provides autocomplete while accepting any string.
@@ -187,7 +199,7 @@ No Hono subclass, no monkey-patching — works with vanilla `new Hono()`.
 
 ```bash
 bun run build    # tsdown → dist/index.mjs + dist/index.d.mts
-bun run test     # 49 tests
+bun run test     # 50 tests
 ```
 
 ## License

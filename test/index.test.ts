@@ -960,7 +960,3 @@ describe("integration", () => {
 		).toBe("object");
 	});
 });
-
-// ---------------------------------------------------------------------------
-// createValidator — direct unit tests for validation result branches
-// ---------------------------------------------------------------------------
