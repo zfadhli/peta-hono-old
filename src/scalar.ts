@@ -22,6 +22,7 @@ function generateScalarHTML(options: ScalarUIOptions): string {
 	const showSidebar = options.showSidebar ?? true;
 	const cdnUrl =
 		options.cdnUrl ?? "https://cdn.jsdelivr.net/npm/@scalar/api-reference";
+	const config = escapeHtml(JSON.stringify({ theme, showSidebar }));
 
 	return `<!doctype html>
 <html lang="en">
@@ -35,12 +36,8 @@ function generateScalarHTML(options: ScalarUIOptions): string {
   </style>
 </head>
 <body>
-  <script type="module" src="${escapeHtml(cdnUrl)}" crossorigin></script>
-  <scalar-api-reference
-    url="${specUrl}"
-    theme="${theme}"
-    :show-sidebar="${showSidebar}"
-  ></scalar-api-reference>
+  <div id="api-reference" data-url="${specUrl}" data-configuration="${config}"></div>
+  <script src="${escapeHtml(cdnUrl)}" crossorigin></script>
 </body>
 </html>`;
 }

@@ -152,6 +152,8 @@ Also accepts factory functions. Errors in individual route files are logged — 
 
 ### `setOnValidationError(handler)`
 
+> **Deprecated.** Use `.onValidationError()` on the route chain instead. Per-route handlers take precedence over the global handler.
+
 Customize the response returned when request validation fails. Returns a restore function.
 
 ```ts

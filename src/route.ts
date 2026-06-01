@@ -20,6 +20,7 @@ let onValidationError: ValidationErrorHandler = (issues, c) => {
 	return c.json({ error: "Validation failed", issues }, 400);
 };
 
+/** @deprecated Use {@link RouteBuilder.onValidationError} on the route chain instead. Per-route handlers take precedence over the global handler. */
 export function setOnValidationError(
 	handler: ValidationErrorHandler,
 ): () => void {
