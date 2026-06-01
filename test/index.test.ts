@@ -443,6 +443,22 @@ describe("loadRoutes", () => {
 		const spec = getOpenAPISpec(app, { title: "T", version: "1.0.0" });
 		expect(spec.paths).toEqual({});
 	});
+
+	it("mounts under basePath when provided", async () => {
+		const app = new Hono();
+		await loadRoutes(app, "examples/structured/routes", {
+			basePath: "/api",
+		});
+		const spec = getOpenAPISpec(
+			app,
+			{ title: "T", version: "1.0.0" },
+			undefined,
+			{ basePath: "/api" },
+		);
+		expect(spec.paths!["/api/pets"]?.get?.summary).toBe("List all pets");
+		expect(spec.paths!["/api/pets"]?.get?.tags).toEqual(["pets"]);
+		expect(spec.paths!["/api/species"]?.get?.tags).toEqual(["species"]);
+	});
 });
 
 // ---------------------------------------------------------------------------
@@ -763,6 +779,33 @@ describe("auto tags", () => {
 			{ title: "Test", version: "1.0.0" },
 		);
 		expect(spec.paths!["/"]!.get!.tags).toEqual([]);
+	});
+
+	it("strips basePath before deriving tag", () => {
+		const spec = buildOpenAPISpec(
+			[
+				{
+					path: "/api/pets",
+					method: "get",
+					config: {
+						responses: { 200: { description: "OK" } },
+						handler: () => new Response(),
+					},
+				},
+				{
+					path: "/api/species",
+					method: "post",
+					config: {
+						responses: { 201: { description: "Created" } },
+						handler: () => new Response(),
+					},
+				},
+			],
+			{ title: "Test", version: "1.0.0" },
+			{ basePath: "/api" },
+		);
+		expect(spec.paths!["/api/pets"]!.get!.tags).toEqual(["pets"]);
+		expect(spec.paths!["/api/species"]!.post!.tags).toEqual(["species"]);
 	});
 });
 

@@ -13,9 +13,14 @@ import { Hono } from "hono";
  *     species/
  *       index.ts    → export default new Hono()  or  export function routes()
  *
- * Each sub-router is mounted at `/${subdirectoryName}`.
+ * Each sub-router is mounted at `/${subdirectoryName}`, or at
+ * `${basePath}/${subdirectoryName}` if `basePath` is provided.
  */
-export async function loadRoutes(app: Hono, dir: string): Promise<void> {
+export async function loadRoutes(
+	app: Hono,
+	dir: string,
+	options?: { basePath?: string },
+): Promise<void> {
 	const resolvedDir = resolve(dir);
 
 	let entries: string[];
@@ -26,6 +31,11 @@ export async function loadRoutes(app: Hono, dir: string): Promise<void> {
 		return;
 	}
 
+	const mount = (entry: string) =>
+		options?.basePath
+			? `${options.basePath.replace(/\/+$/, "")}/${entry}`
+			: `/${entry}`;
+
 	for (const entry of entries) {
 		const fullPath = join(resolvedDir, entry);
 		if (!statSync(fullPath).isDirectory()) continue;
@@ -35,11 +45,11 @@ export async function loadRoutes(app: Hono, dir: string): Promise<void> {
 			const router: unknown = mod.default ?? mod.routes ?? mod.router;
 
 			if (router instanceof Hono) {
-				app.route(`/${entry}`, router);
+				app.route(mount(entry), router);
 			} else if (typeof router === "function") {
 				const result = router();
 				if (result instanceof Hono) {
-					app.route(`/${entry}`, result);
+					app.route(mount(entry), result);
 				}
 			}
 		} catch (err) {

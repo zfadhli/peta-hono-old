@@ -102,15 +102,20 @@ The handler callback receives a `TypedContext` with typed `.valid()` overloads m
 
 On validation failure, the route returns `{ error: 'Validation failed', issues: [...] }` with status 400.
 
-### `getOpenAPISpec(app, info, scanner?)`
+### `getOpenAPISpec(app, info, scanner?, options?)`
 
 Scans `app.routes` for handlers with OpenAPI metadata and builds the OpenAPI 3.1 document.
 
 ```ts
-getOpenAPISpec(app: Hono, info: InfoObject, scanner?: RouteScanner): OpenAPIObject
+getOpenAPISpec(
+  app: Hono,
+  info: InfoObject,
+  scanner?: RouteScanner,
+  options?: { basePath?: string },
+): OpenAPIObject
 ```
 
-Optional `scanner` for testing or custom route discovery.
+`scanner` is optional — defaults to `honoScanner`. The `basePath` option strips a URL prefix before deriving auto-tags, so routes under `/api/pets` get tag `"pets"` instead of `"api"`.
 
 ### `serveScalarUI(options)`
 
@@ -128,14 +133,15 @@ serveScalarUI({
 
 Uses the `<scalar-api-reference>` web component. The CDN URL is configurable for pinning versions or self-hosting.
 
-### `loadRoutes(app, dir)`
+### `loadRoutes(app, dir, options?)`
 
-Discovers and mounts route modules from a directory. Each subdirectory with an `index.ts` exporting a Hono instance (default export) is mounted at `/${name}`.
+Discovers and mounts route modules from a directory. Each subdirectory with an `index.ts` exporting a Hono instance (default export) is mounted at `/${name}`, or at `${basePath}/${name}` if `basePath` is given.
 
 ```ts
 import { loadRoutes } from "peta-hono";
 
 await loadRoutes(app, "./routes");
+await loadRoutes(app, "./routes", { basePath: "/api" });  // mounts at /api/pets, /api/species
 ```
 
 Convention:
@@ -143,12 +149,14 @@ Convention:
 ```
 routes/
   pets/
-    index.ts    → export default new Hono()   → mounted at /pets
+    index.ts    → export default new Hono()   → mounted at /pets or /api/pets
   species/
-    index.ts    → export default new Hono()   → mounted at /species
+    index.ts    → export default new Hono()   → mounted at /species or /api/species
 ```
 
 Also accepts factory functions. Errors in individual route files are logged — a bad route doesn't crash the app.
+
+When using `basePath` with `loadRoutes`, pass the same `basePath` to `getOpenAPISpec` so auto-tags are derived correctly.
 
 ### `setOnValidationError(handler)`
 

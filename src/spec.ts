@@ -171,8 +171,10 @@ function autoOperationId(method: string, path: string): string {
 	);
 }
 
-function autoTags(path: string): string[] {
-	const segment = path.replace(/^\//, "").split("/").filter(Boolean)[0];
+function autoTags(path: string, basePath?: string): string[] {
+	const stripped =
+		basePath && path.startsWith(basePath) ? path.slice(basePath.length) : path;
+	const segment = stripped.replace(/^\//, "").split("/").filter(Boolean)[0];
 	if (!segment || segment.startsWith(":")) return [];
 	return [segment];
 }
@@ -191,14 +193,16 @@ const METHOD_ORDER: Record<string, number> = {
 export function buildOpenAPISpec(
 	routes: RouteEntry[],
 	info: InfoObject,
+	options?: { basePath?: string },
 ): OpenAPIObject {
+	const { basePath } = options ?? {};
 	const s = (schema: unknown) => toOpenAPISchema(schema);
 	const paths: PathsObject = {};
 
 	const tagged = routes
 		.map((r) => ({
 			...r,
-			tag: (r.config.tags ?? autoTags(r.path))[0] ?? "__untagged",
+			tag: (r.config.tags ?? autoTags(r.path, basePath))[0] ?? "__untagged",
 		}))
 		.sort((a, b) => {
 			if (a.tag !== b.tag) return a.tag < b.tag ? -1 : 1;
@@ -259,7 +263,7 @@ export function buildOpenAPISpec(
 		if (config.summary) operation.summary = config.summary;
 		if (config.description) operation.description = config.description;
 		if (config.tags) operation.tags = config.tags;
-		else operation.tags = autoTags(path);
+		else operation.tags = autoTags(path, basePath);
 		if (parameters.length > 0) operation.parameters = parameters;
 
 		if (config.requestBody) {
@@ -317,7 +321,8 @@ export function buildOpenAPISpec(
 export function getOpenAPISpec(
 	app: unknown,
 	info: InfoObject,
-	scanner: RouteScanner = honoScanner,
+	scanner?: RouteScanner,
+	options?: { basePath?: string },
 ): OpenAPIObject {
-	return buildOpenAPISpec(scanner.scan(app), info);
+	return buildOpenAPISpec((scanner ?? honoScanner).scan(app), info, options);
 }
