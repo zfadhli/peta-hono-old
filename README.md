@@ -174,9 +174,9 @@ Convention:
 ```
 routes/
   pets/
-    index.ts    → export default new Hono()   → mounted at /pets or /api/pets
+    index.ts    → export default new Hono()   → mounted at /api/pets (/pets with basePath: "")
   species/
-    index.ts    → export default new Hono()   → mounted at /species or /api/species
+    index.ts    → export default new Hono()   → mounted at /api/species (/species with basePath: "")
 ```
 
 Also accepts factory functions. Errors in individual route files are logged — a bad route doesn't crash the app.
@@ -234,7 +234,7 @@ No Hono subclass, no monkey-patching — works with vanilla `new Hono()`.
 
 ```bash
 bun run build    # tsdown → dist/index.mjs + dist/index.d.mts
-bun run test     # 50 tests
+bun run test     # 63 tests
 ```
 
 ## License
