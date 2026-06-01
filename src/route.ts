@@ -91,6 +91,7 @@ export class RouteBuilder<
 		params?: ArkTypeSchema;
 		headers?: ArkTypeSchema;
 		pagination?: { maxLimit: number; defaultLimit: number };
+		security?: string[];
 		responses: Record<string, ArkTypeSchema | string | Record<string, unknown>>;
 		onValidationError?: ValidationErrorHandler;
 	} = { responses: {} };
@@ -154,6 +155,13 @@ export class RouteBuilder<
 		value: ArkTypeSchema | string | Record<string, unknown>,
 	): this {
 		this._config.responses[String(status)] = value;
+		return this;
+	}
+
+	auth(scheme = "bearerAuth"): this {
+		const acc = this._config.security ?? [];
+		acc.push(scheme);
+		this._config.security = acc;
 		return this;
 	}
 
@@ -251,6 +259,7 @@ export class RouteBuilder<
 			...this._config,
 			responses: this._config.responses as RouteConfig["responses"],
 			pagination: this._config.pagination,
+			security: this._config.security,
 			handler,
 		};
 	}

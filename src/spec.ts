@@ -193,7 +193,7 @@ const METHOD_ORDER: Record<string, number> = {
 export function buildOpenAPISpec(
 	routes: RouteEntry[],
 	info: InfoObject,
-	options?: { basePath?: string },
+	options?: { basePath?: string; components?: Record<string, unknown> },
 ): OpenAPIObject {
 	const basePath = options?.basePath ?? "/api";
 	const s = (schema: unknown) => toOpenAPISchema(schema);
@@ -292,6 +292,9 @@ export function buildOpenAPISpec(
 		if (config.description) operation.description = config.description;
 		if (config.tags) operation.tags = config.tags;
 		else operation.tags = autoTags(path, basePath);
+		if (config.security) {
+			operation.security = config.security.map((s) => ({ [s]: [] }));
+		}
 		if (parameters.length > 0) operation.parameters = parameters;
 
 		if (config.requestBody) {
@@ -339,18 +342,22 @@ export function buildOpenAPISpec(
 		}
 	}
 
-	return {
+	const spec: OpenAPIObject = {
 		openapi: "3.1.0",
 		info,
 		paths,
 	};
+	if (options?.components) {
+		spec.components = options.components;
+	}
+	return spec;
 }
 
 export function getOpenAPISpec(
 	app: unknown,
 	info: InfoObject,
 	scanner?: RouteScanner,
-	options?: { basePath?: string },
+	options?: { basePath?: string; components?: Record<string, unknown> },
 ): OpenAPIObject {
 	return buildOpenAPISpec((scanner ?? honoScanner).scan(app), info, options);
 }

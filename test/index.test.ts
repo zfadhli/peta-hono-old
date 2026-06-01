@@ -1128,6 +1128,122 @@ describe("paginated", () => {
 });
 
 // ---------------------------------------------------------------------------
+// auth()
+// ---------------------------------------------------------------------------
+describe("auth", () => {
+	it("adds security to the operation spec", () => {
+		const spec = buildOpenAPISpec(
+			[
+				{
+					path: "/pets",
+					method: "get",
+					config: {
+						security: ["bearerAuth"],
+						responses: { 200: { description: "OK" } },
+						handler: () => new Response(),
+					},
+				},
+			],
+			{ title: "T", version: "1.0.0" },
+		);
+		expect(spec.paths!["/pets"]!.get!.security).toEqual([{ bearerAuth: [] }]);
+	});
+
+	it("supports multiple auth schemes", () => {
+		const spec = buildOpenAPISpec(
+			[
+				{
+					path: "/admin",
+					method: "get",
+					config: {
+						security: ["bearerAuth", "apiKey"],
+						responses: { 200: { description: "OK" } },
+						handler: () => new Response(),
+					},
+				},
+			],
+			{ title: "T", version: "1.0.0" },
+		);
+		expect(spec.paths!["/admin"]!.get!.security).toEqual([
+			{ bearerAuth: [] },
+			{ apiKey: [] },
+		]);
+	});
+
+	it("omits security when not set", () => {
+		const spec = buildOpenAPISpec(
+			[
+				{
+					path: "/public",
+					method: "get",
+					config: {
+						responses: { 200: { description: "OK" } },
+						handler: () => new Response(),
+					},
+				},
+			],
+			{ title: "T", version: "1.0.0" },
+		);
+		expect(spec.paths!["/public"]!.get!.security).toBeUndefined();
+	});
+
+	it("passes components through to spec", () => {
+		const spec = buildOpenAPISpec(
+			[],
+			{ title: "T", version: "1.0.0" },
+			{
+				components: {
+					securitySchemes: {
+						bearerAuth: { type: "http", scheme: "bearer" },
+					},
+				},
+			},
+		);
+		expect(spec.components).toEqual({
+			securitySchemes: {
+				bearerAuth: { type: "http", scheme: "bearer" },
+			},
+		});
+	});
+
+	it("omits components when not provided", () => {
+		const spec = buildOpenAPISpec([], {
+			title: "T",
+			version: "1.0.0",
+		});
+		expect(spec.components).toBeUndefined();
+	});
+
+	it("chain method adds security to route config", () => {
+		const handler = route()
+			.auth("bearerAuth")
+			.response(200, { description: "OK" })
+			.handle(() => new Response());
+		const meta = getRouteMeta(handler);
+		expect(meta?.security).toEqual(["bearerAuth"]);
+	});
+
+	it("defaults scheme to bearerAuth", () => {
+		const handler = route()
+			.auth()
+			.response(200, { description: "OK" })
+			.handle(() => new Response());
+		const meta = getRouteMeta(handler);
+		expect(meta?.security).toEqual(["bearerAuth"]);
+	});
+
+	it("accumulates multiple auth calls", () => {
+		const handler = route()
+			.auth("bearerAuth")
+			.auth("apiKey")
+			.response(200, { description: "OK" })
+			.handle(() => new Response());
+		const meta = getRouteMeta(handler);
+		expect(meta?.security).toEqual(["bearerAuth", "apiKey"]);
+	});
+});
+
+// ---------------------------------------------------------------------------
 // Integration — full pipeline
 // ---------------------------------------------------------------------------
 describe("integration", () => {

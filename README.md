@@ -73,6 +73,7 @@ route()
   .tags(...string[])           // optional
   .deprecated(boolean?)        // optional
   .paginated(options?)         // optional: adds page/limit/offset to query + spec
+  .auth(scheme?)               // optional: marks route as requiring auth (default: 'bearerAuth')
   .query(ArkType type)         // validates + documents query params
   .params(ArkType type)        // validates + documents path params
   .headers(ArkType type)       // validates + documents headers
@@ -126,6 +127,32 @@ Options:
 
 Can be combined with `.query()` — pagination fields are merged into the same validated object.
 
+#### `.auth(scheme?)`
+
+Marks the route as requiring authentication in the OpenAPI spec. Adds `security: [{ [scheme]: [] }]` to the operation. The actual auth middleware is applied separately (e.g., via `app.use("/*", requireAuth)` or inline).
+
+```ts
+route()
+  .auth()                       // security: [{ bearerAuth: [] }]
+  .auth("apiKey")               // security: [{ apiKey: [] }]
+  .auth("bearerAuth")
+  .auth("oauth2")               // multiple: [{ bearerAuth: [] }, { oauth2: [] }]
+  .handle((c) => c.json({ ok: true }));
+```
+
+Define the security scheme in `components` via `getOpenAPISpec` options:
+
+```ts
+getOpenAPISpec(app, info, undefined, {
+  components: {
+    securitySchemes: {
+      bearerAuth: { type: "http", scheme: "bearer" },
+      apiKey: { type: "apiKey", in: "header", name: "X-API-Key" },
+    },
+  },
+});
+```
+
 ### `getOpenAPISpec(app, info, scanner?, options?)`
 
 Scans `app.routes` for handlers with OpenAPI metadata and builds the OpenAPI 3.1 document.
@@ -135,11 +162,11 @@ getOpenAPISpec(
   app: Hono,
   info: InfoObject,
   scanner?: RouteScanner,
-  options?: { basePath?: string },
+  options?: { basePath?: string; components?: Record<string, unknown> },
 ): OpenAPIObject
 ```
 
-`scanner` is optional — defaults to `honoScanner`. The `basePath` option (default `"/api"`) strips a URL prefix before deriving auto-tags, so routes under `/api/pets` get tag `"pets"` instead of `"api"`. Pass `basePath: ""` to disable prefix stripping.
+`scanner` is optional — defaults to `honoScanner`. The `basePath` option (default `"/api"`) strips a URL prefix before deriving auto-tags, so routes under `/api/pets` get tag `"pets"` instead of `"api"`. Pass `basePath: ""` to disable prefix stripping. The `components` option is forwarded directly into the spec — use it to define `securitySchemes`, `schemas`, etc.
 
 ### `serveScalarUI(options)`
 

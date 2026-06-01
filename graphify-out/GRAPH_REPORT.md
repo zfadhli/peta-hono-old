@@ -1,16 +1,16 @@
 # Graph Report - peta-hono  (2026-06-01)
 
 ## Corpus Check
-- 26 files · ~9,174 words
+- 26 files · ~10,004 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
 - 322 nodes · 399 edges · 29 communities (16 shown, 13 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 5 edges (avg confidence: 0.78)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 3 edges (avg confidence: 0.77)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `3b7b4094`
+- Built from commit: `ed5ea906`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -46,11 +46,11 @@
 1. `compilerOptions` - 20 edges
 2. `RouteBuilder` - 17 edges
 3. `buildOpenAPISpec()` - 12 edges
-4. `src/index.ts (barrel)` - 10 edges
-5. `API` - 9 edges
-6. `peta-hono` - 8 edges
+4. `src/index.ts (barrel)` - 9 edges
+5. `peta-hono` - 8 edges
+6. `API` - 7 edges
 7. `scripts` - 6 edges
-8. `honoScanner` - 6 edges
+8. `isArkType()` - 5 edges
 9. `rules` - 5 edges
 10. `RouteScanner` - 5 edges
 
@@ -63,8 +63,8 @@
   package.json → .github/workflows/ci.yml
 - `CI Workflow` --references--> `Biome Config`  [EXTRACTED]
   .github/workflows/ci.yml → biome.json
-- `peta-hono` --references--> `loadRoutes`  [EXTRACTED]
-  package.json → src/loader.ts
+- `peta-hono` --references--> `StatusCode`  [EXTRACTED]
+  package.json → src/types.ts
 
 ## Hyperedges (group relationships)
 - **OpenAPI Spec Generation Pipeline** — spec_getOpenAPISpec, spec_buildOpenAPISpec, scanner_honoScanner, schemas_toOpenAPISchema, types_RouteEntry, types_RouteConfig, types_InfoObject, types_OpenAPIObject, route_getRouteMeta, route_OPENAPI_META_Symbol [EXTRACTED 1.00]
@@ -78,8 +78,8 @@ Cohesion: 0.12
 Nodes (32): honoScanner, isArkType(), toOpenAPISchema(), autoOperationId(), autoTags(), buildOpenAPISpec(), extractProperties(), getOpenAPISpec() (+24 more)
 
 ### Community 1 - "Community 1"
-Cohesion: 0.22
-Nodes (17): ArkType, Auto Route Discovery, Biome Config, CI Workflow, Hono, src/index.ts (barrel), loadRoutes, peta-hono (+9 more)
+Cohesion: 0.24
+Nodes (15): ArkType, Biome Config, CI Workflow, Hono, src/index.ts (barrel), peta-hono, honoScanner, toOpenAPISchema (+7 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.07
@@ -98,20 +98,20 @@ Cohesion: 0.07
 Nodes (29): source, assist, actions, enabled, noUnusedFunctionParameters, files, includes, formatter (+21 more)
 
 ### Community 6 - "Community 6"
-Cohesion: 0.07
-Nodes (23): app, body, completed, CreateTodo, ErrorResponse, filtered, idx, info (+15 more)
+Cohesion: 0.13
+Nodes (14): app, body, completed, CreateTodo, ErrorResponse, filtered, idx, info (+6 more)
 
 ### Community 7 - "Community 7"
 Cohesion: 0.17
 Nodes (13): app, body, filtered, idx, limit, offset, pet, pets (+5 more)
 
 ### Community 8 - "Community 8"
-Cohesion: 0.14
-Nodes (13): app, body, CreatePet, filtered, idx, info, limit, ListPetsQuery (+5 more)
+Cohesion: 0.08
+Nodes (22): app, body, CreatePet, filtered, idx, info, limit, ListPetsQuery (+14 more)
 
 ### Community 9 - "Community 9"
-Cohesion: 0.08
-Nodes (28): API, Build, code:bash (bun add peta-hono hono arktype), code:ts (route()), code:ts (import type { StatusCode } from "peta-hono";), code:bash (bun run build    # tsdown → dist/index.mjs + dist/index.d.mt), code:ts (import { Hono } from "hono";), code:ts (route()) (+20 more)
+Cohesion: 0.09
+Nodes (28): API, Build, code:bash (bun add peta-hono hono arktype), code:ts (const restore = setOnValidationError((issues, c) => {), code:ts (route()), code:ts (import type { StatusCode } from "peta-hono";), code:bash (bun run build    # tsdown → dist/index.mjs + dist/index.d.mt), code:ts (import { Hono } from "hono";) (+20 more)
 
 ### Community 10 - "Community 10"
 Cohesion: 0.32
@@ -119,14 +119,14 @@ Nodes (6): app, body, entry, species, CreateSpecies, Species
 
 ### Community 11 - "Community 11"
 Cohesion: 0.07
-Nodes (27): getRouteMeta(), HandlerWithMeta, OPENAPI_META, route(), setOnValidationError(), ValidationErrorHandler, escapeHtml(), generateScalarHTML() (+19 more)
+Nodes (29): getRouteMeta(), HandlerWithMeta, OPENAPI_META, route(), setOnValidationError(), ValidationErrorHandler, escapeHtml(), generateScalarHTML() (+21 more)
 
 ### Community 12 - "Community 12"
 Cohesion: 0.25
 Nodes (7): skills, typescript-magician, computedHash, skillPath, source, sourceType, version
 
 ## Knowledge Gaps
-- **171 isolated node(s):** `name`, `version`, `private`, `type`, `description` (+166 more)
+- **172 isolated node(s):** `$schema`, `plugin`, `graphify`, `Features`, `code:bash (bun add peta-hono hono arktype)` (+167 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -136,9 +136,9 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `RouteBuilder` connect `Community 13` to `Community 11`?**
   _High betweenness centrality (0.047) - this node is a cross-community bridge._
 - **Why does `buildOpenAPISpec()` connect `Community 0` to `Community 11`?**
-  _High betweenness centrality (0.008) - this node is a cross-community bridge._
-- **What connects `name`, `version`, `private` to the rest of the system?**
-  _171 weakly-connected nodes found - possible documentation gaps or missing edges._
+  _High betweenness centrality (0.009) - this node is a cross-community bridge._
+- **What connects `$schema`, `plugin`, `graphify` to the rest of the system?**
+  _172 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.12233285917496443 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**

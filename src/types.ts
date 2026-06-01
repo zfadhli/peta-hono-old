@@ -92,6 +92,7 @@ export interface OperationObject {
 	requestBody?: RequestBodyObject;
 	responses?: ResponsesObject;
 	deprecated?: boolean;
+	security?: Record<string, string[]>[];
 }
 
 export interface PathItemObject {
@@ -158,6 +159,7 @@ export interface RouteConfig {
 				content: Record<string, { schema: unknown }>;
 		  };
 	pagination?: { maxLimit: number; defaultLimit: number };
+	security?: string[];
 	responses: Partial<Record<StatusCode, ResponseValue>>;
 	handler: (...args: unknown[]) => unknown;
 }
