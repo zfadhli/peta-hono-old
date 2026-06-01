@@ -72,6 +72,7 @@ route()
   .operationId(string)         // optional
   .tags(...string[])           // optional
   .deprecated(boolean?)        // optional
+  .paginated(options?)         // optional: adds page/limit/offset to query + spec
   .query(ArkType type)         // validates + documents query params
   .params(ArkType type)        // validates + documents path params
   .headers(ArkType type)       // validates + documents headers
@@ -101,6 +102,29 @@ The handler callback receives a `TypedContext` with typed `.valid()` overloads m
 ```
 
 On validation failure, the route returns `{ error: 'Validation failed', issues: [...] }` with status 400.
+
+#### `.paginated(options?)`
+
+Adds `page`, `limit`, `offset` query parameters to validation and OpenAPI docs. `page` and `limit` are coerced from strings and clamped to valid ranges. `offset` is computed as `(page - 1) * limit`.
+
+```ts
+route()
+  .paginated({ maxLimit: 100, defaultLimit: 20 })
+  .handle((c) => {
+    const { page, limit, offset } = c.req.valid("query");  // all numbers
+    const items = db.query(`SELECT * FROM items LIMIT $1 OFFSET $2`, [limit, offset]);
+    return c.json({ data: items, page, total });
+  })
+```
+
+Options:
+
+| Option | Default | Description |
+|---|---|---|
+| `maxLimit` | `100` | Maximum allowed value for `limit` |
+| `defaultLimit` | `20` | Default `limit` when not specified |
+
+Can be combined with `.query()` — pagination fields are merged into the same validated object.
 
 ### `getOpenAPISpec(app, info, scanner?, options?)`
 

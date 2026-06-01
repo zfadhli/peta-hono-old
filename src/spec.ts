@@ -245,6 +245,34 @@ export function buildOpenAPISpec(
 			}
 		}
 
+		if (config.pagination) {
+			parameters.push(
+				{
+					name: "page",
+					in: "query",
+					required: false,
+					schema: {
+						type: "integer",
+						minimum: 1,
+						default: 1,
+						description: "Page number",
+					},
+				},
+				{
+					name: "limit",
+					in: "query",
+					required: false,
+					schema: {
+						type: "integer",
+						minimum: 1,
+						maximum: config.pagination.maxLimit,
+						default: config.pagination.defaultLimit,
+						description: "Items per page",
+					},
+				},
+			);
+		}
+
 		if (config.headers) {
 			const headersSchema = s(config.headers);
 			for (const param of extractProperties(headersSchema)) {

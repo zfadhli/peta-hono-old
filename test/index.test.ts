@@ -978,6 +978,157 @@ describe("runtime validation", () => {
 });
 
 // ---------------------------------------------------------------------------
+// paginated()
+// ---------------------------------------------------------------------------
+describe("paginated", () => {
+	it("provides default page, limit and computed offset", async () => {
+		const app = new Hono();
+		app.get(
+			"/items",
+			route()
+				.paginated()
+				.handle((c) => {
+					const q = c.req.valid("query");
+					expect(q.page).toBe(1);
+					expect(q.limit).toBe(20);
+					expect(q.offset).toBe(0);
+					return c.json(q);
+				}),
+		);
+
+		const res = await app.request("/items");
+		expect(res.status).toBe(200);
+	});
+
+	it("parses page and limit from query string", async () => {
+		const app = new Hono();
+		app.get(
+			"/items",
+			route()
+				.paginated()
+				.handle((c) => {
+					const q = c.req.valid("query");
+					expect(q.page).toBe(3);
+					expect(q.limit).toBe(10);
+					expect(q.offset).toBe(20);
+					return c.json({});
+				}),
+		);
+
+		const res = await app.request("/items?page=3&limit=10");
+		expect(res.status).toBe(200);
+	});
+
+	it("clamps limit to maxLimit", async () => {
+		const app = new Hono();
+		app.get(
+			"/items",
+			route()
+				.paginated({ maxLimit: 50 })
+				.handle((c) => {
+					const q = c.req.valid("query");
+					expect(q.page).toBe(1);
+					expect(q.limit).toBe(50);
+					expect(q.offset).toBe(0);
+					return c.json({});
+				}),
+		);
+
+		const res = await app.request("/items?limit=999");
+		expect(res.status).toBe(200);
+	});
+
+	it("coerces string values to numbers", async () => {
+		const app = new Hono();
+		app.get(
+			"/items",
+			route()
+				.paginated()
+				.handle((c) => {
+					const { page, limit } = c.req.valid("query");
+					expect(typeof page).toBe("number");
+					expect(typeof limit).toBe("number");
+					return c.json({});
+				}),
+		);
+
+		const res = await app.request("/items?page=2&limit=15");
+		expect(res.status).toBe(200);
+	});
+
+	it("merges with user-defined query schema", async () => {
+		const app = new Hono();
+		app.get(
+			"/items",
+			route()
+				.paginated()
+				.query(type({ category: "string" }))
+				.handle((c) => {
+					const q = c.req.valid("query");
+					expect(q.category).toBe("books");
+					expect(q.page).toBe(2);
+					expect(q.limit).toBe(10);
+					expect(q.offset).toBe(10);
+					return c.json({});
+				}),
+		);
+
+		const res = await app.request("/items?page=2&limit=10&category=books");
+		expect(res.status).toBe(200);
+	});
+
+	it("adds page/limit query params to OpenAPI spec", () => {
+		const spec = buildOpenAPISpec(
+			[
+				{
+					path: "/items",
+					method: "get",
+					config: {
+						pagination: { maxLimit: 100, defaultLimit: 20 },
+						responses: { 200: "OK" },
+						handler: () => new Response(),
+					},
+				},
+			],
+			{ title: "T", version: "1.0.0" },
+		);
+		const params = spec.paths!["/items"]!.get!.parameters!;
+		expect(params).toHaveLength(2);
+		expect(params[0]!.name).toBe("page");
+		expect(params[0]!.in).toBe("query");
+		expect(params[0]!.schema).toMatchObject({
+			type: "integer",
+			minimum: 1,
+			default: 1,
+		});
+		expect(params[1]!.name).toBe("limit");
+		expect(params[1]!.schema).toMatchObject({
+			type: "integer",
+			minimum: 1,
+			maximum: 100,
+			default: 20,
+		});
+	});
+
+	it("type-checks c.req.valid('query') when paginated", async () => {
+		// Compile-time check only — verify the handler type is correct
+		const app = new Hono();
+		app.get(
+			"/items",
+			route()
+				.paginated()
+				.handle((c) => {
+					const q: { page: number; limit: number; offset: number } =
+						c.req.valid("query");
+					return c.json(q);
+				}),
+		);
+		const res = await app.request("/items");
+		expect(res.status).toBe(200);
+	});
+});
+
+// ---------------------------------------------------------------------------
 // Integration — full pipeline
 // ---------------------------------------------------------------------------
 describe("integration", () => {

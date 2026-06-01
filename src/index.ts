@@ -1,6 +1,6 @@
 export { honoScanner } from "./hono-scanner.ts";
 export { loadRoutes } from "./loader.ts";
-export type { ValidationErrorHandler } from "./route.ts";
+export type { PaginationOptions, ValidationErrorHandler } from "./route.ts";
 export {
 	getRouteMeta,
 	RouteBuilder,
@@ -13,6 +13,7 @@ export { buildOpenAPISpec, getOpenAPISpec, toOpenAPISchema } from "./spec.ts";
 export type {
 	InfoObject,
 	OpenAPIObject,
+	Pagination,
 	RouteConfig,
 	RouteEntry,
 	RouteScanner,

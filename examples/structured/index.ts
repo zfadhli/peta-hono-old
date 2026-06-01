@@ -6,20 +6,25 @@ const app = new Hono();
 
 app.use("*", cors());
 
-// Auto-load routes from ./routes directory
-await loadRoutes(app, new URL("./routes", import.meta.url).pathname);
+// Auto-load routes from ./routes directory, mounted under /api
+await loadRoutes(app, new URL("./routes", import.meta.url).pathname, {
+	basePath: "/api",
+});
 
-// Health check (not in OpenAPI docs — no defineRoute)
+// Health check (not in OpenAPI docs)
 app.get("/health", (c) => c.json({ status: "ok" }));
 
-// OpenAPI spec + Scalar docs — captures all routes including mounted ones
+// OpenAPI spec + Scalar docs — basePath strips /api prefix so
+// auto-tags derive "pets" / "species" instead of "api"
 const info = {
 	title: "Pet Store API",
 	version: "1.0.0",
 	description: "A structured Hono app with peta-hono.",
 };
 
-app.get("/openapi.json", (c) => c.json(getOpenAPISpec(app, info)));
+app.get("/openapi.json", (c) =>
+	c.json(getOpenAPISpec(app, info, undefined, { basePath: "/api" })),
+);
 app.get(
 	"/docs",
 	serveScalarUI({ specUrl: "/openapi.json", title: "Pet Store API" }),

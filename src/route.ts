@@ -1,11 +1,24 @@
 import type { Context, MiddlewareHandler, Next } from "hono";
 import { validator } from "hono/validator";
-import type { ArkTypeSchema, RouteConfig, TypedContext } from "./types.ts";
+import type {
+	ArkTypeSchema,
+	Pagination,
+	RouteConfig,
+	TypedContext,
+} from "./types.ts";
 
 const OPENAPI_META = Symbol("openapi-meta");
 
 interface HandlerWithMeta {
 	[OPENAPI_META]?: RouteConfig;
+}
+
+// ---------------------------------------------------------------------------
+// Pagination options
+// ---------------------------------------------------------------------------
+export interface PaginationOptions {
+	maxLimit?: number;
+	defaultLimit?: number;
 }
 
 // ---------------------------------------------------------------------------
@@ -60,7 +73,13 @@ export function createValidator(
 // ---------------------------------------------------------------------------
 // RouteBuilder — fluent chain API
 // ---------------------------------------------------------------------------
-export class RouteBuilder<B = never, Q = never, P = never, Hd = never> {
+export class RouteBuilder<
+	B = undefined,
+	Q = undefined,
+	P = undefined,
+	Hd = undefined,
+	Pg extends Pagination | undefined = undefined,
+> {
 	private _config: {
 		summary?: string;
 		description?: string;
@@ -71,16 +90,17 @@ export class RouteBuilder<B = never, Q = never, P = never, Hd = never> {
 		query?: ArkTypeSchema;
 		params?: ArkTypeSchema;
 		headers?: ArkTypeSchema;
+		pagination?: { maxLimit: number; defaultLimit: number };
 		responses: Record<string, ArkTypeSchema | string | Record<string, unknown>>;
 		onValidationError?: ValidationErrorHandler;
 	} = { responses: {} };
 
 	private static readonly VALIDATOR_MAP = [
 		["requestBody", "json"] as const,
-		["query", "query"] as const,
 		["params", "param"] as const,
 		["headers", "header"] as const,
 	] as const;
+	// query is handled separately — see buildValidators
 
 	summary(s: string): this {
 		this._config.summary = s;
@@ -107,24 +127,26 @@ export class RouteBuilder<B = never, Q = never, P = never, Hd = never> {
 		return this;
 	}
 
-	requestBody<S extends ArkTypeSchema>(schema: S): RouteBuilder<S, Q, P, Hd> {
+	requestBody<S extends ArkTypeSchema>(
+		schema: S,
+	): RouteBuilder<S, Q, P, Hd, Pg> {
 		this._config.requestBody = schema;
-		return this as unknown as RouteBuilder<S, Q, P, Hd>;
+		return this as unknown as RouteBuilder<S, Q, P, Hd, Pg>;
 	}
 
-	query<S extends ArkTypeSchema>(schema: S): RouteBuilder<B, S, P, Hd> {
+	query<S extends ArkTypeSchema>(schema: S): RouteBuilder<B, S, P, Hd, Pg> {
 		this._config.query = schema;
-		return this as unknown as RouteBuilder<B, S, P, Hd>;
+		return this as unknown as RouteBuilder<B, S, P, Hd, Pg>;
 	}
 
-	params<S extends ArkTypeSchema>(schema: S): RouteBuilder<B, Q, S, Hd> {
+	params<S extends ArkTypeSchema>(schema: S): RouteBuilder<B, Q, S, Hd, Pg> {
 		this._config.params = schema;
-		return this as unknown as RouteBuilder<B, Q, S, Hd>;
+		return this as unknown as RouteBuilder<B, Q, S, Hd, Pg>;
 	}
 
-	headers<S extends ArkTypeSchema>(schema: S): RouteBuilder<B, Q, P, S> {
+	headers<S extends ArkTypeSchema>(schema: S): RouteBuilder<B, Q, P, S, Pg> {
 		this._config.headers = schema;
-		return this as unknown as RouteBuilder<B, Q, P, S>;
+		return this as unknown as RouteBuilder<B, Q, P, S, Pg>;
 	}
 
 	response(
@@ -140,8 +162,18 @@ export class RouteBuilder<B = never, Q = never, P = never, Hd = never> {
 		return this;
 	}
 
+	paginated(
+		options?: PaginationOptions,
+	): RouteBuilder<B, Q, P, Hd, Pagination> {
+		this._config.pagination = {
+			maxLimit: options?.maxLimit ?? 100,
+			defaultLimit: options?.defaultLimit ?? 20,
+		};
+		return this as unknown as RouteBuilder<B, Q, P, Hd, Pagination>;
+	}
+
 	handle(
-		handler: (c: TypedContext<B, Q, P, Hd>) => Response | Promise<Response>,
+		handler: (c: TypedContext<B, Q, P, Hd, Pg>) => Response | Promise<Response>,
 	): MiddlewareHandler {
 		const onError = this._config.onValidationError ?? onValidationError;
 		const validators = this.buildValidators(onError);
@@ -156,6 +188,53 @@ export class RouteBuilder<B = never, Q = never, P = never, Hd = never> {
 		onError: ValidationErrorHandler,
 	): MiddlewareHandler[] {
 		const validators: MiddlewareHandler[] = [];
+
+		// Query + pagination: build a combined validator that merges
+		// the user's query schema (if any) with parsed page/limit/offset
+		const querySchema = this._config.query as ArkTypeSchema | undefined;
+		const pag = this._config.pagination;
+		if (querySchema || pag) {
+			validators.push(
+				validator("query", async (value, c) => {
+					let merged: Record<string, unknown> = {};
+
+					if (querySchema) {
+						const result = await querySchema["~standard"].validate(value);
+						if (Array.isArray(result)) return onError(result, c);
+						const r = result as {
+							issues?: Iterable<unknown>;
+							value?: unknown;
+						};
+						if (r.issues) return onError([...r.issues], c);
+						if ("value" in r && r.value !== undefined) {
+							merged = {
+								...merged,
+								...(r.value as Record<string, unknown>),
+							};
+						}
+					}
+
+					if (pag) {
+						const raw = value as Record<string, string | undefined>;
+						const page = Math.floor(Number(raw.page ?? "1"));
+						const limit = Math.min(
+							pag.maxLimit,
+							Math.max(
+								1,
+								Math.floor(Number(raw.limit ?? String(pag.defaultLimit))),
+							),
+						);
+						merged.page = Number.isFinite(page) && page >= 1 ? page : 1;
+						merged.limit = Number.isFinite(limit) ? limit : pag.defaultLimit;
+						merged.offset =
+							((merged.page as number) - 1) * (merged.limit as number);
+					}
+
+					return merged;
+				}),
+			);
+		}
+
 		for (const [key, target] of RouteBuilder.VALIDATOR_MAP) {
 			const schema = this._config[key];
 			if (schema != null) {
@@ -171,13 +250,14 @@ export class RouteBuilder<B = never, Q = never, P = never, Hd = never> {
 		return {
 			...this._config,
 			responses: this._config.responses as RouteConfig["responses"],
+			pagination: this._config.pagination,
 			handler,
 		};
 	}
 
 	private composeHandler(
 		validators: MiddlewareHandler[],
-		handler: (c: TypedContext<B, Q, P, Hd>) => Response | Promise<Response>,
+		handler: (c: TypedContext<B, Q, P, Hd, Pg>) => Response | Promise<Response>,
 	): MiddlewareHandler {
 		return async (c: Context, _next: Next): Promise<Response | undefined> => {
 			const run = async (i: number): Promise<Response | undefined> => {
@@ -188,7 +268,9 @@ export class RouteBuilder<B = never, Q = never, P = never, Hd = never> {
 					);
 					return result ?? undefined;
 				}
-				return handler(c as unknown as TypedContext<B, Q, P, Hd>) ?? undefined;
+				return (
+					handler(c as unknown as TypedContext<B, Q, P, Hd, Pg>) ?? undefined
+				);
 			};
 			return run(0);
 		};
@@ -207,12 +289,13 @@ export class RouteBuilder<B = never, Q = never, P = never, Hd = never> {
 }
 
 export function route<
-	B = never,
-	Q = never,
-	P = never,
-	Hd = never,
->(): RouteBuilder<B, Q, P, Hd> {
-	return new RouteBuilder<B, Q, P, Hd>();
+	B = undefined,
+	Q = undefined,
+	P = undefined,
+	Hd = undefined,
+	Pg extends Pagination | undefined = undefined,
+>(): RouteBuilder<B, Q, P, Hd, Pg> {
+	return new RouteBuilder<B, Q, P, Hd, Pg>();
 }
 
 export function getRouteMeta(handler: unknown): RouteConfig | undefined {

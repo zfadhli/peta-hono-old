@@ -10,13 +10,35 @@ export interface ArkTypeSchema {
 	};
 }
 
-export type TypedContext<B, Q, P, Hd> = import("hono").Context & {
-	req: import("hono").Context["req"] & {
+export type Pagination = {
+	page: number;
+	limit: number;
+	offset: number;
+};
+
+type HonoContext = import("hono").Context;
+
+export type TypedContext<
+	B,
+	Q,
+	P,
+	Hd,
+	Pg extends Pagination | undefined = undefined,
+> = Omit<HonoContext, "req"> & {
+	req: Omit<HonoContext["req"], "valid"> & {
 		valid: {
-			(type: "json"): B extends ArkTypeSchema ? B["infer"] : never;
-			(type: "query"): Q extends ArkTypeSchema ? Q["infer"] : never;
-			(type: "param"): P extends ArkTypeSchema ? P["infer"] : never;
-			(type: "header"): Hd extends ArkTypeSchema ? Hd["infer"] : never;
+			(type: "json"): [B] extends [ArkTypeSchema] ? B["infer"] : never;
+			(
+				type: "query",
+			): [Q] extends [ArkTypeSchema]
+				? Pg extends Pagination
+					? Q["infer"] & Pg
+					: Q["infer"]
+				: Pg extends Pagination
+					? Pg
+					: never;
+			(type: "param"): [P] extends [ArkTypeSchema] ? P["infer"] : never;
+			(type: "header"): [Hd] extends [ArkTypeSchema] ? Hd["infer"] : never;
 		};
 	};
 };
@@ -135,6 +157,7 @@ export interface RouteConfig {
 				required?: boolean;
 				content: Record<string, { schema: unknown }>;
 		  };
+	pagination?: { maxLimit: number; defaultLimit: number };
 	responses: Partial<Record<StatusCode, ResponseValue>>;
 	handler: (...args: unknown[]) => unknown;
 }
