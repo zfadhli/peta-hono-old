@@ -1,15 +1,11 @@
 import type { Context, MiddlewareHandler, Next } from "hono";
 import { validator } from "hono/validator";
-import type { RouteConfig } from "./types.ts";
+import type { ArkTypeSchema, RouteConfig, TypedContext } from "./types.ts";
 
 const OPENAPI_META = Symbol("openapi-meta");
 
 interface HandlerWithMeta {
 	[OPENAPI_META]?: RouteConfig;
-}
-
-function isArkType(schema: unknown): boolean {
-	return typeof schema === "function" && "toJsonSchema" in schema;
 }
 
 // ---------------------------------------------------------------------------
@@ -32,27 +28,6 @@ export function setOnValidationError(
 	return () => {
 		onValidationError = prev;
 	};
-}
-
-function buildValidators(
-	config: Omit<RouteConfig, "handler">,
-): MiddlewareHandler[] {
-	const mw: MiddlewareHandler[] = [];
-
-	if (config.requestBody && isArkType(config.requestBody)) {
-		mw.push(createValidator("json", config.requestBody));
-	}
-	if (config.query && isArkType(config.query)) {
-		mw.push(createValidator("query", config.query));
-	}
-	if (config.params && isArkType(config.params)) {
-		mw.push(createValidator("param", config.params));
-	}
-	if (config.headers && isArkType(config.headers)) {
-		mw.push(createValidator("header", config.headers));
-	}
-
-	return mw;
 }
 
 function createValidator(
@@ -90,41 +65,137 @@ function createValidator(
 }
 
 // ---------------------------------------------------------------------------
-// defineRoute — returns a single handler, with auto-validation when schemas
-// are present in the config
+// RouteBuilder — fluent chain API
 // ---------------------------------------------------------------------------
-export function defineRoute<T extends (c: Context, ...args: any[]) => any>(
-	config: Omit<RouteConfig, "handler"> & { handler: T },
-): T {
-	const { handler } = config;
-	const validators = buildValidators(config);
+export class RouteBuilder<B = never, Q = never, P = never, Hd = never> {
+	private _config: {
+		summary?: string;
+		description?: string;
+		operationId?: string;
+		tags?: string[];
+		deprecated?: boolean;
+		requestBody?: unknown;
+		query?: unknown;
+		params?: unknown;
+		headers?: unknown;
+		responses: Record<string, unknown>;
+	} = { responses: {} };
 
-	if (validators.length === 0) {
-		Object.defineProperty(handler, OPENAPI_META, {
-			value: config as unknown as RouteConfig,
-			writable: false,
-		});
-		return handler;
+	summary(s: string): this {
+		this._config.summary = s;
+		return this;
 	}
 
-	const wrapped: MiddlewareHandler = async (c, next) => {
-		let i = 0;
-		const run = async (): Promise<Response | undefined> => {
-			if (i < validators.length) {
-				const result = await validators[i++]!(c, run as unknown as Next);
-				return result ?? undefined;
-			}
-			const result = await handler(c, next);
-			return result ?? undefined;
-		};
-		return run();
-	};
+	description(s: string): this {
+		this._config.description = s;
+		return this;
+	}
 
-	Object.defineProperty(wrapped, OPENAPI_META, {
-		value: config as unknown as RouteConfig,
-		writable: false,
-	});
-	return wrapped as T;
+	operationId(s: string): this {
+		this._config.operationId = s;
+		return this;
+	}
+
+	tags(...t: string[]): this {
+		this._config.tags = t;
+		return this;
+	}
+
+	deprecated(d = true): this {
+		this._config.deprecated = d;
+		return this;
+	}
+
+	requestBody<S extends ArkTypeSchema>(schema: S): RouteBuilder<S, Q, P, Hd> {
+		this._config.requestBody = schema;
+		return this as unknown as RouteBuilder<S, Q, P, Hd>;
+	}
+
+	query<S extends ArkTypeSchema>(schema: S): RouteBuilder<B, S, P, Hd> {
+		this._config.query = schema;
+		return this as unknown as RouteBuilder<B, S, P, Hd>;
+	}
+
+	params<S extends ArkTypeSchema>(schema: S): RouteBuilder<B, Q, S, Hd> {
+		this._config.params = schema;
+		return this as unknown as RouteBuilder<B, Q, S, Hd>;
+	}
+
+	headers<S extends ArkTypeSchema>(schema: S): RouteBuilder<B, Q, P, S> {
+		this._config.headers = schema;
+		return this as unknown as RouteBuilder<B, Q, P, S>;
+	}
+
+	response(
+		status: number | string,
+		value: ArkTypeSchema | string | Record<string, unknown>,
+	): this {
+		this._config.responses[String(status)] = value;
+		return this;
+	}
+
+	handle(
+		handler: (c: TypedContext<B, Q, P, Hd>) => Response | Promise<Response>,
+	): MiddlewareHandler {
+		const validators: MiddlewareHandler[] = [];
+
+		if (this._config.requestBody != null) {
+			validators.push(createValidator("json", this._config.requestBody));
+		}
+		if (this._config.query != null) {
+			validators.push(createValidator("query", this._config.query));
+		}
+		if (this._config.params != null) {
+			validators.push(createValidator("param", this._config.params));
+		}
+		if (this._config.headers != null) {
+			validators.push(createValidator("header", this._config.headers));
+		}
+
+		const routeConfig: RouteConfig = {
+			...this._config,
+			responses: this._config.responses as RouteConfig["responses"],
+			handler: handler as (...args: unknown[]) => unknown,
+		};
+
+		const wrapped = (
+			validators.length === 0
+				? (c: Context) => handler(c as unknown as TypedContext<B, Q, P, Hd>)
+				: async (c: Context, next: Next) => {
+						let i = 0;
+						const run = async (): Promise<Response | undefined> => {
+							if (i < validators.length) {
+								const result = await validators[i++]!(
+									c,
+									run as unknown as Next,
+								);
+								return result ?? undefined;
+							}
+							const result = await handler(
+								c as unknown as TypedContext<B, Q, P, Hd>,
+							);
+							return result ?? undefined;
+						};
+						return run();
+					}
+		) as MiddlewareHandler;
+
+		Object.defineProperty(wrapped, OPENAPI_META, {
+			value: routeConfig,
+			writable: false,
+		});
+
+		return wrapped;
+	}
+}
+
+export function route<
+	B = never,
+	Q = never,
+	P = never,
+	Hd = never,
+>(): RouteBuilder<B, Q, P, Hd> {
+	return new RouteBuilder<B, Q, P, Hd>();
 }
 
 export function getRouteMeta(handler: unknown): RouteConfig | undefined {

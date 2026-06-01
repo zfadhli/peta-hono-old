@@ -1,10 +1,10 @@
-import type { Context } from "hono";
+import type { Context, MiddlewareHandler } from "hono";
 import type { OpenAPIObject, RouteEntry, RouteScanner } from "../src/index.ts";
 import {
 	buildOpenAPISpec,
-	defineRoute,
 	getOpenAPISpec,
 	honoScanner,
+	route,
 } from "../src/index.ts";
 
 type AssertEqual<T, U> = [T] extends [U]
@@ -14,14 +14,11 @@ type AssertEqual<T, U> = [T] extends [U]
 	: false;
 type Expect<T extends true> = T;
 
-// 1. defineRoute preserves handler type
-const _handler = defineRoute({
-	responses: { 200: { description: "OK" } },
-	handler: (c: Context) => "ok",
-});
-type _HandlerType = Expect<
-	AssertEqual<typeof _handler, (c: Context) => string>
->;
+// 1. route().handle returns a MiddlewareHandler
+const _handler = route()
+	.response(200, { description: "OK" })
+	.handle((c: Context) => new Response("ok"));
+type _HandlerType = Expect<AssertEqual<typeof _handler, MiddlewareHandler>>;
 
 // 2. buildOpenAPISpec returns OpenAPIObject
 const _spec = buildOpenAPISpec([], { title: "T", version: "1.0.0" });

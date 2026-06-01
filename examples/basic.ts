@@ -1,6 +1,6 @@
 import { type } from "arktype";
 import { Hono } from "hono";
-import { defineRoute, getOpenAPISpec, serveScalarUI } from "../src/index.ts";
+import { getOpenAPISpec, route, serveScalarUI } from "../src/index.ts";
 
 const app = new Hono();
 
@@ -29,80 +29,79 @@ const pets = [
 
 app.get(
 	"/pets",
-	defineRoute({
-		summary: "List all pets",
-		query: ListPetsQuery,
-		responses: { 200: type({ items: Pet }) },
-		handler: (c) => {
+	route()
+		.summary("List all pets")
+		.query(ListPetsQuery)
+		.response(200, type({ items: Pet }))
+		.handle((c) => {
 			let filtered = [...pets];
 			const species = c.req.query("species");
 			if (species) filtered = filtered.filter((p) => p.species === species);
 			const limit = Number(c.req.query("limit") ?? 10);
 			const offset = Number(c.req.query("offset") ?? 0);
 			return c.json(filtered.slice(offset, offset + limit));
-		},
-	}),
+		}),
 );
 
 app.post(
 	"/pets",
-	defineRoute({
-		summary: "Create a pet",
-		requestBody: CreatePet,
-		responses: { 201: Pet, 400: "Invalid input" },
-		handler: async (c) => {
+	route()
+		.summary("Create a pet")
+		.requestBody(CreatePet)
+		.response(201, Pet)
+		.response(400, "Invalid input")
+		.handle(async (c) => {
 			const body = (await c.req.json()) as typeof CreatePet.infer;
 			const pet = { id: nextId++, name: body.name, species: body.species };
 			pets.push(pet as (typeof pets)[number]);
 			return c.json(pet, 201);
-		},
-	}),
+		}),
 );
 
 app.get(
 	"/pets/:id",
-	defineRoute({
-		summary: "Get a pet by ID",
-		params: type({ id: "string" }),
-		responses: { 200: Pet, 404: "Not found" },
-		handler: (c) => {
+	route()
+		.summary("Get a pet by ID")
+		.params(type({ id: "string" }))
+		.response(200, Pet)
+		.response(404, "Not found")
+		.handle((c) => {
 			const pet = pets.find((p) => p.id === Number(c.req.param("id")));
 			return pet ? c.json(pet) : c.json({ error: "not found" }, 404);
-		},
-	}),
+		}),
 );
 
 app.patch(
 	"/pets/:id",
-	defineRoute({
-		summary: "Update a pet",
-		params: type({ id: "string" }),
-		requestBody: UpdatePet,
-		responses: { 200: Pet, 404: "Not found" },
-		handler: async (c) => {
+	route()
+		.summary("Update a pet")
+		.params(type({ id: "string" }))
+		.requestBody(UpdatePet)
+		.response(200, Pet)
+		.response(404, "Not found")
+		.handle(async (c) => {
 			const pet = pets.find((p) => p.id === Number(c.req.param("id")));
 			if (!pet) return c.json({ error: "not found" }, 404);
 			const body = (await c.req.json()) as typeof UpdatePet.infer;
 			if (body?.name) pet.name = body.name;
 			if (body?.species) pet.species = body.species;
 			return c.json(pet);
-		},
-	}),
+		}),
 );
 
 app.delete(
 	"/pets/:id",
-	defineRoute({
-		summary: "Delete a pet",
-		params: type({ id: "string" }),
-		responses: { 204: "Deleted", 404: "Not found" },
-		handler: (c) => {
+	route()
+		.summary("Delete a pet")
+		.params(type({ id: "string" }))
+		.response(204, "Deleted")
+		.response(404, "Not found")
+		.handle((c) => {
 			const idx = pets.findIndex((p) => p.id === Number(c.req.param("id")));
 			if (idx === -1) return c.json({ error: "not found" }, 404);
 			pets.splice(idx, 1);
 			return c.newResponse(null, 204);
-		},
-	}),
+		}),
 );
 
 const info = {
@@ -121,4 +120,4 @@ const port = Number(process.env.PORT) || 3099;
 console.log(
 	`Listening on http://localhost:${port}\nDocs at http://localhost:${port}/docs`,
 );
-Bun.serve({ fetch: app.fetch, port }); // For Node: `npm i @hono/node-server` + `serve({ fetch, port })` from it
+Bun.serve({ fetch: app.fetch, port });

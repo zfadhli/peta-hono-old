@@ -1,3 +1,19 @@
+export interface ArkTypeSchema {
+	toJsonSchema(): unknown;
+	infer: unknown;
+}
+
+export type TypedContext<B, Q, P, Hd> = import("hono").Context & {
+	req: import("hono").Context["req"] & {
+		valid: {
+			(type: "json"): B extends ArkTypeSchema ? B["infer"] : never;
+			(type: "query"): Q extends ArkTypeSchema ? Q["infer"] : never;
+			(type: "param"): P extends ArkTypeSchema ? P["infer"] : never;
+			(type: "header"): Hd extends ArkTypeSchema ? Hd["infer"] : never;
+		};
+	};
+};
+
 export type SchemaObject = Record<string, unknown>;
 
 export interface InfoObject {

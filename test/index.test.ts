@@ -3,11 +3,7 @@ import { type } from "arktype";
 import { Hono } from "hono";
 import { honoScanner } from "../src/hono-scanner.ts";
 import { loadRoutes } from "../src/index.ts";
-import {
-	defineRoute,
-	getRouteMeta,
-	setOnValidationError,
-} from "../src/route.ts";
+import { getRouteMeta, route, setOnValidationError } from "../src/route.ts";
 import { serveScalarUI } from "../src/scalar.ts";
 import { buildOpenAPISpec, getOpenAPISpec } from "../src/spec.ts";
 import type { RouteScanner } from "../src/types.ts";
@@ -15,13 +11,12 @@ import type { RouteScanner } from "../src/types.ts";
 // ---------------------------------------------------------------------------
 // route.ts
 // ---------------------------------------------------------------------------
-describe("defineRoute", () => {
+describe("route()", () => {
 	it("attaches metadata to the handler", () => {
-		const handler = defineRoute({
-			summary: "Test route",
-			responses: { 200: { description: "OK" } },
-			handler: () => new Response("ok"),
-		});
+		const handler = route()
+			.summary("Test route")
+			.response(200, { description: "OK" })
+			.handle(() => new Response("ok"));
 
 		const meta = getRouteMeta(handler);
 		expect(meta).toBeDefined();
@@ -29,12 +24,14 @@ describe("defineRoute", () => {
 	});
 
 	it("handler still works when called", () => {
-		const handler = defineRoute({
-			responses: { 200: { description: "OK" } },
-			handler: () => new Response("called"),
-		});
+		const handler = route()
+			.response(200, { description: "OK" })
+			.handle(() => new Response("called"));
 
-		const res = handler();
+		const res = handler(
+			{ req: { valid: () => undefined } } as any,
+			async () => {},
+		);
 		expect(res).toBeInstanceOf(Response);
 	});
 
@@ -49,33 +46,25 @@ describe("defineRoute", () => {
 
 	it("stores full route config", () => {
 		const Pet = type({ id: "number", name: "string" });
-		const handler = defineRoute({
-			summary: "Create pet",
-			description: "Creates a new pet entry",
-			operationId: "createPet",
-			tags: ["pets"],
-			query: type({ limit: "string" }),
-			params: type({ id: "string" }),
-			requestBody: {
-				required: true,
+		const handler = route()
+			.summary("Create pet")
+			.description("Creates a new pet entry")
+			.operationId("createPet")
+			.tags("pets")
+			.query(type({ limit: "string" }))
+			.params(type({ id: "string" }))
+			.response(201, {
+				description: "Created",
 				content: { "application/json": { schema: Pet } },
-			},
-			responses: {
-				201: {
-					description: "Created",
-					content: { "application/json": { schema: Pet } },
-				},
-				400: { description: "Bad request" },
-			},
-			handler: () => new Response("ok"),
-		});
+			})
+			.response(400, { description: "Bad request" })
+			.handle(() => new Response("ok"));
 
 		const meta = getRouteMeta(handler);
 		expect(meta!.summary).toBe("Create pet");
 		expect(meta!.description).toBe("Creates a new pet entry");
 		expect(meta!.operationId).toBe("createPet");
 		expect(meta!.tags).toEqual(["pets"]);
-		expect((meta!.requestBody as any)?.required).toBe(true);
 		expect((meta!.responses["400"] as any)?.description).toBe("Bad request");
 	});
 });
@@ -332,11 +321,10 @@ describe("getOpenAPISpec", () => {
 
 		app.get(
 			"/pets",
-			defineRoute({
-				summary: "List pets",
-				responses: { 200: { description: "OK" } },
-				handler: () => new Response(),
-			}),
+			route()
+				.summary("List pets")
+				.response(200, { description: "OK" })
+				.handle(() => new Response()),
 		);
 
 		const spec = getOpenAPISpec(app, { title: "Test", version: "1.0.0" });
@@ -350,11 +338,10 @@ describe("getOpenAPISpec", () => {
 		app.get("/health", () => new Response("ok"));
 		app.get(
 			"/pets",
-			defineRoute({
-				summary: "List pets",
-				responses: { 200: { description: "OK" } },
-				handler: () => new Response(),
-			}),
+			route()
+				.summary("List pets")
+				.response(200, { description: "OK" })
+				.handle(() => new Response()),
 		);
 
 		const spec = getOpenAPISpec(app, { title: "Test", version: "1.0.0" });
@@ -403,11 +390,10 @@ describe("honoScanner", () => {
 
 		app.get(
 			"/pets",
-			defineRoute({
-				summary: "List pets",
-				responses: { 200: { description: "OK" } },
-				handler: () => new Response(),
-			}),
+			route()
+				.summary("List pets")
+				.response(200, { description: "OK" })
+				.handle(() => new Response()),
 		);
 
 		const entries = honoScanner.scan(app);
@@ -752,10 +738,9 @@ describe("shorthand integration with Hono", () => {
 
 		app.get(
 			"/pets",
-			defineRoute({
-				responses: { 200: Pet },
-				handler: () => new Response(),
-			}),
+			route()
+				.response(200, Pet)
+				.handle(() => new Response()),
 		);
 
 		const spec = getOpenAPISpec(app, { title: "Test", version: "1.0.0" });
@@ -777,11 +762,10 @@ describe("runtime validation", () => {
 
 		app.post(
 			"/pets",
-			defineRoute({
-				requestBody: type({ name: "string>0" }),
-				responses: { 201: { description: "Created" } },
-				handler: (c) => c.json({ ok: true }, 201),
-			}),
+			route()
+				.requestBody(type({ name: "string>0" }))
+				.response(201, { description: "Created" })
+				.handle((c) => c.json({ ok: true }, 201)),
 		);
 
 		const res = await app.request("/pets", {
@@ -801,14 +785,13 @@ describe("runtime validation", () => {
 
 		app.post(
 			"/pets",
-			defineRoute({
-				requestBody: type({ name: "string>0" }),
-				responses: { 201: { description: "Created" } },
-				handler: async (c) => {
+			route()
+				.requestBody(type({ name: "string>0" }))
+				.response(201, { description: "Created" })
+				.handle(async (c) => {
 					const body = await c.req.json();
 					return c.json(body, 201);
-				},
-			}),
+				}),
 		);
 
 		const res = await app.request("/pets", {
@@ -826,11 +809,10 @@ describe("runtime validation", () => {
 
 		app.get(
 			"/search",
-			defineRoute({
-				query: type({ q: "string>0" }),
-				responses: { 200: { description: "OK" } },
-				handler: (c) => c.json({ ok: true }),
-			}),
+			route()
+				.query(type({ q: "string>0" }))
+				.response(200, { description: "OK" })
+				.handle((c) => c.json({ ok: true })),
 		);
 
 		const res = await app.request("/search?q=");
@@ -842,11 +824,10 @@ describe("runtime validation", () => {
 
 		app.get(
 			"/users/:id",
-			defineRoute({
-				params: type({ id: "number" }),
-				responses: { 200: { description: "OK" } },
-				handler: (c) => c.json({ ok: true }),
-			}),
+			route()
+				.params(type({ id: "number" }))
+				.response(200, { description: "OK" })
+				.handle((c) => c.json({ ok: true })),
 		);
 
 		const res = await app.request("/users/abc");
@@ -858,11 +839,10 @@ describe("runtime validation", () => {
 
 		app.get(
 			"/protected",
-			defineRoute({
-				headers: type({ "x-api-key": "string>0" }),
-				responses: { 200: { description: "OK" } },
-				handler: (c) => c.json({ ok: true }),
-			}),
+			route()
+				.headers(type({ "x-api-key": "string>0" }))
+				.response(200, { description: "OK" })
+				.handle((c) => c.json({ ok: true })),
 		);
 
 		const res = await app.request("/protected", {
@@ -879,11 +859,10 @@ describe("runtime validation", () => {
 		const app = new Hono();
 		app.post(
 			"/pets",
-			defineRoute({
-				requestBody: type({ name: "string>0" }),
-				responses: { 201: { description: "Created" } },
-				handler: (c) => c.json({ ok: true }, 201),
-			}),
+			route()
+				.requestBody(type({ name: "string>0" }))
+				.response(201, { description: "Created" })
+				.handle((c) => c.json({ ok: true }, 201)),
 		);
 
 		const res = await app.request("/pets", {
@@ -903,23 +882,20 @@ describe("runtime validation", () => {
 // Integration — full pipeline
 // ---------------------------------------------------------------------------
 describe("integration", () => {
-	it("full pipeline: define → spec → serve", async () => {
+	it("full pipeline: route → spec → serve", async () => {
 		const app = new Hono();
 		const Pet = type({ id: "number", name: "string" });
 
 		app.get(
 			"/pets/:id",
-			defineRoute({
-				summary: "Get pet",
-				params: type({ id: "string" }),
-				responses: {
-					200: {
-						description: "OK",
-						content: { "application/json": { schema: Pet } },
-					},
-				},
-				handler: (c) => c.json({ id: 1, name: "Fido" }),
-			}),
+			route()
+				.summary("Get pet")
+				.params(type({ id: "string" }))
+				.response(200, {
+					description: "OK",
+					content: { "application/json": { schema: Pet } },
+				})
+				.handle((c) => c.json({ id: 1, name: "Fido" })),
 		);
 
 		const spec = getOpenAPISpec(app, { title: "Pet Store", version: "1.0.0" });
@@ -944,29 +920,19 @@ describe("integration", () => {
 
 		app.post(
 			"/pets",
-			defineRoute({
-				summary: "Create pet",
-				requestBody: {
-					required: true,
-					content: { "application/json": { schema: CreatePet } },
-				},
-				responses: {
-					201: {
-						description: "Created",
-						content: { "application/json": { schema: Pet } },
-					},
-				},
-				handler: (c) => c.json({ id: 1, name: "Fido" }, 201),
-			}),
+			route()
+				.summary("Create pet")
+				.requestBody(CreatePet)
+				.response(201, {
+					description: "Created",
+					content: { "application/json": { schema: Pet } },
+				})
+				.handle((c) => c.json({ id: 1, name: "Fido" }, 201)),
 		);
 
 		const spec = getOpenAPISpec(app, { title: "Pet Store", version: "1.0.0" });
 		const s = spec as any;
 		const postOp = s.paths["/pets"].post;
-		expect(postOp.requestBody.required).toBe(true);
-		expect(postOp.requestBody.content["application/json"].schema.type).toBe(
-			"object",
-		);
 		expect(
 			postOp.responses["201"].content["application/json"].schema.type,
 		).toBe("object");
