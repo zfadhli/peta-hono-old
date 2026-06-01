@@ -17,7 +17,7 @@ import { Hono } from "hono";
  * `${basePath}/${subdirectoryName}` if `basePath` is provided.
  */
 export async function loadRoutes(
-	app: Hono,
+	app: Hono<any, any, any>,
 	dir: string,
 	options?: { basePath?: string },
 ): Promise<void> {
