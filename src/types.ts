@@ -57,6 +57,7 @@ export type TypedContext<
 	Pg extends Pagination | undefined = undefined,
 	F = Record<string, unknown>,
 	Sr = Record<string, unknown>,
+	Ir = Record<string, unknown>,
 > = Omit<HonoContext, "req"> & {
 	req: Omit<HonoContext["req"], "valid"> & {
 		valid: {
@@ -65,11 +66,11 @@ export type TypedContext<
 				type: "query",
 			): [Q] extends [ArkTypeSchema]
 				? Pg extends Pagination
-					? Q["infer"] & Pg & F & Sr
-					: Q["infer"] & F & Sr
+					? Q["infer"] & Pg & F & Sr & Ir
+					: Q["infer"] & F & Sr & Ir
 				: Pg extends Pagination
-					? Pg & F & Sr
-					: F & Sr;
+					? Pg & F & Sr & Ir
+					: F & Sr & Ir;
 			(type: "param"): [P] extends [ArkTypeSchema] ? P["infer"] : never;
 			(type: "header"): [Hd] extends [ArkTypeSchema] ? Hd["infer"] : never;
 		};
@@ -194,6 +195,7 @@ export interface RouteConfig {
 	pagination?: { maxLimit: number; defaultLimit: number };
 	filters?: FilterDef[];
 	sort?: string[];
+	include?: string[];
 	security?: string[];
 	responses: Partial<Record<StatusCode, ResponseValue>>;
 	handler: (...args: unknown[]) => unknown;

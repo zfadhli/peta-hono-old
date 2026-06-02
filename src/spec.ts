@@ -317,6 +317,19 @@ export function buildOpenAPISpec(
 			});
 		}
 
+		if (config.include) {
+			parameters.push({
+				name: "include",
+				in: "query",
+				required: false,
+				schema: {
+					type: "string",
+					enum: config.include,
+					description: "Comma-separated related resources to sideload.",
+				},
+			});
+		}
+
 		if (config.headers) {
 			const headersSchema = s(config.headers);
 			for (const param of extractProperties(headersSchema)) {

@@ -84,6 +84,7 @@ export class RouteBuilder<
 	Pg extends Pagination | undefined = undefined,
 	F = Record<string, unknown>,
 	Sr = Record<string, unknown>,
+	Ir = Record<string, unknown>,
 > {
 	private _config: {
 		summary?: string;
@@ -98,6 +99,7 @@ export class RouteBuilder<
 		pagination?: { maxLimit: number; defaultLimit: number };
 		filters?: FilterDef[];
 		sort?: string[];
+		include?: string[];
 		security?: string[];
 		responses: Record<string, ArkTypeSchema | string | Record<string, unknown>>;
 		onValidationError?: ValidationErrorHandler;
@@ -137,30 +139,30 @@ export class RouteBuilder<
 
 	requestBody<S extends ArkTypeSchema>(
 		schema: S,
-	): RouteBuilder<S, Q, P, Hd, Pg, F, Sr> {
+	): RouteBuilder<S, Q, P, Hd, Pg, F, Sr, Ir> {
 		this._config.requestBody = schema;
-		return this as unknown as RouteBuilder<S, Q, P, Hd, Pg, F, Sr>;
+		return this as unknown as RouteBuilder<S, Q, P, Hd, Pg, F, Sr, Ir>;
 	}
 
 	query<S extends ArkTypeSchema>(
 		schema: S,
-	): RouteBuilder<B, S, P, Hd, Pg, F, Sr> {
+	): RouteBuilder<B, S, P, Hd, Pg, F, Sr, Ir> {
 		this._config.query = schema;
-		return this as unknown as RouteBuilder<B, S, P, Hd, Pg, F, Sr>;
+		return this as unknown as RouteBuilder<B, S, P, Hd, Pg, F, Sr, Ir>;
 	}
 
 	params<S extends ArkTypeSchema>(
 		schema: S,
-	): RouteBuilder<B, Q, S, Hd, Pg, F, Sr> {
+	): RouteBuilder<B, Q, S, Hd, Pg, F, Sr, Ir> {
 		this._config.params = schema;
-		return this as unknown as RouteBuilder<B, Q, S, Hd, Pg, F, Sr>;
+		return this as unknown as RouteBuilder<B, Q, S, Hd, Pg, F, Sr, Ir>;
 	}
 
 	headers<S extends ArkTypeSchema>(
 		schema: S,
-	): RouteBuilder<B, Q, P, S, Pg, F, Sr> {
+	): RouteBuilder<B, Q, P, S, Pg, F, Sr, Ir> {
 		this._config.headers = schema;
-		return this as unknown as RouteBuilder<B, Q, P, S, Pg, F, Sr>;
+		return this as unknown as RouteBuilder<B, Q, P, S, Pg, F, Sr, Ir>;
 	}
 
 	response(
@@ -186,7 +188,7 @@ export class RouteBuilder<
 		name: N,
 		schema: S,
 		options?: { operators?: O },
-	): RouteBuilder<B, Q, P, Hd, Pg, F & FilterFields<N, S, O>, Sr> {
+	): RouteBuilder<B, Q, P, Hd, Pg, F & FilterFields<N, S, O>, Sr, Ir> {
 		const acc = this._config.filters ?? [];
 		acc.push({
 			name,
@@ -201,13 +203,14 @@ export class RouteBuilder<
 			Hd,
 			Pg,
 			F & FilterFields<N, S, O>,
-			Sr
+			Sr,
+			Ir
 		>;
 	}
 
 	sort(
 		fields: string[],
-	): RouteBuilder<B, Q, P, Hd, Pg, F, { sort?: string[] }> {
+	): RouteBuilder<B, Q, P, Hd, Pg, F, { sort?: string[] }, Ir> {
 		this._config.sort = fields;
 		return this as unknown as RouteBuilder<
 			B,
@@ -216,7 +219,24 @@ export class RouteBuilder<
 			Hd,
 			Pg,
 			F,
-			{ sort?: string[] }
+			{ sort?: string[] },
+			Ir
+		>;
+	}
+
+	include(
+		relations: string[],
+	): RouteBuilder<B, Q, P, Hd, Pg, F, Sr, { include?: string[] }> {
+		this._config.include = relations;
+		return this as unknown as RouteBuilder<
+			B,
+			Q,
+			P,
+			Hd,
+			Pg,
+			F,
+			Sr,
+			{ include?: string[] }
 		>;
 	}
 
@@ -227,17 +247,17 @@ export class RouteBuilder<
 
 	paginated(
 		options?: PaginationOptions,
-	): RouteBuilder<B, Q, P, Hd, Pagination, F, Sr> {
+	): RouteBuilder<B, Q, P, Hd, Pagination, F, Sr, Ir> {
 		this._config.pagination = {
 			maxLimit: options?.maxLimit ?? 100,
 			defaultLimit: options?.defaultLimit ?? 20,
 		};
-		return this as unknown as RouteBuilder<B, Q, P, Hd, Pagination, F, Sr>;
+		return this as unknown as RouteBuilder<B, Q, P, Hd, Pagination, F, Sr, Ir>;
 	}
 
 	handle(
 		handler: (
-			c: TypedContext<B, Q, P, Hd, Pg, F, Sr>,
+			c: TypedContext<B, Q, P, Hd, Pg, F, Sr, Ir>,
 		) => Response | Promise<Response>,
 	): MiddlewareHandler {
 		const onError = this._config.onValidationError ?? onValidationError;
@@ -260,8 +280,9 @@ export class RouteBuilder<
 		const querySchema = this._config.query as ArkTypeSchema | undefined;
 		const filters = this._config.filters;
 		const sortFields = this._config.sort;
+		const includeFields = this._config.include;
 		const pag = this._config.pagination;
-		if (querySchema || filters?.length || sortFields || pag) {
+		if (querySchema || filters?.length || sortFields || includeFields || pag) {
 			validators.push(
 				validator("query", async (value, c) => {
 					let merged: Record<string, unknown> = {};
@@ -343,6 +364,25 @@ export class RouteBuilder<
 						}
 					}
 
+					const includeFields = this._config.include;
+					if (includeFields) {
+						const rawInclude = raw.include;
+						if (rawInclude !== undefined) {
+							const parts = rawInclude
+								.split(",")
+								.map((s) => s.trim())
+								.filter(Boolean);
+							const allowed = new Set(includeFields);
+							for (const part of parts) {
+								if (!allowed.has(part)) {
+									const msg = `Invalid include "${part}". Allowed: ${[...allowed].join(", ")}`;
+									return onError([{ message: msg }], c);
+								}
+							}
+							merged.include = parts;
+						}
+					}
+
 					if (pag) {
 						const page = Math.floor(Number(raw.page ?? "1"));
 						const limit = Math.min(
@@ -381,6 +421,7 @@ export class RouteBuilder<
 			pagination: this._config.pagination,
 			filters: this._config.filters,
 			sort: this._config.sort,
+			include: this._config.include,
 			security: this._config.security,
 			handler,
 		};
@@ -389,7 +430,7 @@ export class RouteBuilder<
 	private composeHandler(
 		validators: MiddlewareHandler[],
 		handler: (
-			c: TypedContext<B, Q, P, Hd, Pg, F, Sr>,
+			c: TypedContext<B, Q, P, Hd, Pg, F, Sr, Ir>,
 		) => Response | Promise<Response>,
 	): MiddlewareHandler {
 		return async (c: Context, _next: Next): Promise<Response | undefined> => {
@@ -402,7 +443,7 @@ export class RouteBuilder<
 					return result ?? undefined;
 				}
 				return (
-					handler(c as unknown as TypedContext<B, Q, P, Hd, Pg, F, Sr>) ??
+					handler(c as unknown as TypedContext<B, Q, P, Hd, Pg, F, Sr, Ir>) ??
 					undefined
 				);
 			};
@@ -430,8 +471,9 @@ export function route<
 	Pg extends Pagination | undefined = undefined,
 	F = Record<string, unknown>,
 	Sr = Record<string, unknown>,
->(): RouteBuilder<B, Q, P, Hd, Pg, F, Sr> {
-	return new RouteBuilder<B, Q, P, Hd, Pg, F, Sr>();
+	Ir = Record<string, unknown>,
+>(): RouteBuilder<B, Q, P, Hd, Pg, F, Sr, Ir> {
+	return new RouteBuilder<B, Q, P, Hd, Pg, F, Sr, Ir>();
 }
 
 export function getRouteMeta(handler: unknown): RouteConfig | undefined {

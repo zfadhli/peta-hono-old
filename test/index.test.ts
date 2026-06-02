@@ -1522,6 +1522,92 @@ describe("filter", () => {
 });
 
 // ---------------------------------------------------------------------------
+// include()
+// ---------------------------------------------------------------------------
+describe("include", () => {
+	it("adds include param to spec", () => {
+		const spec = buildOpenAPISpec(
+			[
+				{
+					path: "/items",
+					method: "get",
+					config: {
+						include: ["author", "comments"],
+						responses: { 200: { description: "OK" } },
+						handler: () => new Response(),
+					},
+				},
+			],
+			{ title: "T", version: "1.0.0" },
+		);
+		const params = spec.paths!["/items"]!.get!.parameters!;
+		expect(params).toHaveLength(1);
+		expect(params[0]!.name).toBe("include");
+		expect(params[0]!.schema).toMatchObject({
+			type: "string",
+			enum: ["author", "comments"],
+		});
+	});
+
+	it("validates include at runtime", async () => {
+		const app = new Hono();
+		app.get(
+			"/items",
+			route()
+				.include(["author", "comments"])
+				.response(200, { description: "OK" })
+				.handle((c) => c.json({ ok: true })),
+		);
+		const res = await app.request("/items?include=author");
+		expect(res.status).toBe(200);
+
+		const bad = await app.request("/items?include=invalid");
+		expect(bad.status).toBe(400);
+	});
+
+	it("combines include with filter, sort and pagination", async () => {
+		const app = new Hono();
+		app.get(
+			"/items",
+			route()
+				.include(["author"])
+				.filter("status", type("'active'|'inactive'"))
+				.sort(["name"])
+				.paginated()
+				.response(200, { description: "OK" })
+				.handle((c) => c.json(c.req.valid("query"))),
+		);
+		const res = await app.request(
+			"/items?include=author&status=active&sort=name&page=2",
+		);
+		expect(res.status).toBe(200);
+		const body = (await res.json()) as Record<string, unknown>;
+		expect(body.include).toEqual(["author"]);
+		expect(body.status).toBe("active");
+		expect(body.sort).toEqual(["name"]);
+		expect(body.page).toBe(2);
+	});
+
+	it("parses comma-separated include values", async () => {
+		const app = new Hono();
+		app.get(
+			"/items",
+			route()
+				.include(["author", "comments", "tags"])
+				.response(200, { description: "OK" })
+				.handle((c) => {
+					const q: { include?: string[] } = c.req.valid("query");
+					return c.json({ include: q.include });
+				}),
+		);
+		const res = await app.request("/items?include=author,comments");
+		expect(res.status).toBe(200);
+		const body = (await res.json()) as Record<string, unknown>;
+		expect(body.include).toEqual(["author", "comments"]);
+	});
+});
+
+// ---------------------------------------------------------------------------
 // Integration — full pipeline
 // ---------------------------------------------------------------------------
 describe("integration", () => {
