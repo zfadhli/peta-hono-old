@@ -1371,6 +1371,157 @@ describe("auth", () => {
 });
 
 // ---------------------------------------------------------------------------
+// filter / sort
+// ---------------------------------------------------------------------------
+describe("filter", () => {
+	it("adds exact-match query param to spec", () => {
+		const spec = buildOpenAPISpec(
+			[
+				{
+					path: "/items",
+					method: "get",
+					config: {
+						filters: [
+							{
+								name: "status",
+								schema: { infer: "never" } as any,
+								operators: ["eq"],
+							},
+						],
+						responses: { 200: { description: "OK" } },
+						handler: () => new Response(),
+					},
+				},
+			],
+			{ title: "T", version: "1.0.0" },
+		);
+		const params = spec.paths!["/items"]!.get!.parameters!;
+		expect(params).toHaveLength(1);
+		expect(params[0]!.name).toBe("status");
+		expect(params[0]!.in).toBe("query");
+	});
+
+	it("adds operator-based query params to spec", () => {
+		const spec = buildOpenAPISpec(
+			[
+				{
+					path: "/items",
+					method: "get",
+					config: {
+						filters: [
+							{
+								name: "price",
+								schema: { infer: "never" } as any,
+								operators: ["gte", "lte"],
+							},
+						],
+						responses: { 200: { description: "OK" } },
+						handler: () => new Response(),
+					},
+				},
+			],
+			{ title: "T", version: "1.0.0" },
+		);
+		const params = spec.paths!["/items"]!.get!.parameters!;
+		expect(params).toHaveLength(2);
+		expect(params[0]!.name).toBe("price__gte");
+		expect(params[1]!.name).toBe("price__lte");
+	});
+
+	it("adds sort enum to spec", () => {
+		const spec = buildOpenAPISpec(
+			[
+				{
+					path: "/items",
+					method: "get",
+					config: {
+						sort: ["name", "price"],
+						responses: { 200: { description: "OK" } },
+						handler: () => new Response(),
+					},
+				},
+			],
+			{ title: "T", version: "1.0.0" },
+		);
+		const params = spec.paths!["/items"]!.get!.parameters!;
+		expect(params).toHaveLength(1);
+		expect(params[0]!.name).toBe("sort");
+		expect(params[0]!.schema).toMatchObject({
+			type: "string",
+			enum: ["name", "-name", "price", "-price"],
+		});
+	});
+
+	it("validates filter value at runtime", async () => {
+		const app = new Hono();
+		app.get(
+			"/items",
+			route()
+				.filter("status", type("'active'|'inactive'"))
+				.response(200, { description: "OK" })
+				.handle((c) => c.json({ ok: true })),
+		);
+		const res = await app.request("/items?status=active");
+		expect(res.status).toBe(200);
+
+		const bad = await app.request("/items?status=deleted");
+		expect(bad.status).toBe(400);
+	});
+
+	it("validates operator filter values", async () => {
+		const app = new Hono();
+		app.get(
+			"/items",
+			route()
+				.filter("price", type("string"), { operators: ["gte"] })
+				.response(200, { description: "OK" })
+				.handle((c) => c.json({ ok: true })),
+		);
+		const res = await app.request("/items?price__gte=10");
+		expect(res.status).toBe(200);
+	});
+
+	it("validates sort field at runtime", async () => {
+		const app = new Hono();
+		app.get(
+			"/items",
+			route()
+				.sort(["name", "price"])
+				.response(200, { description: "OK" })
+				.handle((c) => c.json({ ok: true })),
+		);
+		const res = await app.request("/items?sort=-price");
+		expect(res.status).toBe(200);
+
+		const bad = await app.request("/items?sort=invalid");
+		expect(bad.status).toBe(400);
+	});
+
+	it("combines filter, sort, pagination and query", async () => {
+		const app = new Hono();
+		app.get(
+			"/items",
+			route()
+				.query(type({ search: "string | undefined" }))
+				.filter("status", type("'active'|'inactive'"))
+				.sort(["name"])
+				.paginated()
+				.response(200, { description: "OK" })
+				.handle((c) => c.json(c.req.valid("query"))),
+		);
+		const res = await app.request(
+			"/items?search=foo&status=active&sort=name&page=2&limit=10",
+		);
+		expect(res.status).toBe(200);
+		const body = (await res.json()) as Record<string, unknown>;
+		expect(body.search).toBe("foo");
+		expect(body.status).toBe("active");
+		expect(body.sort).toEqual(["name"]);
+		expect(body.page).toBe(2);
+	});
+});
+
+// ---------------------------------------------------------------------------
 // Integration — full pipeline
 // ---------------------------------------------------------------------------
 describe("integration", () => {

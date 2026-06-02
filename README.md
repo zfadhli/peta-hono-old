@@ -73,6 +73,8 @@ route()
   .tags(...string[])           // optional
   .deprecated(boolean?)        // optional
   .paginated(options?)         // optional: adds page/limit/offset to query + spec
+  .filter(name, schema, opts?) // optional: adds a filterable query param (supports operators)
+  .sort(fields)                // optional: configures ?sort with ±field enum
   .auth(scheme?)               // optional: marks route as requiring auth (default: 'bearerAuth')
   .query(ArkType type)         // validates + documents query params
   .params(ArkType type)        // validates + documents path params
@@ -152,6 +154,47 @@ getOpenAPISpec(app, info, undefined, {
   },
 });
 ```
+
+#### `.filter(name, schema, options?)`
+
+Adds a filterable query parameter to the OpenAPI spec and runtime validation. Supports operator-based filters with `__` suffix convention.
+
+```ts
+// Simple exact match — adds ?status= query param
+.filter("status", type("'active'|'inactive'"))
+
+// With operators — adds ?price__gte= and ?price__lte= query params
+.filter("price", type("number"), { operators: ["gte", "lte"] })
+```
+
+Available operators:
+
+| Operator | Param example | Behavior |
+|---|---|---|
+| `eq` (default) | `?status=active` | Exact match |
+| `ne` | `?name__ne=foo` | Not equal |
+| `gte` | `?price__gte=10` | Greater than or equal |
+| `gt` | `?price__gt=10` | Greater than |
+| `lte` | `?price__lte=50` | Less than or equal |
+| `lt` | `?price__lt=50` | Less than |
+| `contains` | `?name__contains=foo` | Contains substring |
+| `startsWith` | `?name__startsWith=foo` | Starts with |
+| `endsWith` | `?name__endsWith=foo` | Ends with |
+| `in` | `?status__in=active,pending` | Comma-separated set |
+
+Filter values are validated against the provided schema and merged into `c.req.valid("query")` alongside `.query()` and `.paginated()` values.
+
+#### `.sort(fields)`
+
+Declares sortable fields. Adds a `?sort` query param with an enum of `±field` values.
+
+```ts
+.sort(["name", "price", "createdAt"])
+// → ?sort enum: name, -name, price, -price, createdAt, -createdAt
+// → ?sort=-price,name  (comma-separated, prefix - for descending)
+```
+
+Invalid sort fields are rejected with a 400 response. Validated value is available at `c.req.valid("query").sort` as a `string[]`.
 
 ### `getOpenAPISpec(app, info, scanner?, options?)`
 
@@ -273,7 +316,7 @@ No Hono subclass, no monkey-patching — works with vanilla `new Hono()`.
 
 ```bash
 bun run build    # tsdown → dist/index.mjs + dist/index.d.mts
-bun run test     # 74 tests
+bun run test     # 81 tests
 ```
 
 ## License

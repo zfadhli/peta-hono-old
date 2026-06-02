@@ -62,78 +62,6 @@
     {
       "label": "index.ts",
       "file_type": "code",
-      "source_file": "[id]/comments/index.ts",
-      "source_location": "L1",
-      "id": "id_comments_index_ts",
-      "community": 7,
-      "norm_label": "index.ts"
-    },
-    {
-      "label": "app",
-      "file_type": "code",
-      "source_file": "[id]/comments/index.ts",
-      "source_location": "L5",
-      "id": "comments_index_app",
-      "community": 7,
-      "norm_label": "app"
-    },
-    {
-      "label": "pet",
-      "file_type": "code",
-      "source_file": "[id]/comments/index.ts",
-      "source_location": "L30",
-      "id": "comments_index_pet",
-      "community": 7,
-      "norm_label": "pet"
-    },
-    {
-      "label": "index.ts",
-      "file_type": "code",
-      "source_file": "[id]/index.ts",
-      "source_location": "L1",
-      "id": "id_index_ts",
-      "community": 7,
-      "norm_label": "index.ts"
-    },
-    {
-      "label": "app",
-      "file_type": "code",
-      "source_file": "[id]/index.ts",
-      "source_location": "L7",
-      "id": "id_index_app",
-      "community": 7,
-      "norm_label": "app"
-    },
-    {
-      "label": "pet",
-      "file_type": "code",
-      "source_file": "[id]/index.ts",
-      "source_location": "L17",
-      "id": "id_index_pet",
-      "community": 7,
-      "norm_label": "pet"
-    },
-    {
-      "label": "body",
-      "file_type": "code",
-      "source_file": "[id]/index.ts",
-      "source_location": "L33",
-      "id": "id_index_body",
-      "community": 7,
-      "norm_label": "body"
-    },
-    {
-      "label": "idx",
-      "file_type": "code",
-      "source_file": "[id]/index.ts",
-      "source_location": "L48",
-      "id": "id_index_idx",
-      "community": 7,
-      "norm_label": "idx"
-    },
-    {
-      "label": "index.ts",
-      "file_type": "code",
       "source_file": "index.ts",
       "source_location": "L1",
       "id": "index_ts",
@@ -144,7 +72,7 @@
       "label": "pets",
       "file_type": "code",
       "source_file": "index.ts",
-      "source_location": "L6",
+      "source_location": "L7",
       "id": "pets_index_pets",
       "community": 7,
       "norm_label": "pets"
@@ -153,7 +81,7 @@
       "label": "app",
       "file_type": "code",
       "source_file": "index.ts",
-      "source_location": "L12",
+      "source_location": "L13",
       "id": "pets_index_app",
       "community": 7,
       "norm_label": "app"
@@ -162,7 +90,7 @@
       "label": "q",
       "file_type": "code",
       "source_file": "index.ts",
-      "source_location": "L38",
+      "source_location": "L39",
       "id": "pets_index_q",
       "community": 7,
       "norm_label": "q"
@@ -171,7 +99,7 @@
       "label": "filtered",
       "file_type": "code",
       "source_file": "index.ts",
-      "source_location": "L39",
+      "source_location": "L40",
       "id": "pets_index_filtered",
       "community": 7,
       "norm_label": "filtered"
@@ -180,7 +108,7 @@
       "label": "body",
       "file_type": "code",
       "source_file": "index.ts",
-      "source_location": "L53",
+      "source_location": "L54",
       "id": "pets_index_body",
       "community": 7,
       "norm_label": "body"
@@ -189,10 +117,91 @@
       "label": "pet",
       "file_type": "code",
       "source_file": "index.ts",
-      "source_location": "L54",
+      "source_location": "L55",
       "id": "pets_index_pet",
       "community": 7,
       "norm_label": "pet"
+    },
+    {
+      "label": "idx",
+      "file_type": "code",
+      "source_file": "index.ts",
+      "source_location": "L100",
+      "id": "pets_index_idx",
+      "community": 7,
+      "norm_label": "idx"
+    },
+    {
+      "label": "index.ts",
+      "file_type": "code",
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L1",
+      "community": 7,
+      "norm_label": "index.ts",
+      "id": "id_comments_index_ts"
+    },
+    {
+      "label": "app",
+      "file_type": "code",
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L5",
+      "community": 7,
+      "norm_label": "app",
+      "id": "comments_index_app"
+    },
+    {
+      "label": "pet",
+      "file_type": "code",
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L30",
+      "community": 7,
+      "norm_label": "pet",
+      "id": "comments_index_pet"
+    },
+    {
+      "label": "index.ts",
+      "file_type": "code",
+      "source_file": "[id]/index.ts",
+      "source_location": "L1",
+      "community": 7,
+      "norm_label": "index.ts",
+      "id": "id_index_ts"
+    },
+    {
+      "label": "app",
+      "file_type": "code",
+      "source_file": "[id]/index.ts",
+      "source_location": "L7",
+      "community": 7,
+      "norm_label": "app",
+      "id": "id_index_app"
+    },
+    {
+      "label": "pet",
+      "file_type": "code",
+      "source_file": "[id]/index.ts",
+      "source_location": "L17",
+      "community": 7,
+      "norm_label": "pet",
+      "id": "id_index_pet"
+    },
+    {
+      "label": "body",
+      "file_type": "code",
+      "source_file": "[id]/index.ts",
+      "source_location": "L33",
+      "community": 7,
+      "norm_label": "body",
+      "id": "id_index_body"
+    },
+    {
+      "label": "idx",
+      "file_type": "code",
+      "source_file": "[id]/index.ts",
+      "source_location": "L48",
+      "community": 7,
+      "norm_label": "idx",
+      "id": "id_index_idx"
     },
     {
       "label": "README.md",
@@ -3041,19 +3050,6 @@
       "id": "arktype_library"
     },
     {
-      "label": "CI Workflow",
-      "file_type": "code",
-      "source_file": ".github/workflows/ci.yml",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 1,
-      "norm_label": "ci workflow",
-      "id": "ci_workflow"
-    },
-    {
       "label": "Biome Config",
       "file_type": "code",
       "source_file": "biome.json",
@@ -3062,7 +3058,7 @@
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "community": 1,
+      "community": 10,
       "norm_label": "biome config",
       "id": "biome_config"
     },
@@ -3173,162 +3169,47 @@
   ],
   "links": [
     {
-      "relation": "imports_from",
+      "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "[id]/comments/index.ts",
+      "source_file": "index.ts",
       "source_location": "L3",
       "weight": 1.0,
-      "source": "id_comments_index_ts",
-      "target": "index_ts",
-      "confidence_score": 1.0
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "pets_schema_createpet"
     },
     {
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "[id]/comments/index.ts",
+      "source_file": "index.ts",
       "source_location": "L3",
       "weight": 1.0,
-      "source": "id_comments_index_ts",
-      "target": "pets_index_pets",
-      "confidence_score": 1.0
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "pets_schema_listpetsquery"
     },
     {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/comments/index.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "source": "id_comments_index_ts",
-      "target": "comments_index_app",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/comments/index.ts",
-      "source_location": "L30",
-      "weight": 1.0,
-      "source": "id_comments_index_ts",
-      "target": "comments_index_pet",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports_from",
+      "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "[id]/index.ts",
+      "source_file": "index.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "pets_schema_pet"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
       "source_location": "L4",
       "weight": 1.0,
-      "source": "id_index_ts",
-      "target": "index_ts",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/index.ts",
-      "source_location": "L4",
-      "weight": 1.0,
-      "source": "id_index_ts",
-      "target": "pets_index_pets",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/index.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "source": "id_index_ts",
-      "target": "pets_schema_pet",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/index.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "source": "id_index_ts",
+      "source": "index_ts",
       "target": "pets_schema_updatepet",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/index.ts",
-      "source_location": "L7",
-      "weight": 1.0,
-      "source": "id_index_ts",
-      "target": "id_index_app",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/index.ts",
-      "source_location": "L31",
-      "weight": 1.0,
-      "source": "id_index_ts",
-      "target": "id_index_pet",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/index.ts",
-      "source_location": "L33",
-      "weight": 1.0,
-      "source": "id_index_ts",
-      "target": "id_index_body",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/index.ts",
-      "source_location": "L48",
-      "weight": 1.0,
-      "source": "id_index_ts",
-      "target": "id_index_idx",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "source": "index_ts",
-      "target": "pets_schema_createpet",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "source": "index_ts",
-      "target": "pets_schema_listpetsquery",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "source": "index_ts",
-      "target": "pets_schema_pet",
       "confidence_score": 1.0
     },
     {
@@ -3337,9 +3218,9 @@
       "source_file": "index.ts",
       "source_location": "L6",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "index_ts",
-      "target": "pets_index_pets",
-      "confidence_score": 1.0
+      "target": "pets_index_pets"
     },
     {
       "relation": "contains",
@@ -3347,9 +3228,9 @@
       "source_file": "index.ts",
       "source_location": "L12",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "index_ts",
-      "target": "pets_index_app",
-      "confidence_score": 1.0
+      "target": "pets_index_app"
     },
     {
       "relation": "contains",
@@ -3357,9 +3238,9 @@
       "source_file": "index.ts",
       "source_location": "L38",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "index_ts",
-      "target": "pets_index_q",
-      "confidence_score": 1.0
+      "target": "pets_index_q"
     },
     {
       "relation": "contains",
@@ -3367,9 +3248,9 @@
       "source_file": "index.ts",
       "source_location": "L39",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "index_ts",
-      "target": "pets_index_filtered",
-      "confidence_score": 1.0
+      "target": "pets_index_filtered"
     },
     {
       "relation": "contains",
@@ -3377,9 +3258,9 @@
       "source_file": "index.ts",
       "source_location": "L53",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "index_ts",
-      "target": "pets_index_body",
-      "confidence_score": 1.0
+      "target": "pets_index_body"
     },
     {
       "relation": "contains",
@@ -3387,9 +3268,41 @@
       "source_file": "index.ts",
       "source_location": "L54",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "index_ts",
-      "target": "pets_index_pet",
+      "target": "pets_index_pet"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L100",
+      "weight": 1.0,
+      "source": "index_ts",
+      "target": "pets_index_idx",
       "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_comments_index_ts",
+      "target": "index_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_index_ts",
+      "target": "index_ts"
     },
     {
       "relation": "imports_from",
@@ -3471,6 +3384,110 @@
       "confidence_score": 1.0,
       "source": "index_ts",
       "target": "peta_hono_index_info"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_comments_index_ts",
+      "target": "pets_index_pets"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_index_ts",
+      "target": "pets_index_pets"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_comments_index_ts",
+      "target": "comments_index_app"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L30",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_comments_index_ts",
+      "target": "comments_index_pet"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_index_ts",
+      "target": "pets_schema_pet"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_index_ts",
+      "target": "pets_schema_updatepet"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_index_ts",
+      "target": "id_index_app"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L31",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_index_ts",
+      "target": "id_index_pet"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L33",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_index_ts",
+      "target": "id_index_body"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L48",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_index_ts",
+      "target": "id_index_idx"
     },
     {
       "relation": "contains",
@@ -7318,16 +7335,6 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "package.json",
-      "source_location": "31-34",
-      "weight": 1.0,
-      "source": "peta_hono_package",
-      "target": "ci_workflow"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "src/hono-scanner.ts",
       "source_location": "30",
       "weight": 1.0,
@@ -7513,26 +7520,6 @@
       "weight": 1.0,
       "source": "index_barrel",
       "target": "schemas_toOpenAPISchema"
-    },
-    {
-      "relation": "references",
-      "confidence": "INFERRED",
-      "confidence_score": 0.6,
-      "source_file": ".github/workflows/ci.yml",
-      "source_location": "8",
-      "weight": 1.0,
-      "source": "ci_workflow",
-      "target": "hono_framework"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": ".github/workflows/ci.yml",
-      "source_location": "11",
-      "weight": 1.0,
-      "source": "ci_workflow",
-      "target": "biome_config"
     }
   ],
   "hyperedges": [
@@ -7590,5 +7577,5 @@
       "source_file": "package.json"
     }
   ],
-  "built_at_commit": "74565789ac4bdb7f86e00a1ffbd7e68517781987"
+  "built_at_commit": "b40b14c294fbf0ec152f28880520539149db22c6"
 }

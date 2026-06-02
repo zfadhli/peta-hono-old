@@ -95,8 +95,8 @@
     "semantic_hash": "db47e0be27715f11c06038f869dc3574"
   },
   "/home/envs4/workspaces/peta-hono/examples/structured/routes/pets/index.ts": {
-    "mtime": 1780359148.497027,
-    "ast_hash": "694d8eb6712836c71f194849fbeaa1c4",
+    "mtime": 1780359616.9248588,
+    "ast_hash": "eda3c4ab6359d4e04464ae6faa7624f7",
     "semantic_hash": ""
   },
   "/home/envs4/workspaces/peta-hono/examples/structured/routes/pets/schema.ts": {
@@ -130,18 +130,23 @@
     "semantic_hash": ""
   },
   "/home/envs4/workspaces/peta-hono/.github/workflows/publish.yml": {
-    "mtime": 1780327924.0922654,
-    "ast_hash": "dc585f4b951fd8e3d4f89923d14073f2",
-    "semantic_hash": ""
-  },
-  "/home/envs4/workspaces/peta-hono/examples/structured/routes/pets/[id]/index.ts": {
-    "mtime": 1780359155.7410243,
-    "ast_hash": "38df1fa564bf97d1eab7f0f4c1a5f682",
+    "mtime": 1780359652.040846,
+    "ast_hash": "396576589b5edfe03e9e1a4e21a5cc9f",
     "semantic_hash": ""
   },
   "/home/envs4/workspaces/peta-hono/examples/structured/routes/pets/[id]/comments/index.ts": {
     "mtime": 1780359155.737024,
     "ast_hash": "eca570738f46df86141e6cb4a3caf568",
+    "semantic_hash": ""
+  },
+  "/home/envs4/workspaces/peta-hono/.github/workflows/ci.yml": {
+    "mtime": 1780359652.040846,
+    "ast_hash": "594f9fabfdb2435e4a02e054dfb23cd6",
+    "semantic_hash": ""
+  },
+  "/home/envs4/workspaces/peta-hono/.github/workflows/release.yml": {
+    "mtime": 1780359652.040846,
+    "ast_hash": "1b3039426d1daa2eba2ac7c6e4d0c12f",
     "semantic_hash": ""
   }
 }

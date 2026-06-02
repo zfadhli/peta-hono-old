@@ -2,6 +2,8 @@ import type { Context, MiddlewareHandler, Next } from "hono";
 import { validator } from "hono/validator";
 import type {
 	ArkTypeSchema,
+	FilterDef,
+	FilterOperator,
 	Pagination,
 	RouteConfig,
 	TypedContext,
@@ -91,6 +93,8 @@ export class RouteBuilder<
 		params?: ArkTypeSchema;
 		headers?: ArkTypeSchema;
 		pagination?: { maxLimit: number; defaultLimit: number };
+		filters?: FilterDef[];
+		sort?: string[];
 		security?: string[];
 		responses: Record<string, ArkTypeSchema | string | Record<string, unknown>>;
 		onValidationError?: ValidationErrorHandler;
@@ -165,6 +169,26 @@ export class RouteBuilder<
 		return this;
 	}
 
+	filter<N extends string>(
+		name: N,
+		schema: ArkTypeSchema,
+		options?: { operators?: FilterOperator[] },
+	): this {
+		const acc = this._config.filters ?? [];
+		acc.push({
+			name,
+			schema,
+			operators: options?.operators ?? ["eq"],
+		});
+		this._config.filters = acc;
+		return this;
+	}
+
+	sort(fields: string[]): this {
+		this._config.sort = fields;
+		return this;
+	}
+
 	onValidationError(handler: ValidationErrorHandler): this {
 		this._config.onValidationError = handler;
 		return this;
@@ -197,14 +221,18 @@ export class RouteBuilder<
 	): MiddlewareHandler[] {
 		const validators: MiddlewareHandler[] = [];
 
-		// Query + pagination: build a combined validator that merges
-		// the user's query schema (if any) with parsed page/limit/offset
+		// Query + filters + sort + pagination: combined validator that
+		// validates the user's query schema, parses filter/sort params,
+		// and computes page/limit/offset
 		const querySchema = this._config.query as ArkTypeSchema | undefined;
+		const filters = this._config.filters;
+		const sortFields = this._config.sort;
 		const pag = this._config.pagination;
-		if (querySchema || pag) {
+		if (querySchema || filters?.length || sortFields || pag) {
 			validators.push(
 				validator("query", async (value, c) => {
 					let merged: Record<string, unknown> = {};
+					const raw = value as Record<string, string | undefined>;
 
 					if (querySchema) {
 						const result = await querySchema["~standard"].validate(value);
@@ -222,8 +250,67 @@ export class RouteBuilder<
 						}
 					}
 
+					if (filters) {
+						for (const filter of filters) {
+							for (const op of filter.operators) {
+								const paramName =
+									op === "eq" ? filter.name : `${filter.name}__${op}`;
+								const val = raw[paramName];
+								if (val === undefined) continue;
+
+								if (op === "in") {
+									const items = val
+										.split(",")
+										.map((s) => s.trim())
+										.filter(Boolean);
+									const validated: unknown[] = [];
+									for (const item of items) {
+										const result =
+											await filter.schema["~standard"].validate(item);
+										if (Array.isArray(result)) return onError(result, c);
+										const r = result as {
+											issues?: Iterable<unknown>;
+											value?: unknown;
+										};
+										if (r.issues) return onError([...r.issues], c);
+										if ("value" in r) validated.push(r.value);
+									}
+									merged[paramName] = validated;
+								} else {
+									const result = await filter.schema["~standard"].validate(val);
+									if (Array.isArray(result)) return onError(result, c);
+									const r = result as {
+										issues?: Iterable<unknown>;
+										value?: unknown;
+									};
+									if (r.issues) return onError([...r.issues], c);
+									if ("value" in r) merged[paramName] = r.value;
+								}
+							}
+						}
+					}
+
+					if (sortFields) {
+						const sortVal = raw.sort;
+						if (sortVal !== undefined) {
+							const parts = sortVal
+								.split(",")
+								.map((s) => s.trim())
+								.filter(Boolean);
+							const allowed = new Set(
+								sortFields.flatMap((f: string) => [f, `-${f}`]),
+							);
+							for (const part of parts) {
+								if (!allowed.has(part)) {
+									const msg = `Invalid sort field "${part}". Allowed: ${[...allowed].join(", ")}`;
+									return onError([{ message: msg }], c);
+								}
+							}
+							merged.sort = parts;
+						}
+					}
+
 					if (pag) {
-						const raw = value as Record<string, string | undefined>;
 						const page = Math.floor(Number(raw.page ?? "1"));
 						const limit = Math.min(
 							pag.maxLimit,
@@ -259,6 +346,8 @@ export class RouteBuilder<
 			...this._config,
 			responses: this._config.responses as RouteConfig["responses"],
 			pagination: this._config.pagination,
+			filters: this._config.filters,
+			sort: this._config.sort,
 			security: this._config.security,
 			handler,
 		};

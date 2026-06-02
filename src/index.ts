@@ -11,6 +11,8 @@ export type { ScalarUIOptions } from "./scalar.ts";
 export { serveScalarUI } from "./scalar.ts";
 export { buildOpenAPISpec, getOpenAPISpec, toOpenAPISchema } from "./spec.ts";
 export type {
+	FilterDef,
+	FilterOperator,
 	InfoObject,
 	OpenAPIObject,
 	Pagination,

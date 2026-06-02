@@ -16,6 +16,24 @@ export type Pagination = {
 	offset: number;
 };
 
+export type FilterOperator =
+	| "eq"
+	| "ne"
+	| "gte"
+	| "gt"
+	| "lte"
+	| "lt"
+	| "contains"
+	| "startsWith"
+	| "endsWith"
+	| "in";
+
+export interface FilterDef {
+	name: string;
+	schema: ArkTypeSchema;
+	operators: FilterOperator[];
+}
+
 type HonoContext = import("hono").Context;
 
 export type TypedContext<
@@ -159,6 +177,8 @@ export interface RouteConfig {
 				content: Record<string, { schema: unknown }>;
 		  };
 	pagination?: { maxLimit: number; defaultLimit: number };
+	filters?: FilterDef[];
+	sort?: string[];
 	security?: string[];
 	responses: Partial<Record<StatusCode, ResponseValue>>;
 	handler: (...args: unknown[]) => unknown;

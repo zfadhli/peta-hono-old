@@ -284,6 +284,39 @@ export function buildOpenAPISpec(
 			);
 		}
 
+		if (config.filters) {
+			for (const filter of config.filters) {
+				for (const op of filter.operators) {
+					const paramName = op === "eq" ? filter.name : `${filter.name}__${op}`;
+					const schemaObj = s(filter.schema);
+					if (op === "in") {
+						schemaObj["x-operator"] = "in";
+					}
+					parameters.push({
+						name: paramName,
+						in: "query",
+						required: false,
+						schema: schemaObj,
+					});
+				}
+			}
+		}
+
+		if (config.sort) {
+			const enumValues = config.sort.flatMap((f: string) => [f, `-${f}`]);
+			parameters.push({
+				name: "sort",
+				in: "query",
+				required: false,
+				schema: {
+					type: "string",
+					enum: enumValues,
+					description:
+						"Comma-separated sort fields. Prefix with - for descending.",
+				},
+			});
+		}
+
 		if (config.headers) {
 			const headersSchema = s(config.headers);
 			for (const param of extractProperties(headersSchema)) {
