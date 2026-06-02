@@ -60,652 +60,868 @@
   },
   "nodes": [
     {
-      "label": "opencode.json",
+      "label": "index.ts",
       "file_type": "code",
-      "source_file": ".opencode/opencode.json",
+      "source_file": "[id]/comments/index.ts",
       "source_location": "L1",
-      "id": "opencode_opencode_json",
-      "community": 23,
-      "norm_label": "opencode.json"
+      "id": "id_comments_index_ts",
+      "community": 7,
+      "norm_label": "index.ts"
     },
     {
-      "label": "$schema",
+      "label": "app",
       "file_type": "code",
-      "source_file": ".opencode/opencode.json",
-      "source_location": "L2",
-      "id": "opencode_opencode_schema",
-      "community": 23,
-      "norm_label": "$schema"
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L5",
+      "id": "comments_index_app",
+      "community": 7,
+      "norm_label": "app"
     },
     {
-      "label": "plugin",
+      "label": "pet",
       "file_type": "code",
-      "source_file": ".opencode/opencode.json",
-      "source_location": "L3",
-      "id": "opencode_opencode_plugin",
-      "community": 23,
-      "norm_label": "plugin"
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L30",
+      "id": "comments_index_pet",
+      "community": 7,
+      "norm_label": "pet"
     },
     {
-      "label": "graphify.js",
+      "label": "index.ts",
       "file_type": "code",
-      "source_file": ".opencode/plugins/graphify.js",
+      "source_file": "[id]/index.ts",
       "source_location": "L1",
-      "id": "opencode_plugins_graphify_js",
-      "community": 28,
-      "norm_label": "graphify.js"
+      "id": "id_index_ts",
+      "community": 7,
+      "norm_label": "index.ts"
     },
     {
-      "label": "GraphifyPlugin()",
+      "label": "app",
       "file_type": "code",
-      "source_file": ".opencode/plugins/graphify.js",
+      "source_file": "[id]/index.ts",
+      "source_location": "L7",
+      "id": "id_index_app",
+      "community": 7,
+      "norm_label": "app"
+    },
+    {
+      "label": "pet",
+      "file_type": "code",
+      "source_file": "[id]/index.ts",
+      "source_location": "L17",
+      "id": "id_index_pet",
+      "community": 7,
+      "norm_label": "pet"
+    },
+    {
+      "label": "body",
+      "file_type": "code",
+      "source_file": "[id]/index.ts",
+      "source_location": "L33",
+      "id": "id_index_body",
+      "community": 7,
+      "norm_label": "body"
+    },
+    {
+      "label": "idx",
+      "file_type": "code",
+      "source_file": "[id]/index.ts",
+      "source_location": "L48",
+      "id": "id_index_idx",
+      "community": 7,
+      "norm_label": "idx"
+    },
+    {
+      "label": "index.ts",
+      "file_type": "code",
+      "source_file": "index.ts",
+      "source_location": "L1",
+      "id": "index_ts",
+      "community": 7,
+      "norm_label": "index.ts"
+    },
+    {
+      "label": "pets",
+      "file_type": "code",
+      "source_file": "index.ts",
       "source_location": "L6",
-      "id": "plugins_graphify_graphifyplugin",
-      "community": 28,
-      "norm_label": "graphifyplugin()"
+      "id": "pets_index_pets",
+      "community": 7,
+      "norm_label": "pets"
     },
     {
-      "label": "AGENTS.md",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L1",
-      "id": "agents_md",
-      "community": 27,
-      "norm_label": "agents.md"
+      "label": "app",
+      "file_type": "code",
+      "source_file": "index.ts",
+      "source_location": "L12",
+      "id": "pets_index_app",
+      "community": 7,
+      "norm_label": "app"
     },
     {
-      "label": "graphify",
-      "file_type": "document",
-      "source_file": "AGENTS.md",
-      "source_location": "L1",
-      "id": "peta_hono_agents_graphify",
-      "community": 27,
-      "norm_label": "graphify"
+      "label": "q",
+      "file_type": "code",
+      "source_file": "index.ts",
+      "source_location": "L38",
+      "id": "pets_index_q",
+      "community": 7,
+      "norm_label": "q"
+    },
+    {
+      "label": "filtered",
+      "file_type": "code",
+      "source_file": "index.ts",
+      "source_location": "L39",
+      "id": "pets_index_filtered",
+      "community": 7,
+      "norm_label": "filtered"
+    },
+    {
+      "label": "body",
+      "file_type": "code",
+      "source_file": "index.ts",
+      "source_location": "L53",
+      "id": "pets_index_body",
+      "community": 7,
+      "norm_label": "body"
+    },
+    {
+      "label": "pet",
+      "file_type": "code",
+      "source_file": "index.ts",
+      "source_location": "L54",
+      "id": "pets_index_pet",
+      "community": 7,
+      "norm_label": "pet"
     },
     {
       "label": "README.md",
       "file_type": "document",
       "source_file": "README.md",
       "source_location": "L1",
-      "id": "readme_md",
       "community": 9,
-      "norm_label": "readme.md"
+      "norm_label": "readme.md",
+      "id": "readme_md"
     },
     {
       "label": "peta-hono",
       "file_type": "document",
       "source_file": "README.md",
       "source_location": "L1",
-      "id": "peta_hono_readme_peta_hono",
       "community": 9,
-      "norm_label": "peta-hono"
+      "norm_label": "peta-hono",
+      "id": "peta_hono_readme_peta_hono"
     },
     {
       "label": "Features",
       "file_type": "document",
       "source_file": "README.md",
       "source_location": "L7",
-      "id": "peta_hono_readme_features",
       "community": 9,
-      "norm_label": "features"
+      "norm_label": "features",
+      "id": "peta_hono_readme_features"
     },
     {
       "label": "Install",
       "file_type": "document",
       "source_file": "README.md",
       "source_location": "L18",
-      "id": "peta_hono_readme_install",
       "community": 9,
-      "norm_label": "install"
+      "norm_label": "install",
+      "id": "peta_hono_readme_install"
     },
     {
       "label": "code:bash (bun add peta-hono hono arktype)",
       "file_type": "document",
       "source_file": "README.md",
       "source_location": "L20",
-      "id": "peta_hono_readme_codeblock_1",
       "community": 9,
-      "norm_label": "code:bash (bun add peta-hono hono arktype)"
+      "norm_label": "code:bash (bun add peta-hono hono arktype)",
+      "id": "peta_hono_readme_codeblock_1"
     },
     {
       "label": "Usage",
       "file_type": "document",
       "source_file": "README.md",
       "source_location": "L24",
-      "id": "peta_hono_readme_usage",
       "community": 9,
-      "norm_label": "usage"
+      "norm_label": "usage",
+      "id": "peta_hono_readme_usage"
     },
     {
       "label": "code:ts (import { Hono } from \"hono\";)",
       "file_type": "document",
       "source_file": "README.md",
       "source_location": "L26",
-      "id": "peta_hono_readme_codeblock_2",
       "community": 9,
-      "norm_label": "code:ts (import { hono } from \"hono\";)"
+      "norm_label": "code:ts (import { hono } from \"hono\";)",
+      "id": "peta_hono_readme_codeblock_2"
     },
     {
       "label": "API",
       "file_type": "document",
       "source_file": "README.md",
       "source_location": "L62",
-      "id": "peta_hono_readme_api",
       "community": 9,
-      "norm_label": "api"
+      "norm_label": "api",
+      "id": "peta_hono_readme_api"
     },
     {
       "label": "`route()` \u2014 chain API",
       "file_type": "document",
       "source_file": "README.md",
       "source_location": "L64",
-      "id": "peta_hono_readme_route_chain_api",
       "community": 9,
-      "norm_label": "`route()` \u2014 chain api"
+      "norm_label": "`route()` \u2014 chain api",
+      "id": "peta_hono_readme_route_chain_api"
     },
     {
       "label": "code:ts (route())",
       "file_type": "document",
       "source_file": "README.md",
       "source_location": "L68",
-      "id": "peta_hono_readme_codeblock_3",
       "community": 9,
-      "norm_label": "code:ts (route())"
+      "norm_label": "code:ts (route())",
+      "id": "peta_hono_readme_codeblock_3"
     },
     {
       "label": "code:ts (.handle((c) => {)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L96",
-      "id": "peta_hono_readme_codeblock_4",
+      "source_location": "L97",
       "community": 9,
-      "norm_label": "code:ts (.handle((c) => {)"
+      "norm_label": "code:ts (.handle((c) => {)",
+      "id": "peta_hono_readme_codeblock_4"
     },
     {
       "label": "`.paginated(options?)`",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L106",
-      "id": "peta_hono_readme_paginated_options",
+      "source_location": "L107",
       "community": 9,
-      "norm_label": "`.paginated(options?)`"
+      "norm_label": "`.paginated(options?)`",
+      "id": "peta_hono_readme_paginated_options"
     },
     {
       "label": "code:ts (route())",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L110",
-      "id": "peta_hono_readme_codeblock_5",
+      "source_location": "L111",
       "community": 9,
-      "norm_label": "code:ts (route())"
+      "norm_label": "code:ts (route())",
+      "id": "peta_hono_readme_codeblock_5"
+    },
+    {
+      "label": "`.auth(scheme?)`",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L130",
+      "community": 9,
+      "norm_label": "`.auth(scheme?)`",
+      "id": "peta_hono_readme_auth_scheme"
+    },
+    {
+      "label": "code:ts (route())",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L134",
+      "community": 9,
+      "norm_label": "code:ts (route())",
+      "id": "peta_hono_readme_codeblock_6"
+    },
+    {
+      "label": "code:ts (getOpenAPISpec(app, info, undefined, {)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L145",
+      "community": 9,
+      "norm_label": "code:ts (getopenapispec(app, info, undefined, {)",
+      "id": "peta_hono_readme_codeblock_7"
     },
     {
       "label": "`getOpenAPISpec(app, info, scanner?, options?)`",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L129",
-      "id": "peta_hono_readme_getopenapispec_app_info_scanner_options",
+      "source_location": "L156",
       "community": 9,
-      "norm_label": "`getopenapispec(app, info, scanner?, options?)`"
+      "norm_label": "`getopenapispec(app, info, scanner?, options?)`",
+      "id": "peta_hono_readme_getopenapispec_app_info_scanner_options"
     },
     {
       "label": "code:ts (getOpenAPISpec()",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L133",
-      "id": "peta_hono_readme_codeblock_6",
+      "source_location": "L160",
       "community": 9,
-      "norm_label": "code:ts (getopenapispec()"
+      "norm_label": "code:ts (getopenapispec()",
+      "id": "peta_hono_readme_codeblock_8"
     },
     {
       "label": "`serveScalarUI(options)`",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L144",
-      "id": "peta_hono_readme_servescalarui_options",
+      "source_location": "L171",
       "community": 9,
-      "norm_label": "`servescalarui(options)`"
+      "norm_label": "`servescalarui(options)`",
+      "id": "peta_hono_readme_servescalarui_options"
     },
     {
       "label": "code:ts (serveScalarUI({)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L148",
-      "id": "peta_hono_readme_codeblock_7",
+      "source_location": "L175",
       "community": 9,
-      "norm_label": "code:ts (servescalarui({)"
+      "norm_label": "code:ts (servescalarui({)",
+      "id": "peta_hono_readme_codeblock_9"
     },
     {
       "label": "`loadRoutes(app, dir, options?)`",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L160",
-      "id": "peta_hono_readme_loadroutes_app_dir_options",
+      "source_location": "L187",
       "community": 9,
-      "norm_label": "`loadroutes(app, dir, options?)`"
+      "norm_label": "`loadroutes(app, dir, options?)`",
+      "id": "peta_hono_readme_loadroutes_app_dir_options"
     },
     {
       "label": "code:ts (import { loadRoutes } from \"peta-hono\";)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L164",
-      "id": "peta_hono_readme_codeblock_8",
+      "source_location": "L193",
       "community": 9,
-      "norm_label": "code:ts (import { loadroutes } from \"peta-hono\";)"
+      "norm_label": "code:ts (import { loadroutes } from \"peta-hono\";)",
+      "id": "peta_hono_readme_codeblock_10"
     },
     {
-      "label": "code:block9 (routes/)",
+      "label": "code:block11 (routes/)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L174",
-      "id": "peta_hono_readme_codeblock_9",
+      "source_location": "L203",
       "community": 9,
-      "norm_label": "code:block9 (routes/)"
+      "norm_label": "code:block11 (routes/)",
+      "id": "peta_hono_readme_codeblock_11"
     },
     {
       "label": "`setOnValidationError(handler)`",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L186",
-      "id": "peta_hono_readme_setonvalidationerror_handler",
+      "source_location": "L225",
       "community": 9,
-      "norm_label": "`setonvalidationerror(handler)`"
+      "norm_label": "`setonvalidationerror(handler)`",
+      "id": "peta_hono_readme_setonvalidationerror_handler"
     },
     {
       "label": "code:ts (const restore = setOnValidationError((issues, c) => {)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L192",
-      "id": "peta_hono_readme_codeblock_10",
+      "source_location": "L231",
       "community": 9,
-      "norm_label": "code:ts (const restore = setonvalidationerror((issues, c) => {)"
+      "norm_label": "code:ts (const restore = setonvalidationerror((issues, c) => {)",
+      "id": "peta_hono_readme_codeblock_12"
     },
     {
       "label": "code:ts (route())",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L204",
-      "id": "peta_hono_readme_codeblock_11",
+      "source_location": "L243",
       "community": 9,
-      "norm_label": "code:ts (route())"
+      "norm_label": "code:ts (route())",
+      "id": "peta_hono_readme_codeblock_13"
     },
     {
       "label": "`StatusCode`",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L213",
-      "id": "peta_hono_readme_statuscode",
+      "source_location": "L252",
       "community": 9,
-      "norm_label": "`statuscode`"
+      "norm_label": "`statuscode`",
+      "id": "peta_hono_readme_statuscode"
     },
     {
       "label": "code:ts (import type { StatusCode } from \"peta-hono\";)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L217",
-      "id": "peta_hono_readme_codeblock_12",
+      "source_location": "L256",
       "community": 9,
-      "norm_label": "code:ts (import type { statuscode } from \"peta-hono\";)"
+      "norm_label": "code:ts (import type { statuscode } from \"peta-hono\";)",
+      "id": "peta_hono_readme_codeblock_14"
     },
     {
       "label": "How it works",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L225",
-      "id": "peta_hono_readme_how_it_works",
+      "source_location": "L264",
       "community": 9,
-      "norm_label": "how it works"
+      "norm_label": "how it works",
+      "id": "peta_hono_readme_how_it_works"
     },
     {
       "label": "Build",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L233",
-      "id": "peta_hono_readme_build",
+      "source_location": "L272",
       "community": 9,
-      "norm_label": "build"
+      "norm_label": "build",
+      "id": "peta_hono_readme_build"
     },
     {
       "label": "code:bash (bun run build    # tsdown \u2192 dist/index.mjs + dist/index.d.mt)",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L235",
-      "id": "peta_hono_readme_codeblock_13",
+      "source_location": "L274",
       "community": 9,
-      "norm_label": "code:bash (bun run build    # tsdown \u2192 dist/index.mjs + dist/index.d.mt)"
+      "norm_label": "code:bash (bun run build    # tsdown \u2192 dist/index.mjs + dist/index.d.mt)",
+      "id": "peta_hono_readme_codeblock_15"
     },
     {
       "label": "License",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L240",
-      "id": "peta_hono_readme_license",
+      "source_location": "L279",
       "community": 9,
-      "norm_label": "license"
-    },
-    {
-      "label": "index.ts",
-      "file_type": "code",
-      "source_file": "examples/structured/index.ts",
-      "source_location": "L1",
-      "id": "examples_structured_index_ts",
-      "community": 8,
-      "norm_label": "index.ts"
-    },
-    {
-      "label": "app",
-      "file_type": "code",
-      "source_file": "examples/structured/index.ts",
-      "source_location": "L5",
-      "id": "structured_index_app",
-      "community": 8,
-      "norm_label": "app"
-    },
-    {
-      "label": "info",
-      "file_type": "code",
-      "source_file": "examples/structured/index.ts",
-      "source_location": "L17",
-      "id": "structured_index_info",
-      "community": 8,
-      "norm_label": "info"
+      "norm_label": "license",
+      "id": "peta_hono_readme_license"
     },
     {
       "label": "loader.ts",
       "file_type": "code",
       "source_file": "src/loader.ts",
       "source_location": "L1",
-      "id": "src_loader_ts",
       "community": 14,
-      "norm_label": "loader.ts"
+      "norm_label": "loader.ts",
+      "id": "src_loader_ts"
+    },
+    {
+      "label": "toPathSegment()",
+      "file_type": "code",
+      "source_file": "src/loader.ts",
+      "source_location": "L15",
+      "community": 14,
+      "norm_label": "topathsegment()",
+      "id": "src_loader_topathsegment"
+    },
+    {
+      "label": "hasIndex()",
+      "file_type": "code",
+      "source_file": "src/loader.ts",
+      "source_location": "L20",
+      "community": 14,
+      "norm_label": "hasindex()",
+      "id": "src_loader_hasindex"
+    },
+    {
+      "label": "walkDir()",
+      "file_type": "code",
+      "source_file": "src/loader.ts",
+      "source_location": "L36",
+      "community": 14,
+      "norm_label": "walkdir()",
+      "id": "src_loader_walkdir"
     },
     {
       "label": "loadRoutes()",
       "file_type": "code",
       "source_file": "src/loader.ts",
-      "source_location": "L19",
-      "id": "src_loader_loadroutes",
+      "source_location": "L119",
       "community": 14,
-      "norm_label": "loadroutes()"
-    },
-    {
-      "label": "spec.ts",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L1",
-      "id": "src_spec_ts",
-      "community": 0,
-      "norm_label": "spec.ts"
-    },
-    {
-      "label": "isArkType()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L15",
-      "id": "src_spec_isarktype",
-      "community": 0,
-      "norm_label": "isarktype()"
-    },
-    {
-      "label": "toOpenAPISchema()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L19",
-      "id": "src_spec_toopenapischema",
-      "community": 0,
-      "norm_label": "toopenapischema()"
-    },
-    {
-      "label": "mapContentSchemas()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L43",
-      "id": "src_spec_mapcontentschemas",
-      "community": 0,
-      "norm_label": "mapcontentschemas()"
-    },
-    {
-      "label": "normalizeResponse()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L80",
-      "id": "src_spec_normalizeresponse",
-      "community": 0,
-      "norm_label": "normalizeresponse()"
-    },
-    {
-      "label": "normalizeRequestBody()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L110",
-      "id": "src_spec_normalizerequestbody",
-      "community": 0,
-      "norm_label": "normalizerequestbody()"
-    },
-    {
-      "label": "parsePathParams()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L134",
-      "id": "src_spec_parsepathparams",
-      "community": 0,
-      "norm_label": "parsepathparams()"
-    },
-    {
-      "label": "extractProperties()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L144",
-      "id": "src_spec_extractproperties",
-      "community": 0,
-      "norm_label": "extractproperties()"
-    },
-    {
-      "label": "autoOperationId()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L161",
-      "id": "src_spec_autooperationid",
-      "community": 0,
-      "norm_label": "autooperationid()"
-    },
-    {
-      "label": "autoTags()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L174",
-      "id": "src_spec_autotags",
-      "community": 0,
-      "norm_label": "autotags()"
-    },
-    {
-      "label": "METHOD_ORDER",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L185",
-      "id": "src_spec_method_order",
-      "community": 0,
-      "norm_label": "method_order"
-    },
-    {
-      "label": "buildOpenAPISpec()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L193",
-      "id": "src_spec_buildopenapispec",
-      "community": 0,
-      "norm_label": "buildopenapispec()"
-    },
-    {
-      "label": "getOpenAPISpec()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L349",
-      "id": "src_spec_getopenapispec",
-      "community": 0,
-      "norm_label": "getopenapispec()"
+      "norm_label": "loadroutes()",
+      "id": "src_loader_loadroutes"
     },
     {
       "label": "index.test.ts",
       "file_type": "code",
       "source_file": "test/index.test.ts",
       "source_location": "L1",
-      "id": "test_index_test_ts",
       "community": 11,
-      "norm_label": "index.test.ts"
+      "norm_label": "index.test.ts",
+      "id": "test_index_test_ts"
+    },
+    {
+      "label": "linkNodeModules()",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L13",
+      "community": 11,
+      "norm_label": "linknodemodules()",
+      "id": "test_index_test_linknodemodules"
     },
     {
       "label": "handler",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L17",
-      "id": "test_index_test_handler",
+      "source_location": "L24",
       "community": 11,
-      "norm_label": "handler"
+      "norm_label": "handler",
+      "id": "test_index_test_handler"
     },
     {
       "label": "meta",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L22",
-      "id": "test_index_test_meta",
+      "source_location": "L29",
       "community": 11,
-      "norm_label": "meta"
+      "norm_label": "meta",
+      "id": "test_index_test_meta"
     },
     {
       "label": "Pet",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L49",
-      "id": "test_index_test_pet",
+      "source_location": "L56",
       "community": 11,
-      "norm_label": "pet"
+      "norm_label": "pet",
+      "id": "test_index_test_pet"
     },
     {
       "label": "spec",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L78",
-      "id": "test_index_test_spec",
+      "source_location": "L85",
       "community": 11,
-      "norm_label": "spec"
+      "norm_label": "spec",
+      "id": "test_index_test_spec"
     },
     {
       "label": "schema",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L156",
-      "id": "test_index_test_schema",
+      "source_location": "L163",
       "community": 11,
-      "norm_label": "schema"
+      "norm_label": "schema",
+      "id": "test_index_test_schema"
     },
     {
       "label": "s",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L176",
-      "id": "test_index_test_s",
+      "source_location": "L183",
       "community": 11,
-      "norm_label": "s"
+      "norm_label": "s",
+      "id": "test_index_test_s"
     },
     {
       "label": "app",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L321",
-      "id": "test_index_test_app",
+      "source_location": "L328",
       "community": 11,
-      "norm_label": "app"
+      "norm_label": "app",
+      "id": "test_index_test_app"
     },
     {
       "label": "scanner",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L362",
-      "id": "test_index_test_scanner",
+      "source_location": "L369",
       "community": 11,
-      "norm_label": "scanner"
+      "norm_label": "scanner",
+      "id": "test_index_test_scanner"
     },
     {
       "label": "entries",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L400",
-      "id": "test_index_test_entries",
+      "source_location": "L407",
       "community": 11,
-      "norm_label": "entries"
+      "norm_label": "entries",
+      "id": "test_index_test_entries"
+    },
+    {
+      "label": "cwd",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L521",
+      "community": 11,
+      "norm_label": "cwd",
+      "id": "test_index_test_cwd"
     },
     {
       "label": "mockHtml()",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L468",
-      "id": "test_index_test_mockhtml",
+      "source_location": "L595",
       "community": 11,
-      "norm_label": "mockhtml()"
+      "norm_label": "mockhtml()",
+      "id": "test_index_test_mockhtml"
     },
     {
       "label": "divPos",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L529",
-      "id": "test_index_test_divpos",
+      "source_location": "L656",
       "community": 11,
-      "norm_label": "divpos"
+      "norm_label": "divpos",
+      "id": "test_index_test_divpos"
     },
     {
       "label": "scriptPos",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L530",
-      "id": "test_index_test_scriptpos",
+      "source_location": "L657",
       "community": 11,
-      "norm_label": "scriptpos"
+      "norm_label": "scriptpos",
+      "id": "test_index_test_scriptpos"
     },
     {
       "label": "body",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L869",
-      "id": "test_index_test_body",
+      "source_location": "L996",
       "community": 11,
-      "norm_label": "body"
+      "norm_label": "body",
+      "id": "test_index_test_body"
     },
     {
       "label": "restore",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L932",
-      "id": "test_index_test_restore",
+      "source_location": "L1059",
       "community": 11,
-      "norm_label": "restore"
+      "norm_label": "restore",
+      "id": "test_index_test_restore"
     },
     {
       "label": "q",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L990",
-      "id": "test_index_test_q",
+      "source_location": "L1117",
       "community": 11,
-      "norm_label": "q"
+      "norm_label": "q",
+      "id": "test_index_test_q"
     },
     {
       "label": "{ page, limit }",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L1047",
-      "id": "test_index_test_page_limit",
+      "source_location": "L1174",
       "community": 11,
-      "norm_label": "{ page, limit }"
+      "norm_label": "{ page, limit }",
+      "id": "test_index_test_page_limit"
     },
     {
       "label": "CreatePet",
       "file_type": "code",
       "source_file": "test/index.test.ts",
-      "source_location": "L1168",
-      "id": "test_index_test_createpet",
+      "source_location": "L1411",
       "community": 11,
-      "norm_label": "createpet"
+      "norm_label": "createpet",
+      "id": "test_index_test_createpet"
+    },
+    {
+      "label": "spec.ts",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L1",
+      "community": 0,
+      "norm_label": "spec.ts",
+      "id": "src_spec_ts"
+    },
+    {
+      "label": "isArkType()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L15",
+      "community": 0,
+      "norm_label": "isarktype()",
+      "id": "src_spec_isarktype"
+    },
+    {
+      "label": "toOpenAPISchema()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L19",
+      "community": 0,
+      "norm_label": "toopenapischema()",
+      "id": "src_spec_toopenapischema"
+    },
+    {
+      "label": "mapContentSchemas()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L43",
+      "community": 0,
+      "norm_label": "mapcontentschemas()",
+      "id": "src_spec_mapcontentschemas"
+    },
+    {
+      "label": "normalizeResponse()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L80",
+      "community": 0,
+      "norm_label": "normalizeresponse()",
+      "id": "src_spec_normalizeresponse"
+    },
+    {
+      "label": "normalizeRequestBody()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L110",
+      "community": 0,
+      "norm_label": "normalizerequestbody()",
+      "id": "src_spec_normalizerequestbody"
+    },
+    {
+      "label": "honoPathToOpenAPI()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L134",
+      "community": 0,
+      "norm_label": "honopathtoopenapi()",
+      "id": "src_spec_honopathtoopenapi"
+    },
+    {
+      "label": "parsePathParams()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L138",
+      "community": 0,
+      "norm_label": "parsepathparams()",
+      "id": "src_spec_parsepathparams"
+    },
+    {
+      "label": "extractProperties()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L148",
+      "community": 0,
+      "norm_label": "extractproperties()",
+      "id": "src_spec_extractproperties"
+    },
+    {
+      "label": "autoOperationId()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L165",
+      "community": 0,
+      "norm_label": "autooperationid()",
+      "id": "src_spec_autooperationid"
+    },
+    {
+      "label": "autoTags()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L184",
+      "community": 0,
+      "norm_label": "autotags()",
+      "id": "src_spec_autotags"
+    },
+    {
+      "label": "METHOD_ORDER",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L195",
+      "community": 0,
+      "norm_label": "method_order",
+      "id": "src_spec_method_order"
+    },
+    {
+      "label": "buildOpenAPISpec()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L203",
+      "community": 0,
+      "norm_label": "buildopenapispec()",
+      "id": "src_spec_buildopenapispec"
+    },
+    {
+      "label": "getOpenAPISpec()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L367",
+      "community": 0,
+      "norm_label": "getopenapispec()",
+      "id": "src_spec_getopenapispec"
+    },
+    {
+      "label": "opencode.json",
+      "file_type": "code",
+      "source_file": ".opencode/opencode.json",
+      "source_location": "L1",
+      "community": 23,
+      "norm_label": "opencode.json",
+      "id": "opencode_opencode_json"
+    },
+    {
+      "label": "$schema",
+      "file_type": "code",
+      "source_file": ".opencode/opencode.json",
+      "source_location": "L2",
+      "community": 23,
+      "norm_label": "$schema",
+      "id": "opencode_opencode_schema"
+    },
+    {
+      "label": "plugin",
+      "file_type": "code",
+      "source_file": ".opencode/opencode.json",
+      "source_location": "L3",
+      "community": 23,
+      "norm_label": "plugin",
+      "id": "opencode_opencode_plugin"
+    },
+    {
+      "label": "graphify.js",
+      "file_type": "code",
+      "source_file": ".opencode/plugins/graphify.js",
+      "source_location": "L1",
+      "community": 28,
+      "norm_label": "graphify.js",
+      "id": "opencode_plugins_graphify_js"
+    },
+    {
+      "label": "GraphifyPlugin()",
+      "file_type": "code",
+      "source_file": ".opencode/plugins/graphify.js",
+      "source_location": "L6",
+      "community": 28,
+      "norm_label": "graphifyplugin()",
+      "id": "plugins_graphify_graphifyplugin"
+    },
+    {
+      "label": "AGENTS.md",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L1",
+      "community": 27,
+      "norm_label": "agents.md",
+      "id": "agents_md"
+    },
+    {
+      "label": "graphify",
+      "file_type": "document",
+      "source_file": "AGENTS.md",
+      "source_location": "L1",
+      "community": 27,
+      "norm_label": "graphify",
+      "id": "peta_hono_agents_graphify"
+    },
+    {
+      "label": "index.ts",
+      "file_type": "code",
+      "source_file": "examples/structured/index.ts",
+      "source_location": "L1",
+      "community": 8,
+      "norm_label": "index.ts",
+      "id": "examples_structured_index_ts"
+    },
+    {
+      "label": "app",
+      "file_type": "code",
+      "source_file": "examples/structured/index.ts",
+      "source_location": "L5",
+      "community": 8,
+      "norm_label": "app",
+      "id": "structured_index_app"
+    },
+    {
+      "label": "info",
+      "file_type": "code",
+      "source_file": "examples/structured/index.ts",
+      "source_location": "L17",
+      "community": 8,
+      "norm_label": "info",
+      "id": "structured_index_info"
     },
     {
       "label": "package.json",
@@ -978,20 +1194,11 @@
       "id": "peta_hono_package_devdependencies_tsdown"
     },
     {
-      "label": "index.ts",
-      "file_type": "code",
-      "source_file": "index.ts",
-      "source_location": "L1",
-      "community": 8,
-      "norm_label": "index.ts",
-      "id": "index_ts"
-    },
-    {
       "label": "app",
       "file_type": "code",
       "source_file": "index.ts",
       "source_location": "L5",
-      "community": 8,
+      "community": 7,
       "norm_label": "app",
       "id": "peta_hono_index_app"
     },
@@ -1000,7 +1207,7 @@
       "file_type": "code",
       "source_file": "index.ts",
       "source_location": "L7",
-      "community": 8,
+      "community": 7,
       "norm_label": "pet",
       "id": "peta_hono_index_pet"
     },
@@ -1009,7 +1216,7 @@
       "file_type": "code",
       "source_file": "index.ts",
       "source_location": "L17",
-      "community": 8,
+      "community": 7,
       "norm_label": "pets",
       "id": "peta_hono_index_pets"
     },
@@ -1018,7 +1225,7 @@
       "file_type": "code",
       "source_file": "index.ts",
       "source_location": "L33",
-      "community": 8,
+      "community": 7,
       "norm_label": "all",
       "id": "peta_hono_index_all"
     },
@@ -1027,7 +1234,7 @@
       "file_type": "code",
       "source_file": "index.ts",
       "source_location": "L37",
-      "community": 8,
+      "community": 7,
       "norm_label": "limit",
       "id": "peta_hono_index_limit"
     },
@@ -1036,7 +1243,7 @@
       "file_type": "code",
       "source_file": "index.ts",
       "source_location": "L38",
-      "community": 8,
+      "community": 7,
       "norm_label": "offset",
       "id": "peta_hono_index_offset"
     },
@@ -1045,7 +1252,7 @@
       "file_type": "code",
       "source_file": "index.ts",
       "source_location": "L52",
-      "community": 8,
+      "community": 7,
       "norm_label": "info",
       "id": "peta_hono_index_info"
     },
@@ -2431,7 +2638,7 @@
       "file_type": "code",
       "source_file": "examples/structured/routes/species/index.ts",
       "source_location": "L1",
-      "community": 10,
+      "community": 8,
       "norm_label": "index.ts",
       "id": "examples_structured_routes_species_index_ts"
     },
@@ -2440,7 +2647,7 @@
       "file_type": "code",
       "source_file": "examples/structured/routes/species/index.ts",
       "source_location": "L5",
-      "community": 10,
+      "community": 8,
       "norm_label": "app",
       "id": "species_index_app"
     },
@@ -2449,7 +2656,7 @@
       "file_type": "code",
       "source_file": "examples/structured/routes/species/index.ts",
       "source_location": "L8",
-      "community": 10,
+      "community": 8,
       "norm_label": "species",
       "id": "species_index_species"
     },
@@ -2458,7 +2665,7 @@
       "file_type": "code",
       "source_file": "examples/structured/routes/species/index.ts",
       "source_location": "L46",
-      "community": 10,
+      "community": 8,
       "norm_label": "body",
       "id": "species_index_body"
     },
@@ -2467,7 +2674,7 @@
       "file_type": "code",
       "source_file": "examples/structured/routes/species/index.ts",
       "source_location": "L47",
-      "community": 10,
+      "community": 8,
       "norm_label": "entry",
       "id": "species_index_entry"
     },
@@ -2476,7 +2683,7 @@
       "file_type": "code",
       "source_file": "examples/structured/routes/species/schema.ts",
       "source_location": "L1",
-      "community": 10,
+      "community": 8,
       "norm_label": "schema.ts",
       "id": "examples_structured_routes_species_schema_ts"
     },
@@ -2485,7 +2692,7 @@
       "file_type": "code",
       "source_file": "examples/structured/routes/species/schema.ts",
       "source_location": "L3",
-      "community": 10,
+      "community": 8,
       "norm_label": "species",
       "id": "species_schema_species"
     },
@@ -2494,99 +2701,9 @@
       "file_type": "code",
       "source_file": "examples/structured/routes/species/schema.ts",
       "source_location": "L8",
-      "community": 10,
+      "community": 8,
       "norm_label": "createspecies",
       "id": "species_schema_createspecies"
-    },
-    {
-      "label": "index.ts",
-      "file_type": "code",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L1",
-      "community": 7,
-      "norm_label": "index.ts",
-      "id": "examples_structured_routes_pets_index_ts"
-    },
-    {
-      "label": "app",
-      "file_type": "code",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L6",
-      "community": 7,
-      "norm_label": "app",
-      "id": "pets_index_app"
-    },
-    {
-      "label": "pets",
-      "file_type": "code",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L9",
-      "community": 7,
-      "norm_label": "pets",
-      "id": "pets_index_pets"
-    },
-    {
-      "label": "filtered",
-      "file_type": "code",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L39",
-      "community": 7,
-      "norm_label": "filtered",
-      "id": "pets_index_filtered"
-    },
-    {
-      "label": "species",
-      "file_type": "code",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L40",
-      "community": 7,
-      "norm_label": "species",
-      "id": "pets_index_species"
-    },
-    {
-      "label": "limit",
-      "file_type": "code",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L42",
-      "community": 7,
-      "norm_label": "limit",
-      "id": "pets_index_limit"
-    },
-    {
-      "label": "offset",
-      "file_type": "code",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L43",
-      "community": 7,
-      "norm_label": "offset",
-      "id": "pets_index_offset"
-    },
-    {
-      "label": "body",
-      "file_type": "code",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L56",
-      "community": 7,
-      "norm_label": "body",
-      "id": "pets_index_body"
-    },
-    {
-      "label": "pet",
-      "file_type": "code",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L57",
-      "community": 7,
-      "norm_label": "pet",
-      "id": "pets_index_pet"
-    },
-    {
-      "label": "idx",
-      "file_type": "code",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L102",
-      "community": 7,
-      "norm_label": "idx",
-      "id": "pets_index_idx"
     },
     {
       "label": "schema.ts",
@@ -3056,44 +3173,304 @@
   ],
   "links": [
     {
-      "relation": "contains",
+      "relation": "imports_from",
+      "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": ".opencode/opencode.json",
-      "source_location": "L2",
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L3",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "opencode_opencode_json",
-      "target": "opencode_opencode_schema"
+      "source": "id_comments_index_ts",
+      "target": "index_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "id_comments_index_ts",
+      "target": "pets_index_pets",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": ".opencode/opencode.json",
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "id_comments_index_ts",
+      "target": "comments_index_app",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L30",
+      "weight": 1.0,
+      "source": "id_comments_index_ts",
+      "target": "comments_index_pet",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "id_index_ts",
+      "target": "index_ts",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "id_index_ts",
+      "target": "pets_index_pets",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "id_index_ts",
+      "target": "pets_schema_pet",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "id_index_ts",
+      "target": "pets_schema_updatepet",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "id_index_ts",
+      "target": "id_index_app",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "id_index_ts",
+      "target": "id_index_pet",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "id_index_ts",
+      "target": "id_index_body",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L48",
+      "weight": 1.0,
+      "source": "id_index_ts",
+      "target": "id_index_idx",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "index_ts",
+      "target": "pets_schema_createpet",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "index_ts",
+      "target": "pets_schema_listpetsquery",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "index_ts",
+      "target": "pets_schema_pet",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "index_ts",
+      "target": "pets_index_pets",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "source": "index_ts",
+      "target": "pets_index_app",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L38",
+      "weight": 1.0,
+      "source": "index_ts",
+      "target": "pets_index_q",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L39",
+      "weight": 1.0,
+      "source": "index_ts",
+      "target": "pets_index_filtered",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L53",
+      "weight": 1.0,
+      "source": "index_ts",
+      "target": "pets_index_body",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L54",
+      "weight": 1.0,
+      "source": "index_ts",
+      "target": "pets_index_pet",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
       "source_location": "L3",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "opencode_opencode_json",
-      "target": "opencode_opencode_plugin"
+      "source": "index_ts",
+      "target": "src_index_ts"
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": ".opencode/plugins/graphify.js",
-      "source_location": "L6",
+      "source_file": "index.ts",
+      "source_location": "L5",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "opencode_plugins_graphify_js",
-      "target": "plugins_graphify_graphifyplugin"
+      "source": "index_ts",
+      "target": "peta_hono_index_app"
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "AGENTS.md",
-      "source_location": "L1",
+      "source_file": "index.ts",
+      "source_location": "L7",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "agents_md",
-      "target": "peta_hono_agents_graphify"
+      "source": "index_ts",
+      "target": "peta_hono_index_pet"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "peta_hono_index_pets"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L33",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "peta_hono_index_all"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L37",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "peta_hono_index_limit"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L38",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "peta_hono_index_offset"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L54",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "peta_hono_index_info"
     },
     {
       "relation": "contains",
@@ -3281,9 +3658,19 @@
       "source_file": "README.md",
       "source_location": "L106",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "peta_hono_readme_route_chain_api",
-      "target": "peta_hono_readme_paginated_options",
-      "confidence_score": 1.0
+      "target": "peta_hono_readme_paginated_options"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L130",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "peta_hono_readme_route_chain_api",
+      "target": "peta_hono_readme_auth_scheme"
     },
     {
       "relation": "contains",
@@ -3291,9 +3678,9 @@
       "source_file": "README.md",
       "source_location": "L110",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "peta_hono_readme_paginated_options",
-      "target": "peta_hono_readme_codeblock_5",
-      "confidence_score": 1.0
+      "target": "peta_hono_readme_codeblock_5"
     },
     {
       "relation": "contains",
@@ -3309,11 +3696,31 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
+      "source_location": "L134",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "peta_hono_readme_auth_scheme",
+      "target": "peta_hono_readme_codeblock_6"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L145",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "peta_hono_readme_auth_scheme",
+      "target": "peta_hono_readme_codeblock_7"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
       "source_location": "L133",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "peta_hono_readme_getopenapispec_app_info_scanner_options",
-      "target": "peta_hono_readme_codeblock_6",
-      "confidence_score": 1.0
+      "target": "peta_hono_readme_codeblock_6"
     },
     {
       "relation": "contains",
@@ -3331,9 +3738,9 @@
       "source_file": "README.md",
       "source_location": "L148",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "peta_hono_readme_servescalarui_options",
-      "target": "peta_hono_readme_codeblock_7",
-      "confidence_score": 1.0
+      "target": "peta_hono_readme_codeblock_7"
     },
     {
       "relation": "contains",
@@ -3349,6 +3756,16 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
+      "source_location": "L160",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "peta_hono_readme_getopenapispec_app_info_scanner_options",
+      "target": "peta_hono_readme_codeblock_8"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
       "source_location": "L149",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -3359,11 +3776,21 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
+      "source_location": "L175",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "peta_hono_readme_servescalarui_options",
+      "target": "peta_hono_readme_codeblock_9"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
       "source_location": "L174",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "peta_hono_readme_loadroutes_app_dir_options",
-      "target": "peta_hono_readme_codeblock_9",
-      "confidence_score": 1.0
+      "target": "peta_hono_readme_codeblock_9"
     },
     {
       "relation": "contains",
@@ -3379,6 +3806,26 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
+      "source_location": "L193",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "peta_hono_readme_loadroutes_app_dir_options",
+      "target": "peta_hono_readme_codeblock_10"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L203",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "peta_hono_readme_loadroutes_app_dir_options",
+      "target": "peta_hono_readme_codeblock_11"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
       "source_location": "L169",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -3389,21 +3836,21 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L204",
-      "weight": 1.0,
-      "source": "peta_hono_readme_setonvalidationerror_handler",
-      "target": "peta_hono_readme_codeblock_11",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "README.md",
       "source_location": "L170",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "peta_hono_readme_statuscode",
       "target": "peta_hono_readme_codeblock_10"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L204",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "peta_hono_readme_setonvalidationerror_handler",
+      "target": "peta_hono_readme_codeblock_11"
     },
     {
       "relation": "contains",
@@ -3429,11 +3876,31 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
+      "source_location": "L231",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "peta_hono_readme_setonvalidationerror_handler",
+      "target": "peta_hono_readme_codeblock_12"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L243",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "peta_hono_readme_setonvalidationerror_handler",
+      "target": "peta_hono_readme_codeblock_13"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
       "source_location": "L217",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "peta_hono_readme_statuscode",
-      "target": "peta_hono_readme_codeblock_12",
-      "confidence_score": 1.0
+      "target": "peta_hono_readme_codeblock_12"
     },
     {
       "relation": "contains",
@@ -3451,40 +3918,59 @@
       "source_file": "README.md",
       "source_location": "L235",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "peta_hono_readme_build",
-      "target": "peta_hono_readme_codeblock_13",
-      "confidence_score": 1.0
+      "target": "peta_hono_readme_codeblock_13"
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "examples/structured/index.ts",
-      "source_location": "L5",
+      "source_file": "README.md",
+      "source_location": "L256",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "examples_structured_index_ts",
-      "target": "structured_index_app"
+      "source": "peta_hono_readme_statuscode",
+      "target": "peta_hono_readme_codeblock_14"
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "examples/structured/index.ts",
-      "source_location": "L16",
+      "source_file": "README.md",
+      "source_location": "L274",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "examples_structured_index_ts",
-      "target": "structured_index_info"
+      "source": "peta_hono_readme_build",
+      "target": "peta_hono_readme_codeblock_15"
     },
     {
-      "relation": "imports_from",
-      "context": "import",
+      "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "examples/structured/index.ts",
-      "source_location": "L3",
+      "source_file": "src/loader.ts",
+      "source_location": "L15",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "examples_structured_index_ts",
-      "target": "src_index_ts"
+      "source": "src_loader_ts",
+      "target": "src_loader_topathsegment"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/loader.ts",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_loader_ts",
+      "target": "src_loader_hasindex"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/loader.ts",
+      "source_location": "L36",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_loader_ts",
+      "target": "src_loader_walkdir"
     },
     {
       "relation": "contains",
@@ -3495,6 +3981,405 @@
       "confidence_score": 1.0,
       "source": "src_loader_ts",
       "target": "src_loader_loadroutes"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/loader.ts",
+      "source_location": "L53",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_loader_walkdir",
+      "target": "src_loader_topathsegment"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/loader.ts",
+      "source_location": "L55",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_loader_walkdir",
+      "target": "src_loader_hasindex"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/loader.ts",
+      "source_location": "L134",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_loader_loadroutes",
+      "target": "src_loader_walkdir"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_hono_scanner_honoscanner"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_route_getroutemeta"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_route_route"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_route_setonvalidationerror"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_scalar_servescalarui"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_spec_buildopenapispec"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_spec_getopenapispec"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_types_routescanner"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_linknodemodules"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L499",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_handler"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L73",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_meta"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L942",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_pet"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L963",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_spec"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L166",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_schema"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L964",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_s"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L941",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_app"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L374",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_scanner"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L426",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_entries"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L569",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_cwd"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L465",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_mockhtml"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L513",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_divpos"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L514",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_scriptpos"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L792",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_body"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L875",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_restore"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L1120",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_q"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L1047",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_page_limit"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L943",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_createpet"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_spec_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_scalar_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_index_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_hono_scanner_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_types_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_route_ts"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_linknodemodules",
+      "target": "test_index_test_cwd"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/spec.ts",
+      "source_location": "L163",
+      "weight": 1.0,
+      "source": "src_spec_buildopenapispec",
+      "target": "test_index_test_s"
     },
     {
       "relation": "imports",
@@ -3675,6 +4560,16 @@
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "src_spec_ts",
+      "target": "src_spec_honopathtoopenapi"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/spec.ts",
+      "source_location": "L134",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_spec_ts",
       "target": "src_spec_parsepathparams"
     },
     {
@@ -3736,17 +4631,6 @@
       "confidence_score": 1.0,
       "source": "src_spec_ts",
       "target": "src_spec_getopenapispec"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L9",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_spec_ts"
     },
     {
       "relation": "imports_from",
@@ -3891,6 +4775,17 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/spec.ts",
+      "source_location": "L227",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_spec_buildopenapispec",
+      "target": "src_spec_honopathtoopenapi"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/spec.ts",
       "source_location": "L161",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -3992,28 +4887,6 @@
       "target": "src_spec_buildopenapispec"
     },
     {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L12",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_spec_buildopenapispec"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "src/spec.ts",
-      "source_location": "L163",
-      "weight": 1.0,
-      "source": "src_spec_buildopenapispec",
-      "target": "test_index_test_s"
-    },
-    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "spec.ts",
@@ -4022,17 +4895,6 @@
       "confidence_score": 1.0,
       "source": "spec_ts",
       "target": "src_spec_buildopenapispec"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L12",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_spec_getopenapispec"
     },
     {
       "relation": "contains",
@@ -4045,295 +4907,75 @@
       "target": "src_spec_getopenapispec"
     },
     {
-      "relation": "imports",
-      "context": "import",
+      "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L4",
+      "source_file": ".opencode/opencode.json",
+      "source_location": "L2",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_hono_scanner_honoscanner"
+      "source": "opencode_opencode_json",
+      "target": "opencode_opencode_schema"
     },
     {
-      "relation": "imports",
-      "context": "import",
+      "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
+      "source_file": ".opencode/opencode.json",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "opencode_opencode_json",
+      "target": "opencode_opencode_plugin"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": ".opencode/plugins/graphify.js",
       "source_location": "L6",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_route_getroutemeta"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L6",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_route_route"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L6",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_route_setonvalidationerror"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L11",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_scalar_servescalarui"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L13",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_types_routescanner"
+      "source": "opencode_plugins_graphify_js",
+      "target": "plugins_graphify_graphifyplugin"
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L499",
+      "source_file": "AGENTS.md",
+      "source_location": "L1",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_handler"
+      "source": "agents_md",
+      "target": "peta_hono_agents_graphify"
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L73",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_meta"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L942",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_pet"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L963",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_spec"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L166",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_schema"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L964",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_s"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L941",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_app"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L374",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_scanner"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L426",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_entries"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L465",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_mockhtml"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L513",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_divpos"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L514",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_scriptpos"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L792",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_body"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L875",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_restore"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L1120",
-      "weight": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_q",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L1047",
-      "weight": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_page_limit",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L943",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_createpet"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L11",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_scalar_ts"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
+      "source_file": "examples/structured/index.ts",
       "source_location": "L5",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "test_index_test_ts",
+      "source": "examples_structured_index_ts",
+      "target": "structured_index_app"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "examples/structured/index.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "examples_structured_index_ts",
+      "target": "structured_index_info"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "examples/structured/index.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "examples_structured_index_ts",
       "target": "src_index_ts"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_hono_scanner_ts"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L13",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_types_ts"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L6",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_route_ts"
     },
     {
       "relation": "contains",
@@ -4634,87 +5276,6 @@
       "confidence_score": 1.0,
       "source": "peta_hono_package_devdependencies",
       "target": "peta_hono_package_devdependencies_tsdown"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "src_index_ts"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "peta_hono_index_app"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L7",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "peta_hono_index_pet"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L16",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "peta_hono_index_pets"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L33",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "peta_hono_index_all"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L37",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "peta_hono_index_limit"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L38",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "peta_hono_index_offset"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L54",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "peta_hono_index_info"
     },
     {
       "relation": "contains",
@@ -5340,17 +5901,6 @@
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "examples_structured_routes_species_index_ts",
-      "target": "src_index_ts"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "examples_structured_routes_pets_index_ts",
       "target": "src_index_ts"
     },
     {
@@ -6594,151 +7144,6 @@
       "target": "species_schema_createspecies"
     },
     {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "examples_structured_routes_pets_index_ts",
-      "target": "examples_structured_routes_pets_schema_ts"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "examples_structured_routes_pets_index_ts",
-      "target": "pets_schema_createpet"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "examples_structured_routes_pets_index_ts",
-      "target": "pets_schema_listpetsquery"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "examples_structured_routes_pets_index_ts",
-      "target": "pets_schema_pet"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "examples_structured_routes_pets_index_ts",
-      "target": "pets_schema_updatepet"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L6",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "examples_structured_routes_pets_index_ts",
-      "target": "pets_index_app"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L9",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "examples_structured_routes_pets_index_ts",
-      "target": "pets_index_pets"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L41",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "examples_structured_routes_pets_index_ts",
-      "target": "pets_index_filtered"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L42",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "examples_structured_routes_pets_index_ts",
-      "target": "pets_index_species"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L44",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "examples_structured_routes_pets_index_ts",
-      "target": "pets_index_limit"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L45",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "examples_structured_routes_pets_index_ts",
-      "target": "pets_index_offset"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L89",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "examples_structured_routes_pets_index_ts",
-      "target": "pets_index_body"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L87",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "examples_structured_routes_pets_index_ts",
-      "target": "pets_index_pet"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "examples/structured/routes/pets/index.ts",
-      "source_location": "L104",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "examples_structured_routes_pets_index_ts",
-      "target": "pets_index_idx"
-    },
-    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "examples/structured/routes/pets/schema.ts",
@@ -7185,5 +7590,5 @@
       "source_file": "package.json"
     }
   ],
-  "built_at_commit": "ed5ea9062ee0a5bd629abf95eb5cd2c2f82e6d7b"
+  "built_at_commit": "74565789ac4bdb7f86e00a1ffbd7e68517781987"
 }
