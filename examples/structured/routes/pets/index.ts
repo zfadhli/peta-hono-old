@@ -1,7 +1,7 @@
 import { type } from "arktype";
 import { Hono } from "hono";
 import { route } from "../../../../src/index.ts";
-import { CreatePet, ListPetsQuery, Pet, UpdatePet } from "./schema.ts";
+import { CreatePet, Pet, UpdatePet } from "./schema.ts";
 
 export let nextId = 4;
 export const pets: Array<{ id: number; name: string; species: string }> = [
@@ -16,8 +16,9 @@ app.get(
 	"/",
 	route()
 		.summary("List all pets")
+		.filter("species", type("'cat'|'dog'|'bird' | undefined"))
+		.sort(["name"])
 		.paginated({ maxLimit: 50, defaultLimit: 10 })
-		.query(ListPetsQuery)
 		.response(200, {
 			description: "A list of pets",
 			content: {
@@ -36,7 +37,12 @@ app.get(
 			},
 		})
 		.handle((c) => {
-			const q = c.req.valid("query");
+			const q = c.req.valid("query") as {
+				species?: "cat" | "dog" | "bird";
+				page: number;
+				limit: number;
+				offset: number;
+			};
 			let filtered = [...pets];
 			if (q.species) filtered = filtered.filter((p) => p.species === q.species);
 			return c.json(filtered.slice(q.offset, q.offset + q.limit));

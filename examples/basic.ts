@@ -14,9 +14,6 @@ const UpdatePet = type({
 	name: "string>0 | undefined",
 	species: "'cat'|'dog'|'bird' | undefined",
 });
-const ListPetsQuery = type({
-	species: "'cat'|'dog'|'bird' | undefined",
-});
 
 let nextId = 4;
 const pets = [
@@ -29,11 +26,17 @@ app.get(
 	"/pets",
 	route()
 		.summary("List all pets")
+		.filter("species", type("'cat'|'dog'|'bird' | undefined"))
+		.sort(["name"])
 		.paginated({ maxLimit: 50 })
-		.query(ListPetsQuery)
 		.response(200, type({ items: Pet }))
 		.handle((c) => {
-			const q = c.req.valid("query");
+			const q = c.req.valid("query") as {
+				species?: "cat" | "dog" | "bird";
+				page: number;
+				limit: number;
+				offset: number;
+			};
 			let filtered = [...pets];
 			if (q.species) filtered = filtered.filter((p) => p.species === q.species);
 			return c.json(filtered.slice(q.offset, q.offset + q.limit));

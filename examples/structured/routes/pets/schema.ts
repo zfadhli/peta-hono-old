@@ -15,7 +15,3 @@ export const UpdatePet = type({
 	name: "string>0 | undefined",
 	species: "string>0 | undefined",
 });
-
-export const ListPetsQuery = type({
-	species: "'cat'|'dog'|'bird' | undefined",
-});

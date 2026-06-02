@@ -23,9 +23,6 @@ const UpdateTodo = type({
 	createdAt: "never",
 });
 const ErrorResponse = type({ error: "string" });
-const ListTodosQuery = type({
-	completed: "boolean | undefined",
-});
 
 let nextId = 1;
 const todos: Array<{
@@ -59,11 +56,17 @@ app.get(
 	"/todos",
 	route()
 		.summary("List todos")
+		.filter("completed", type("boolean | undefined"))
+		.sort(["id", "title", "createdAt"])
 		.paginated()
-		.query(ListTodosQuery)
 		.response(200, type({ items: Todo }))
 		.handle((c) => {
-			const q = c.req.valid("query");
+			const q = c.req.valid("query") as {
+				completed?: boolean;
+				page: number;
+				limit: number;
+				offset: number;
+			};
 			let filtered = [...todos];
 			if (q.completed === true) filtered = filtered.filter((t) => t.completed);
 			if (q.completed === false)
