@@ -1608,6 +1608,76 @@ describe("include", () => {
 });
 
 // ---------------------------------------------------------------------------
+// fieldsets()
+// ---------------------------------------------------------------------------
+describe("fieldsets", () => {
+	it("adds fields[resource] params to spec", () => {
+		const spec = buildOpenAPISpec(
+			[
+				{
+					path: "/articles",
+					method: "get",
+					config: {
+						fieldsets: ["articles", "people"],
+						responses: { 200: { description: "OK" } },
+						handler: () => new Response(),
+					},
+				},
+			],
+			{ title: "T", version: "1.0.0" },
+		);
+		const params = spec.paths!["/articles"]!.get!.parameters!;
+		expect(params).toHaveLength(2);
+		expect(params[0]!.name).toBe("fields[articles]");
+		expect(params[1]!.name).toBe("fields[people]");
+	});
+
+	it("passes through fieldset values at runtime", async () => {
+		const app = new Hono();
+		app.get(
+			"/articles",
+			route()
+				.fieldsets(["articles", "people"])
+				.response(200, { description: "OK" })
+				.handle((c) => c.json(c.req.valid("query"))),
+		);
+		const res = await app.request(
+			"/articles?fields[articles]=title,body&fields[people]=name",
+		);
+		expect(res.status).toBe(200);
+		const body = (await res.json()) as Record<string, unknown>;
+		expect(body["fields[articles]"]).toBe("title,body");
+		expect(body["fields[people]"]).toBe("name");
+	});
+
+	it("combines fieldsets with filter, sort, include and pagination", async () => {
+		const app = new Hono();
+		app.get(
+			"/articles",
+			route()
+				.fieldsets(["articles", "author"])
+				.filter("status", type("'published'|'draft'"))
+				.sort(["title"])
+				.include(["author"])
+				.paginated()
+				.response(200, { description: "OK" })
+				.handle((c) => c.json(c.req.valid("query"))),
+		);
+		const res = await app.request(
+			"/articles?fields[articles]=title&fields[author]=name&status=published&sort=title&include=author&page=1",
+		);
+		expect(res.status).toBe(200);
+		const body = (await res.json()) as Record<string, unknown>;
+		expect(body["fields[articles]"]).toBe("title");
+		expect(body["fields[author]"]).toBe("name");
+		expect(body.status).toBe("published");
+		expect(body.sort).toEqual(["title"]);
+		expect(body.include).toEqual(["author"]);
+		expect(body.page).toBe(1);
+	});
+});
+
+// ---------------------------------------------------------------------------
 // Integration — full pipeline
 // ---------------------------------------------------------------------------
 describe("integration", () => {

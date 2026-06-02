@@ -330,6 +330,20 @@ export function buildOpenAPISpec(
 			});
 		}
 
+		if (config.fieldsets) {
+			for (const resource of config.fieldsets) {
+				parameters.push({
+					name: `fields[${resource}]`,
+					in: "query",
+					required: false,
+					schema: {
+						type: "string",
+						description: `Fields to return for ${resource}.`,
+					},
+				});
+			}
+		}
+
 		if (config.headers) {
 			const headersSchema = s(config.headers);
 			for (const param of extractProperties(headersSchema)) {

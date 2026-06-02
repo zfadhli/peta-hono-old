@@ -60,76 +60,1246 @@
   },
   "nodes": [
     {
+      "label": "README.md",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L1",
+      "id": "readme_md",
+      "community": 20,
+      "norm_label": "readme.md"
+    },
+    {
+      "label": "peta-hono",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L1",
+      "id": "peta_hono_readme_peta_hono",
+      "community": 20,
+      "norm_label": "peta-hono"
+    },
+    {
+      "label": "Features",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L7",
+      "id": "peta_hono_readme_features",
+      "community": 20,
+      "norm_label": "features"
+    },
+    {
+      "label": "Install",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L18",
+      "id": "peta_hono_readme_install",
+      "community": 20,
+      "norm_label": "install"
+    },
+    {
+      "label": "code:bash (bun add peta-hono hono arktype)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L20",
+      "id": "peta_hono_readme_codeblock_1",
+      "community": 20,
+      "norm_label": "code:bash (bun add peta-hono hono arktype)"
+    },
+    {
+      "label": "Usage",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L24",
+      "id": "peta_hono_readme_usage",
+      "community": 20,
+      "norm_label": "usage"
+    },
+    {
+      "label": "code:ts (import { Hono } from \"hono\";)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L26",
+      "id": "peta_hono_readme_codeblock_2",
+      "community": 20,
+      "norm_label": "code:ts (import { hono } from \"hono\";)"
+    },
+    {
+      "label": "API",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L62",
+      "id": "peta_hono_readme_api",
+      "community": 9,
+      "norm_label": "api"
+    },
+    {
+      "label": "`route()` \u2014 chain API",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L64",
+      "id": "peta_hono_readme_route_chain_api",
+      "community": 9,
+      "norm_label": "`route()` \u2014 chain api"
+    },
+    {
+      "label": "code:ts (route())",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L68",
+      "id": "peta_hono_readme_codeblock_3",
+      "community": 9,
+      "norm_label": "code:ts (route())"
+    },
+    {
+      "label": "code:ts (.handle((c) => {)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L100",
+      "id": "peta_hono_readme_codeblock_4",
+      "community": 9,
+      "norm_label": "code:ts (.handle((c) => {)"
+    },
+    {
+      "label": "`.paginated(options?)`",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L110",
+      "id": "peta_hono_readme_paginated_options",
+      "community": 9,
+      "norm_label": "`.paginated(options?)`"
+    },
+    {
+      "label": "code:ts (route())",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L114",
+      "id": "peta_hono_readme_codeblock_5",
+      "community": 9,
+      "norm_label": "code:ts (route())"
+    },
+    {
+      "label": "`.auth(scheme?)`",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L133",
+      "id": "peta_hono_readme_auth_scheme",
+      "community": 9,
+      "norm_label": "`.auth(scheme?)`"
+    },
+    {
+      "label": "code:ts (route())",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L137",
+      "id": "peta_hono_readme_codeblock_6",
+      "community": 9,
+      "norm_label": "code:ts (route())"
+    },
+    {
+      "label": "code:ts (getOpenAPISpec(app, info, undefined, {)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L148",
+      "id": "peta_hono_readme_codeblock_7",
+      "community": 9,
+      "norm_label": "code:ts (getopenapispec(app, info, undefined, {)"
+    },
+    {
+      "label": "`.filter(name, schema, options?)`",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L159",
+      "id": "peta_hono_readme_filter_name_schema_options",
+      "community": 9,
+      "norm_label": "`.filter(name, schema, options?)`"
+    },
+    {
+      "label": "code:ts (// Simple exact match \u2014 adds ?status= query param)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L163",
+      "id": "peta_hono_readme_codeblock_8",
+      "community": 9,
+      "norm_label": "code:ts (// simple exact match \u2014 adds ?status= query param)"
+    },
+    {
+      "label": "`.sort(fields)`",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L188",
+      "id": "peta_hono_readme_sort_fields",
+      "community": 9,
+      "norm_label": "`.sort(fields)`"
+    },
+    {
+      "label": "code:ts (.sort([\"name\", \"price\", \"createdAt\"]))",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L192",
+      "id": "peta_hono_readme_codeblock_9",
+      "community": 9,
+      "norm_label": "code:ts (.sort([\"name\", \"price\", \"createdat\"]))"
+    },
+    {
+      "label": "`.include(relations)`",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L200",
+      "id": "peta_hono_readme_include_relations",
+      "community": 9,
+      "norm_label": "`.include(relations)`"
+    },
+    {
+      "label": "code:ts (.include([\"author\", \"comments\", \"tags\"]))",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L204",
+      "id": "peta_hono_readme_codeblock_10",
+      "community": 9,
+      "norm_label": "code:ts (.include([\"author\", \"comments\", \"tags\"]))"
+    },
+    {
+      "label": "`getOpenAPISpec(app, info, scanner?, options?)`",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L212",
+      "id": "peta_hono_readme_getopenapispec_app_info_scanner_options",
+      "community": 9,
+      "norm_label": "`getopenapispec(app, info, scanner?, options?)`"
+    },
+    {
+      "label": "code:ts (getOpenAPISpec()",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L216",
+      "id": "peta_hono_readme_codeblock_11",
+      "community": 9,
+      "norm_label": "code:ts (getopenapispec()"
+    },
+    {
+      "label": "`serveScalarUI(options)`",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L227",
+      "id": "peta_hono_readme_servescalarui_options",
+      "community": 9,
+      "norm_label": "`servescalarui(options)`"
+    },
+    {
+      "label": "code:ts (serveScalarUI({)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L231",
+      "id": "peta_hono_readme_codeblock_12",
+      "community": 9,
+      "norm_label": "code:ts (servescalarui({)"
+    },
+    {
+      "label": "`loadRoutes(app, dir, options?)`",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L243",
+      "id": "peta_hono_readme_loadroutes_app_dir_options",
+      "community": 9,
+      "norm_label": "`loadroutes(app, dir, options?)`"
+    },
+    {
+      "label": "code:ts (import { loadRoutes } from \"peta-hono\";)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L249",
+      "id": "peta_hono_readme_codeblock_13",
+      "community": 9,
+      "norm_label": "code:ts (import { loadroutes } from \"peta-hono\";)"
+    },
+    {
+      "label": "code:block14 (routes/)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L259",
+      "id": "peta_hono_readme_codeblock_14",
+      "community": 9,
+      "norm_label": "code:block14 (routes/)"
+    },
+    {
+      "label": "`setOnValidationError(handler)`",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L281",
+      "id": "peta_hono_readme_setonvalidationerror_handler",
+      "community": 9,
+      "norm_label": "`setonvalidationerror(handler)`"
+    },
+    {
+      "label": "code:ts (const restore = setOnValidationError((issues, c) => {)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L287",
+      "id": "peta_hono_readme_codeblock_15",
+      "community": 9,
+      "norm_label": "code:ts (const restore = setonvalidationerror((issues, c) => {)"
+    },
+    {
+      "label": "code:ts (route())",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L299",
+      "id": "peta_hono_readme_codeblock_16",
+      "community": 9,
+      "norm_label": "code:ts (route())"
+    },
+    {
+      "label": "`StatusCode`",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L308",
+      "id": "peta_hono_readme_statuscode",
+      "community": 9,
+      "norm_label": "`statuscode`"
+    },
+    {
+      "label": "code:ts (import type { StatusCode } from \"peta-hono\";)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L312",
+      "id": "peta_hono_readme_codeblock_17",
+      "community": 9,
+      "norm_label": "code:ts (import type { statuscode } from \"peta-hono\";)"
+    },
+    {
+      "label": "How it works",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L320",
+      "id": "peta_hono_readme_how_it_works",
+      "community": 20,
+      "norm_label": "how it works"
+    },
+    {
+      "label": "Build",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L328",
+      "id": "peta_hono_readme_build",
+      "community": 9,
+      "norm_label": "build"
+    },
+    {
+      "label": "code:bash (bun run build    # tsdown \u2192 dist/index.mjs + dist/index.d.mt)",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L330",
+      "id": "peta_hono_readme_codeblock_18",
+      "community": 9,
+      "norm_label": "code:bash (bun run build    # tsdown \u2192 dist/index.mjs + dist/index.d.mt)"
+    },
+    {
+      "label": "License",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L335",
+      "id": "peta_hono_readme_license",
+      "community": 20,
+      "norm_label": "license"
+    },
+    {
+      "label": "route.ts",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L1",
+      "id": "src_route_ts",
+      "community": 19,
+      "norm_label": "route.ts"
+    },
+    {
+      "label": "OPENAPI_META",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L13",
+      "id": "src_route_openapi_meta",
+      "community": 19,
+      "norm_label": "openapi_meta"
+    },
+    {
+      "label": "HandlerWithMeta",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L15",
+      "id": "src_route_handlerwithmeta",
+      "community": 19,
+      "norm_label": "handlerwithmeta"
+    },
+    {
+      "label": "PaginationOptions",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L22",
+      "id": "src_route_paginationoptions",
+      "community": 19,
+      "norm_label": "paginationoptions"
+    },
+    {
+      "label": "ValidationErrorHandler",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L30",
+      "id": "src_route_validationerrorhandler",
+      "community": 19,
+      "norm_label": "validationerrorhandler"
+    },
+    {
+      "label": "onValidationError()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L35",
+      "id": "src_route_onvalidationerror",
+      "community": 19,
+      "norm_label": "onvalidationerror()"
+    },
+    {
+      "label": "setOnValidationError()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L40",
+      "id": "src_route_setonvalidationerror",
+      "community": 11,
+      "norm_label": "setonvalidationerror()"
+    },
+    {
+      "label": "createValidator()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L51",
+      "id": "src_route_createvalidator",
+      "community": 13,
+      "norm_label": "createvalidator()"
+    },
+    {
+      "label": "RouteBuilder",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L79",
+      "id": "src_route_routebuilder",
+      "community": 13,
+      "norm_label": "routebuilder"
+    },
+    {
+      "label": ".summary()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L115",
+      "id": "src_route_routebuilder_summary",
+      "community": 13,
+      "norm_label": ".summary()"
+    },
+    {
+      "label": ".description()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L120",
+      "id": "src_route_routebuilder_description",
+      "community": 13,
+      "norm_label": ".description()"
+    },
+    {
+      "label": ".operationId()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L125",
+      "id": "src_route_routebuilder_operationid",
+      "community": 13,
+      "norm_label": ".operationid()"
+    },
+    {
+      "label": ".tags()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L130",
+      "id": "src_route_routebuilder_tags",
+      "community": 13,
+      "norm_label": ".tags()"
+    },
+    {
+      "label": ".deprecated()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L135",
+      "id": "src_route_routebuilder_deprecated",
+      "community": 13,
+      "norm_label": ".deprecated()"
+    },
+    {
+      "label": ".requestBody()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L140",
+      "id": "src_route_routebuilder_requestbody",
+      "community": 13,
+      "norm_label": ".requestbody()"
+    },
+    {
+      "label": ".query()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L147",
+      "id": "src_route_routebuilder_query",
+      "community": 13,
+      "norm_label": ".query()"
+    },
+    {
+      "label": ".params()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L154",
+      "id": "src_route_routebuilder_params",
+      "community": 13,
+      "norm_label": ".params()"
+    },
+    {
+      "label": ".headers()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L161",
+      "id": "src_route_routebuilder_headers",
+      "community": 13,
+      "norm_label": ".headers()"
+    },
+    {
+      "label": ".response()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L168",
+      "id": "src_route_routebuilder_response",
+      "community": 13,
+      "norm_label": ".response()"
+    },
+    {
+      "label": ".auth()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L176",
+      "id": "src_route_routebuilder_auth",
+      "community": 13,
+      "norm_label": ".auth()"
+    },
+    {
+      "label": ".filter()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L183",
+      "id": "src_route_routebuilder_filter",
+      "community": 13,
+      "norm_label": ".filter()"
+    },
+    {
+      "label": ".sort()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L211",
+      "id": "src_route_routebuilder_sort",
+      "community": 13,
+      "norm_label": ".sort()"
+    },
+    {
+      "label": ".include()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L227",
+      "id": "src_route_routebuilder_include",
+      "community": 13,
+      "norm_label": ".include()"
+    },
+    {
+      "label": ".onValidationError()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L243",
+      "id": "src_route_routebuilder_onvalidationerror",
+      "community": 13,
+      "norm_label": ".onvalidationerror()"
+    },
+    {
+      "label": ".paginated()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L248",
+      "id": "src_route_routebuilder_paginated",
+      "community": 13,
+      "norm_label": ".paginated()"
+    },
+    {
+      "label": ".handle()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L258",
+      "id": "src_route_routebuilder_handle",
+      "community": 13,
+      "norm_label": ".handle()"
+    },
+    {
+      "label": ".buildValidators()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L272",
+      "id": "src_route_routebuilder_buildvalidators",
+      "community": 13,
+      "norm_label": ".buildvalidators()"
+    },
+    {
+      "label": ".buildRouteConfig()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L415",
+      "id": "src_route_routebuilder_buildrouteconfig",
+      "community": 13,
+      "norm_label": ".buildrouteconfig()"
+    },
+    {
+      "label": ".composeHandler()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L430",
+      "id": "src_route_routebuilder_composehandler",
+      "community": 13,
+      "norm_label": ".composehandler()"
+    },
+    {
+      "label": ".attachRouteMeta()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L454",
+      "id": "src_route_routebuilder_attachroutemeta",
+      "community": 13,
+      "norm_label": ".attachroutemeta()"
+    },
+    {
+      "label": "route()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L466",
+      "id": "src_route_route",
+      "community": 11,
+      "norm_label": "route()"
+    },
+    {
+      "label": "getRouteMeta()",
+      "file_type": "code",
+      "source_file": "src/route.ts",
+      "source_location": "L479",
+      "id": "src_route_getroutemeta",
+      "community": 11,
+      "norm_label": "getroutemeta()"
+    },
+    {
+      "label": "spec.ts",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L1",
+      "id": "src_spec_ts",
+      "community": 0,
+      "norm_label": "spec.ts"
+    },
+    {
+      "label": "isArkType()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L15",
+      "id": "src_spec_isarktype",
+      "community": 0,
+      "norm_label": "isarktype()"
+    },
+    {
+      "label": "toOpenAPISchema()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L19",
+      "id": "src_spec_toopenapischema",
+      "community": 0,
+      "norm_label": "toopenapischema()"
+    },
+    {
+      "label": "mapContentSchemas()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L43",
+      "id": "src_spec_mapcontentschemas",
+      "community": 0,
+      "norm_label": "mapcontentschemas()"
+    },
+    {
+      "label": "normalizeResponse()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L80",
+      "id": "src_spec_normalizeresponse",
+      "community": 0,
+      "norm_label": "normalizeresponse()"
+    },
+    {
+      "label": "normalizeRequestBody()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L110",
+      "id": "src_spec_normalizerequestbody",
+      "community": 0,
+      "norm_label": "normalizerequestbody()"
+    },
+    {
+      "label": "honoPathToOpenAPI()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L134",
+      "id": "src_spec_honopathtoopenapi",
+      "community": 0,
+      "norm_label": "honopathtoopenapi()"
+    },
+    {
+      "label": "parsePathParams()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L138",
+      "id": "src_spec_parsepathparams",
+      "community": 0,
+      "norm_label": "parsepathparams()"
+    },
+    {
+      "label": "extractProperties()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L148",
+      "id": "src_spec_extractproperties",
+      "community": 0,
+      "norm_label": "extractproperties()"
+    },
+    {
+      "label": "autoOperationId()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L165",
+      "id": "src_spec_autooperationid",
+      "community": 0,
+      "norm_label": "autooperationid()"
+    },
+    {
+      "label": "autoTags()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L184",
+      "id": "src_spec_autotags",
+      "community": 0,
+      "norm_label": "autotags()"
+    },
+    {
+      "label": "METHOD_ORDER",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L195",
+      "id": "src_spec_method_order",
+      "community": 0,
+      "norm_label": "method_order"
+    },
+    {
+      "label": "buildOpenAPISpec()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L203",
+      "id": "src_spec_buildopenapispec",
+      "community": 0,
+      "norm_label": "buildopenapispec()"
+    },
+    {
+      "label": "getOpenAPISpec()",
+      "file_type": "code",
+      "source_file": "src/spec.ts",
+      "source_location": "L413",
+      "id": "src_spec_getopenapispec",
+      "community": 0,
+      "norm_label": "getopenapispec()"
+    },
+    {
+      "label": "types.ts",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L1",
+      "id": "src_types_ts",
+      "community": 19,
+      "norm_label": "types.ts"
+    },
+    {
+      "label": "ArkTypeResult",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L1",
+      "id": "src_types_arktyperesult",
+      "community": 19,
+      "norm_label": "arktyperesult"
+    },
+    {
+      "label": "ArkTypeSchema",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L5",
+      "id": "src_types_arktypeschema",
+      "community": 19,
+      "norm_label": "arktypeschema"
+    },
+    {
+      "label": "Pagination",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L13",
+      "id": "src_types_pagination",
+      "community": 19,
+      "norm_label": "pagination"
+    },
+    {
+      "label": "FilterOperator",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L19",
+      "id": "src_types_filteroperator",
+      "community": 19,
+      "norm_label": "filteroperator"
+    },
+    {
+      "label": "FilterDef",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L31",
+      "id": "src_types_filterdef",
+      "community": 19,
+      "norm_label": "filterdef"
+    },
+    {
+      "label": "FilterFields",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L37",
+      "id": "src_types_filterfields",
+      "community": 19,
+      "norm_label": "filterfields"
+    },
+    {
+      "label": "HonoContext",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L50",
+      "id": "src_types_honocontext",
+      "community": 19,
+      "norm_label": "honocontext"
+    },
+    {
+      "label": "TypedContext",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L52",
+      "id": "src_types_typedcontext",
+      "community": 19,
+      "norm_label": "typedcontext"
+    },
+    {
+      "label": "SchemaObject",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L80",
+      "id": "src_types_schemaobject",
+      "community": 0,
+      "norm_label": "schemaobject"
+    },
+    {
+      "label": "InfoObject",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L82",
+      "id": "src_types_infoobject",
+      "community": 0,
+      "norm_label": "infoobject"
+    },
+    {
+      "label": "ServerObject",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L89",
+      "id": "src_types_serverobject",
+      "community": 19,
+      "norm_label": "serverobject"
+    },
+    {
+      "label": "ParameterObject",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L94",
+      "id": "src_types_parameterobject",
+      "community": 0,
+      "norm_label": "parameterobject"
+    },
+    {
+      "label": "MediaTypeObject",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L103",
+      "id": "src_types_mediatypeobject",
+      "community": 19,
+      "norm_label": "mediatypeobject"
+    },
+    {
+      "label": "RequestBodyObject",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L107",
+      "id": "src_types_requestbodyobject",
+      "community": 19,
+      "norm_label": "requestbodyobject"
+    },
+    {
+      "label": "ResponseObject",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L113",
+      "id": "src_types_responseobject",
+      "community": 19,
+      "norm_label": "responseobject"
+    },
+    {
+      "label": "ResponsesObject",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L118",
+      "id": "src_types_responsesobject",
+      "community": 0,
+      "norm_label": "responsesobject"
+    },
+    {
+      "label": "OperationObject",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L120",
+      "id": "src_types_operationobject",
+      "community": 0,
+      "norm_label": "operationobject"
+    },
+    {
+      "label": "PathItemObject",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L132",
+      "id": "src_types_pathitemobject",
+      "community": 0,
+      "norm_label": "pathitemobject"
+    },
+    {
+      "label": "PathsObject",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L143",
+      "id": "src_types_pathsobject",
+      "community": 0,
+      "norm_label": "pathsobject"
+    },
+    {
+      "label": "OpenAPIObject",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L145",
+      "id": "src_types_openapiobject",
+      "community": 0,
+      "norm_label": "openapiobject"
+    },
+    {
+      "label": "StatusCode",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L156",
+      "id": "src_types_statuscode",
+      "community": 19,
+      "norm_label": "statuscode"
+    },
+    {
+      "label": "ResponseValue",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L176",
+      "id": "src_types_responsevalue",
+      "community": 19,
+      "norm_label": "responsevalue"
+    },
+    {
+      "label": "RouteConfig",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L180",
+      "id": "src_types_routeconfig",
+      "community": 19,
+      "norm_label": "routeconfig"
+    },
+    {
+      "label": "RouteEntry",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L204",
+      "id": "src_types_routeentry",
+      "community": 0,
+      "norm_label": "routeentry"
+    },
+    {
+      "label": "RouteScanner",
+      "file_type": "code",
+      "source_file": "src/types.ts",
+      "source_location": "L210",
+      "id": "src_types_routescanner",
+      "community": 0,
+      "norm_label": "routescanner"
+    },
+    {
+      "label": "index.test.ts",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L1",
+      "id": "test_index_test_ts",
+      "community": 11,
+      "norm_label": "index.test.ts"
+    },
+    {
+      "label": "linkNodeModules()",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L13",
+      "id": "test_index_test_linknodemodules",
+      "community": 11,
+      "norm_label": "linknodemodules()"
+    },
+    {
+      "label": "handler",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L24",
+      "id": "test_index_test_handler",
+      "community": 11,
+      "norm_label": "handler"
+    },
+    {
+      "label": "meta",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L29",
+      "id": "test_index_test_meta",
+      "community": 11,
+      "norm_label": "meta"
+    },
+    {
+      "label": "Pet",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L56",
+      "id": "test_index_test_pet",
+      "community": 11,
+      "norm_label": "pet"
+    },
+    {
+      "label": "spec",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L85",
+      "id": "test_index_test_spec",
+      "community": 11,
+      "norm_label": "spec"
+    },
+    {
+      "label": "schema",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L163",
+      "id": "test_index_test_schema",
+      "community": 11,
+      "norm_label": "schema"
+    },
+    {
+      "label": "s",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L183",
+      "id": "test_index_test_s",
+      "community": 11,
+      "norm_label": "s"
+    },
+    {
+      "label": "app",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L328",
+      "id": "test_index_test_app",
+      "community": 11,
+      "norm_label": "app"
+    },
+    {
+      "label": "scanner",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L369",
+      "id": "test_index_test_scanner",
+      "community": 11,
+      "norm_label": "scanner"
+    },
+    {
+      "label": "entries",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L407",
+      "id": "test_index_test_entries",
+      "community": 11,
+      "norm_label": "entries"
+    },
+    {
+      "label": "cwd",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L521",
+      "id": "test_index_test_cwd",
+      "community": 11,
+      "norm_label": "cwd"
+    },
+    {
+      "label": "mockHtml()",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L595",
+      "id": "test_index_test_mockhtml",
+      "community": 11,
+      "norm_label": "mockhtml()"
+    },
+    {
+      "label": "divPos",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L656",
+      "id": "test_index_test_divpos",
+      "community": 11,
+      "norm_label": "divpos"
+    },
+    {
+      "label": "scriptPos",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L657",
+      "id": "test_index_test_scriptpos",
+      "community": 11,
+      "norm_label": "scriptpos"
+    },
+    {
+      "label": "body",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L996",
+      "id": "test_index_test_body",
+      "community": 11,
+      "norm_label": "body"
+    },
+    {
+      "label": "restore",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L1059",
+      "id": "test_index_test_restore",
+      "community": 11,
+      "norm_label": "restore"
+    },
+    {
+      "label": "q",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L1117",
+      "id": "test_index_test_q",
+      "community": 11,
+      "norm_label": "q"
+    },
+    {
+      "label": "{ page, limit }",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L1174",
+      "id": "test_index_test_page_limit",
+      "community": 11,
+      "norm_label": "{ page, limit }"
+    },
+    {
+      "label": "CreatePet",
+      "file_type": "code",
+      "source_file": "test/index.test.ts",
+      "source_location": "L1648",
+      "id": "test_index_test_createpet",
+      "community": 11,
+      "norm_label": "createpet"
+    },
+    {
       "label": "index.ts",
       "file_type": "code",
       "source_file": "index.ts",
       "source_location": "L1",
-      "id": "index_ts",
       "community": 7,
-      "norm_label": "index.ts"
+      "norm_label": "index.ts",
+      "id": "index_ts"
     },
     {
       "label": "pets",
       "file_type": "code",
       "source_file": "index.ts",
       "source_location": "L7",
-      "id": "pets_index_pets",
       "community": 7,
-      "norm_label": "pets"
+      "norm_label": "pets",
+      "id": "pets_index_pets"
     },
     {
       "label": "app",
       "file_type": "code",
       "source_file": "index.ts",
       "source_location": "L13",
-      "id": "pets_index_app",
       "community": 7,
-      "norm_label": "app"
+      "norm_label": "app",
+      "id": "pets_index_app"
     },
     {
       "label": "q",
       "file_type": "code",
       "source_file": "index.ts",
       "source_location": "L39",
-      "id": "pets_index_q",
       "community": 7,
-      "norm_label": "q"
+      "norm_label": "q",
+      "id": "pets_index_q"
     },
     {
       "label": "filtered",
       "file_type": "code",
       "source_file": "index.ts",
       "source_location": "L40",
-      "id": "pets_index_filtered",
       "community": 7,
-      "norm_label": "filtered"
+      "norm_label": "filtered",
+      "id": "pets_index_filtered"
     },
     {
       "label": "body",
       "file_type": "code",
       "source_file": "index.ts",
       "source_location": "L54",
-      "id": "pets_index_body",
       "community": 7,
-      "norm_label": "body"
+      "norm_label": "body",
+      "id": "pets_index_body"
     },
     {
       "label": "pet",
       "file_type": "code",
       "source_file": "index.ts",
       "source_location": "L55",
-      "id": "pets_index_pet",
       "community": 7,
-      "norm_label": "pet"
+      "norm_label": "pet",
+      "id": "pets_index_pet"
     },
     {
       "label": "idx",
       "file_type": "code",
       "source_file": "index.ts",
       "source_location": "L100",
-      "id": "pets_index_idx",
       "community": 7,
-      "norm_label": "idx"
+      "norm_label": "idx",
+      "id": "pets_index_idx"
     },
     {
       "label": "index.ts",
@@ -204,294 +1374,6 @@
       "id": "id_index_idx"
     },
     {
-      "label": "README.md",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L1",
-      "community": 9,
-      "norm_label": "readme.md",
-      "id": "readme_md"
-    },
-    {
-      "label": "peta-hono",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L1",
-      "community": 9,
-      "norm_label": "peta-hono",
-      "id": "peta_hono_readme_peta_hono"
-    },
-    {
-      "label": "Features",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L7",
-      "community": 9,
-      "norm_label": "features",
-      "id": "peta_hono_readme_features"
-    },
-    {
-      "label": "Install",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L18",
-      "community": 9,
-      "norm_label": "install",
-      "id": "peta_hono_readme_install"
-    },
-    {
-      "label": "code:bash (bun add peta-hono hono arktype)",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L20",
-      "community": 9,
-      "norm_label": "code:bash (bun add peta-hono hono arktype)",
-      "id": "peta_hono_readme_codeblock_1"
-    },
-    {
-      "label": "Usage",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L24",
-      "community": 9,
-      "norm_label": "usage",
-      "id": "peta_hono_readme_usage"
-    },
-    {
-      "label": "code:ts (import { Hono } from \"hono\";)",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L26",
-      "community": 9,
-      "norm_label": "code:ts (import { hono } from \"hono\";)",
-      "id": "peta_hono_readme_codeblock_2"
-    },
-    {
-      "label": "API",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L62",
-      "community": 9,
-      "norm_label": "api",
-      "id": "peta_hono_readme_api"
-    },
-    {
-      "label": "`route()` \u2014 chain API",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L64",
-      "community": 9,
-      "norm_label": "`route()` \u2014 chain api",
-      "id": "peta_hono_readme_route_chain_api"
-    },
-    {
-      "label": "code:ts (route())",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L68",
-      "community": 9,
-      "norm_label": "code:ts (route())",
-      "id": "peta_hono_readme_codeblock_3"
-    },
-    {
-      "label": "code:ts (.handle((c) => {)",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L97",
-      "community": 9,
-      "norm_label": "code:ts (.handle((c) => {)",
-      "id": "peta_hono_readme_codeblock_4"
-    },
-    {
-      "label": "`.paginated(options?)`",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L107",
-      "community": 9,
-      "norm_label": "`.paginated(options?)`",
-      "id": "peta_hono_readme_paginated_options"
-    },
-    {
-      "label": "code:ts (route())",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L111",
-      "community": 9,
-      "norm_label": "code:ts (route())",
-      "id": "peta_hono_readme_codeblock_5"
-    },
-    {
-      "label": "`.auth(scheme?)`",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L130",
-      "community": 9,
-      "norm_label": "`.auth(scheme?)`",
-      "id": "peta_hono_readme_auth_scheme"
-    },
-    {
-      "label": "code:ts (route())",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L134",
-      "community": 9,
-      "norm_label": "code:ts (route())",
-      "id": "peta_hono_readme_codeblock_6"
-    },
-    {
-      "label": "code:ts (getOpenAPISpec(app, info, undefined, {)",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L145",
-      "community": 9,
-      "norm_label": "code:ts (getopenapispec(app, info, undefined, {)",
-      "id": "peta_hono_readme_codeblock_7"
-    },
-    {
-      "label": "`getOpenAPISpec(app, info, scanner?, options?)`",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L156",
-      "community": 9,
-      "norm_label": "`getopenapispec(app, info, scanner?, options?)`",
-      "id": "peta_hono_readme_getopenapispec_app_info_scanner_options"
-    },
-    {
-      "label": "code:ts (getOpenAPISpec()",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L160",
-      "community": 9,
-      "norm_label": "code:ts (getopenapispec()",
-      "id": "peta_hono_readme_codeblock_8"
-    },
-    {
-      "label": "`serveScalarUI(options)`",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L171",
-      "community": 9,
-      "norm_label": "`servescalarui(options)`",
-      "id": "peta_hono_readme_servescalarui_options"
-    },
-    {
-      "label": "code:ts (serveScalarUI({)",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L175",
-      "community": 9,
-      "norm_label": "code:ts (servescalarui({)",
-      "id": "peta_hono_readme_codeblock_9"
-    },
-    {
-      "label": "`loadRoutes(app, dir, options?)`",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L187",
-      "community": 9,
-      "norm_label": "`loadroutes(app, dir, options?)`",
-      "id": "peta_hono_readme_loadroutes_app_dir_options"
-    },
-    {
-      "label": "code:ts (import { loadRoutes } from \"peta-hono\";)",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L193",
-      "community": 9,
-      "norm_label": "code:ts (import { loadroutes } from \"peta-hono\";)",
-      "id": "peta_hono_readme_codeblock_10"
-    },
-    {
-      "label": "code:block11 (routes/)",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L203",
-      "community": 9,
-      "norm_label": "code:block11 (routes/)",
-      "id": "peta_hono_readme_codeblock_11"
-    },
-    {
-      "label": "`setOnValidationError(handler)`",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L225",
-      "community": 9,
-      "norm_label": "`setonvalidationerror(handler)`",
-      "id": "peta_hono_readme_setonvalidationerror_handler"
-    },
-    {
-      "label": "code:ts (const restore = setOnValidationError((issues, c) => {)",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L231",
-      "community": 9,
-      "norm_label": "code:ts (const restore = setonvalidationerror((issues, c) => {)",
-      "id": "peta_hono_readme_codeblock_12"
-    },
-    {
-      "label": "code:ts (route())",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L243",
-      "community": 9,
-      "norm_label": "code:ts (route())",
-      "id": "peta_hono_readme_codeblock_13"
-    },
-    {
-      "label": "`StatusCode`",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L252",
-      "community": 9,
-      "norm_label": "`statuscode`",
-      "id": "peta_hono_readme_statuscode"
-    },
-    {
-      "label": "code:ts (import type { StatusCode } from \"peta-hono\";)",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L256",
-      "community": 9,
-      "norm_label": "code:ts (import type { statuscode } from \"peta-hono\";)",
-      "id": "peta_hono_readme_codeblock_14"
-    },
-    {
-      "label": "How it works",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L264",
-      "community": 9,
-      "norm_label": "how it works",
-      "id": "peta_hono_readme_how_it_works"
-    },
-    {
-      "label": "Build",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L272",
-      "community": 9,
-      "norm_label": "build",
-      "id": "peta_hono_readme_build"
-    },
-    {
-      "label": "code:bash (bun run build    # tsdown \u2192 dist/index.mjs + dist/index.d.mt)",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L274",
-      "community": 9,
-      "norm_label": "code:bash (bun run build    # tsdown \u2192 dist/index.mjs + dist/index.d.mt)",
-      "id": "peta_hono_readme_codeblock_15"
-    },
-    {
-      "label": "License",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L279",
-      "community": 9,
-      "norm_label": "license",
-      "id": "peta_hono_readme_license"
-    },
-    {
       "label": "loader.ts",
       "file_type": "code",
       "source_file": "src/loader.ts",
@@ -535,312 +1417,6 @@
       "community": 14,
       "norm_label": "loadroutes()",
       "id": "src_loader_loadroutes"
-    },
-    {
-      "label": "index.test.ts",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L1",
-      "community": 11,
-      "norm_label": "index.test.ts",
-      "id": "test_index_test_ts"
-    },
-    {
-      "label": "linkNodeModules()",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L13",
-      "community": 11,
-      "norm_label": "linknodemodules()",
-      "id": "test_index_test_linknodemodules"
-    },
-    {
-      "label": "handler",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L24",
-      "community": 11,
-      "norm_label": "handler",
-      "id": "test_index_test_handler"
-    },
-    {
-      "label": "meta",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L29",
-      "community": 11,
-      "norm_label": "meta",
-      "id": "test_index_test_meta"
-    },
-    {
-      "label": "Pet",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L56",
-      "community": 11,
-      "norm_label": "pet",
-      "id": "test_index_test_pet"
-    },
-    {
-      "label": "spec",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L85",
-      "community": 11,
-      "norm_label": "spec",
-      "id": "test_index_test_spec"
-    },
-    {
-      "label": "schema",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L163",
-      "community": 11,
-      "norm_label": "schema",
-      "id": "test_index_test_schema"
-    },
-    {
-      "label": "s",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L183",
-      "community": 11,
-      "norm_label": "s",
-      "id": "test_index_test_s"
-    },
-    {
-      "label": "app",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L328",
-      "community": 11,
-      "norm_label": "app",
-      "id": "test_index_test_app"
-    },
-    {
-      "label": "scanner",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L369",
-      "community": 11,
-      "norm_label": "scanner",
-      "id": "test_index_test_scanner"
-    },
-    {
-      "label": "entries",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L407",
-      "community": 11,
-      "norm_label": "entries",
-      "id": "test_index_test_entries"
-    },
-    {
-      "label": "cwd",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L521",
-      "community": 11,
-      "norm_label": "cwd",
-      "id": "test_index_test_cwd"
-    },
-    {
-      "label": "mockHtml()",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L595",
-      "community": 11,
-      "norm_label": "mockhtml()",
-      "id": "test_index_test_mockhtml"
-    },
-    {
-      "label": "divPos",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L656",
-      "community": 11,
-      "norm_label": "divpos",
-      "id": "test_index_test_divpos"
-    },
-    {
-      "label": "scriptPos",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L657",
-      "community": 11,
-      "norm_label": "scriptpos",
-      "id": "test_index_test_scriptpos"
-    },
-    {
-      "label": "body",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L996",
-      "community": 11,
-      "norm_label": "body",
-      "id": "test_index_test_body"
-    },
-    {
-      "label": "restore",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L1059",
-      "community": 11,
-      "norm_label": "restore",
-      "id": "test_index_test_restore"
-    },
-    {
-      "label": "q",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L1117",
-      "community": 11,
-      "norm_label": "q",
-      "id": "test_index_test_q"
-    },
-    {
-      "label": "{ page, limit }",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L1174",
-      "community": 11,
-      "norm_label": "{ page, limit }",
-      "id": "test_index_test_page_limit"
-    },
-    {
-      "label": "CreatePet",
-      "file_type": "code",
-      "source_file": "test/index.test.ts",
-      "source_location": "L1411",
-      "community": 11,
-      "norm_label": "createpet",
-      "id": "test_index_test_createpet"
-    },
-    {
-      "label": "spec.ts",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L1",
-      "community": 0,
-      "norm_label": "spec.ts",
-      "id": "src_spec_ts"
-    },
-    {
-      "label": "isArkType()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L15",
-      "community": 0,
-      "norm_label": "isarktype()",
-      "id": "src_spec_isarktype"
-    },
-    {
-      "label": "toOpenAPISchema()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L19",
-      "community": 0,
-      "norm_label": "toopenapischema()",
-      "id": "src_spec_toopenapischema"
-    },
-    {
-      "label": "mapContentSchemas()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L43",
-      "community": 0,
-      "norm_label": "mapcontentschemas()",
-      "id": "src_spec_mapcontentschemas"
-    },
-    {
-      "label": "normalizeResponse()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L80",
-      "community": 0,
-      "norm_label": "normalizeresponse()",
-      "id": "src_spec_normalizeresponse"
-    },
-    {
-      "label": "normalizeRequestBody()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L110",
-      "community": 0,
-      "norm_label": "normalizerequestbody()",
-      "id": "src_spec_normalizerequestbody"
-    },
-    {
-      "label": "honoPathToOpenAPI()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L134",
-      "community": 0,
-      "norm_label": "honopathtoopenapi()",
-      "id": "src_spec_honopathtoopenapi"
-    },
-    {
-      "label": "parsePathParams()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L138",
-      "community": 0,
-      "norm_label": "parsepathparams()",
-      "id": "src_spec_parsepathparams"
-    },
-    {
-      "label": "extractProperties()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L148",
-      "community": 0,
-      "norm_label": "extractproperties()",
-      "id": "src_spec_extractproperties"
-    },
-    {
-      "label": "autoOperationId()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L165",
-      "community": 0,
-      "norm_label": "autooperationid()",
-      "id": "src_spec_autooperationid"
-    },
-    {
-      "label": "autoTags()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L184",
-      "community": 0,
-      "norm_label": "autotags()",
-      "id": "src_spec_autotags"
-    },
-    {
-      "label": "METHOD_ORDER",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L195",
-      "community": 0,
-      "norm_label": "method_order",
-      "id": "src_spec_method_order"
-    },
-    {
-      "label": "buildOpenAPISpec()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L203",
-      "community": 0,
-      "norm_label": "buildopenapispec()",
-      "id": "src_spec_buildopenapispec"
-    },
-    {
-      "label": "getOpenAPISpec()",
-      "file_type": "code",
-      "source_file": "src/spec.ts",
-      "source_location": "L367",
-      "community": 0,
-      "norm_label": "getopenapispec()",
-      "id": "src_spec_getopenapispec"
     },
     {
       "label": "opencode.json",
@@ -910,7 +1486,7 @@
       "file_type": "code",
       "source_file": "examples/structured/index.ts",
       "source_location": "L1",
-      "community": 8,
+      "community": 4,
       "norm_label": "index.ts",
       "id": "examples_structured_index_ts"
     },
@@ -919,7 +1495,7 @@
       "file_type": "code",
       "source_file": "examples/structured/index.ts",
       "source_location": "L5",
-      "community": 8,
+      "community": 4,
       "norm_label": "app",
       "id": "structured_index_app"
     },
@@ -928,7 +1504,7 @@
       "file_type": "code",
       "source_file": "examples/structured/index.ts",
       "source_location": "L17",
-      "community": 8,
+      "community": 4,
       "norm_label": "info",
       "id": "structured_index_info"
     },
@@ -1819,7 +2395,7 @@
       "file_type": "code",
       "source_file": "src/index.ts",
       "source_location": "L1",
-      "community": 8,
+      "community": 4,
       "norm_label": "index.ts",
       "id": "src_index_ts"
     },
@@ -1849,429 +2425,6 @@
       "community": 0,
       "norm_label": "honoscanner",
       "id": "src_hono_scanner_honoscanner"
-    },
-    {
-      "label": "types.ts",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L1",
-      "community": 0,
-      "norm_label": "types.ts",
-      "id": "src_types_ts"
-    },
-    {
-      "label": "ArkTypeResult",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L1",
-      "community": 0,
-      "norm_label": "arktyperesult",
-      "id": "src_types_arktyperesult"
-    },
-    {
-      "label": "ArkTypeSchema",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L5",
-      "community": 11,
-      "norm_label": "arktypeschema",
-      "id": "src_types_arktypeschema"
-    },
-    {
-      "label": "TypedContext",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L13",
-      "community": 11,
-      "norm_label": "typedcontext",
-      "id": "src_types_typedcontext"
-    },
-    {
-      "label": "SchemaObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L24",
-      "community": 0,
-      "norm_label": "schemaobject",
-      "id": "src_types_schemaobject"
-    },
-    {
-      "label": "InfoObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L26",
-      "community": 0,
-      "norm_label": "infoobject",
-      "id": "src_types_infoobject"
-    },
-    {
-      "label": "ServerObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L33",
-      "community": 0,
-      "norm_label": "serverobject",
-      "id": "src_types_serverobject"
-    },
-    {
-      "label": "ParameterObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L38",
-      "community": 0,
-      "norm_label": "parameterobject",
-      "id": "src_types_parameterobject"
-    },
-    {
-      "label": "MediaTypeObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L47",
-      "community": 0,
-      "norm_label": "mediatypeobject",
-      "id": "src_types_mediatypeobject"
-    },
-    {
-      "label": "RequestBodyObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L51",
-      "community": 0,
-      "norm_label": "requestbodyobject",
-      "id": "src_types_requestbodyobject"
-    },
-    {
-      "label": "ResponseObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L57",
-      "community": 0,
-      "norm_label": "responseobject",
-      "id": "src_types_responseobject"
-    },
-    {
-      "label": "ResponsesObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L62",
-      "community": 0,
-      "norm_label": "responsesobject",
-      "id": "src_types_responsesobject"
-    },
-    {
-      "label": "OperationObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L64",
-      "community": 0,
-      "norm_label": "operationobject",
-      "id": "src_types_operationobject"
-    },
-    {
-      "label": "PathItemObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L75",
-      "community": 0,
-      "norm_label": "pathitemobject",
-      "id": "src_types_pathitemobject"
-    },
-    {
-      "label": "PathsObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L86",
-      "community": 0,
-      "norm_label": "pathsobject",
-      "id": "src_types_pathsobject"
-    },
-    {
-      "label": "OpenAPIObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L88",
-      "community": 0,
-      "norm_label": "openapiobject",
-      "id": "src_types_openapiobject"
-    },
-    {
-      "label": "StatusCode",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L99",
-      "community": 0,
-      "norm_label": "statuscode",
-      "id": "src_types_statuscode"
-    },
-    {
-      "label": "ResponseValue",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L119",
-      "community": 0,
-      "norm_label": "responsevalue",
-      "id": "src_types_responsevalue"
-    },
-    {
-      "label": "RouteConfig",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L123",
-      "community": 11,
-      "norm_label": "routeconfig",
-      "id": "src_types_routeconfig"
-    },
-    {
-      "label": "RouteEntry",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L142",
-      "community": 0,
-      "norm_label": "routeentry",
-      "id": "src_types_routeentry"
-    },
-    {
-      "label": "RouteScanner",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": "L148",
-      "community": 0,
-      "norm_label": "routescanner",
-      "id": "src_types_routescanner"
-    },
-    {
-      "label": "route.ts",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L1",
-      "community": 11,
-      "norm_label": "route.ts",
-      "id": "src_route_ts"
-    },
-    {
-      "label": "OPENAPI_META",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L5",
-      "community": 11,
-      "norm_label": "openapi_meta",
-      "id": "src_route_openapi_meta"
-    },
-    {
-      "label": "HandlerWithMeta",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L7",
-      "community": 11,
-      "norm_label": "handlerwithmeta",
-      "id": "src_route_handlerwithmeta"
-    },
-    {
-      "label": "ValidationErrorHandler",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L14",
-      "community": 11,
-      "norm_label": "validationerrorhandler",
-      "id": "src_route_validationerrorhandler"
-    },
-    {
-      "label": "onValidationError()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L19",
-      "community": 11,
-      "norm_label": "onvalidationerror()",
-      "id": "src_route_onvalidationerror"
-    },
-    {
-      "label": "setOnValidationError()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L24",
-      "community": 11,
-      "norm_label": "setonvalidationerror()",
-      "id": "src_route_setonvalidationerror"
-    },
-    {
-      "label": "createValidator()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L35",
-      "community": 13,
-      "norm_label": "createvalidator()",
-      "id": "src_route_createvalidator"
-    },
-    {
-      "label": "RouteBuilder",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L63",
-      "community": 13,
-      "norm_label": "routebuilder",
-      "id": "src_route_routebuilder"
-    },
-    {
-      "label": ".summary()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L85",
-      "community": 13,
-      "norm_label": ".summary()",
-      "id": "src_route_routebuilder_summary"
-    },
-    {
-      "label": ".description()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L90",
-      "community": 13,
-      "norm_label": ".description()",
-      "id": "src_route_routebuilder_description"
-    },
-    {
-      "label": ".operationId()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L95",
-      "community": 13,
-      "norm_label": ".operationid()",
-      "id": "src_route_routebuilder_operationid"
-    },
-    {
-      "label": ".tags()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L100",
-      "community": 13,
-      "norm_label": ".tags()",
-      "id": "src_route_routebuilder_tags"
-    },
-    {
-      "label": ".deprecated()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L105",
-      "community": 13,
-      "norm_label": ".deprecated()",
-      "id": "src_route_routebuilder_deprecated"
-    },
-    {
-      "label": ".requestBody()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L110",
-      "community": 13,
-      "norm_label": ".requestbody()",
-      "id": "src_route_routebuilder_requestbody"
-    },
-    {
-      "label": ".query()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L115",
-      "community": 13,
-      "norm_label": ".query()",
-      "id": "src_route_routebuilder_query"
-    },
-    {
-      "label": ".params()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L120",
-      "community": 13,
-      "norm_label": ".params()",
-      "id": "src_route_routebuilder_params"
-    },
-    {
-      "label": ".headers()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L125",
-      "community": 13,
-      "norm_label": ".headers()",
-      "id": "src_route_routebuilder_headers"
-    },
-    {
-      "label": ".response()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L130",
-      "community": 13,
-      "norm_label": ".response()",
-      "id": "src_route_routebuilder_response"
-    },
-    {
-      "label": ".onValidationError()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L138",
-      "community": 13,
-      "norm_label": ".onvalidationerror()",
-      "id": "src_route_routebuilder_onvalidationerror"
-    },
-    {
-      "label": ".handle()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L143",
-      "community": 13,
-      "norm_label": ".handle()",
-      "id": "src_route_routebuilder_handle"
-    },
-    {
-      "label": ".buildValidators()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L155",
-      "community": 13,
-      "norm_label": ".buildvalidators()",
-      "id": "src_route_routebuilder_buildvalidators"
-    },
-    {
-      "label": ".buildRouteConfig()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L168",
-      "community": 13,
-      "norm_label": ".buildrouteconfig()",
-      "id": "src_route_routebuilder_buildrouteconfig"
-    },
-    {
-      "label": ".composeHandler()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L178",
-      "community": 13,
-      "norm_label": ".composehandler()",
-      "id": "src_route_routebuilder_composehandler"
-    },
-    {
-      "label": ".attachRouteMeta()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L197",
-      "community": 13,
-      "norm_label": ".attachroutemeta()",
-      "id": "src_route_routebuilder_attachroutemeta"
-    },
-    {
-      "label": "route()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L209",
-      "community": 11,
-      "norm_label": "route()",
-      "id": "src_route_route"
-    },
-    {
-      "label": "getRouteMeta()",
-      "file_type": "code",
-      "source_file": "src/route.ts",
-      "source_location": "L218",
-      "community": 11,
-      "norm_label": "getroutemeta()",
-      "id": "src_route_getroutemeta"
     },
     {
       "label": "types-test.ts",
@@ -2647,7 +2800,7 @@
       "file_type": "code",
       "source_file": "examples/structured/routes/species/index.ts",
       "source_location": "L1",
-      "community": 8,
+      "community": 4,
       "norm_label": "index.ts",
       "id": "examples_structured_routes_species_index_ts"
     },
@@ -2656,7 +2809,7 @@
       "file_type": "code",
       "source_file": "examples/structured/routes/species/index.ts",
       "source_location": "L5",
-      "community": 8,
+      "community": 4,
       "norm_label": "app",
       "id": "species_index_app"
     },
@@ -2665,7 +2818,7 @@
       "file_type": "code",
       "source_file": "examples/structured/routes/species/index.ts",
       "source_location": "L8",
-      "community": 8,
+      "community": 4,
       "norm_label": "species",
       "id": "species_index_species"
     },
@@ -2674,7 +2827,7 @@
       "file_type": "code",
       "source_file": "examples/structured/routes/species/index.ts",
       "source_location": "L46",
-      "community": 8,
+      "community": 4,
       "norm_label": "body",
       "id": "species_index_body"
     },
@@ -2683,7 +2836,7 @@
       "file_type": "code",
       "source_file": "examples/structured/routes/species/index.ts",
       "source_location": "L47",
-      "community": 8,
+      "community": 4,
       "norm_label": "entry",
       "id": "species_index_entry"
     },
@@ -2692,7 +2845,7 @@
       "file_type": "code",
       "source_file": "examples/structured/routes/species/schema.ts",
       "source_location": "L1",
-      "community": 8,
+      "community": 4,
       "norm_label": "schema.ts",
       "id": "examples_structured_routes_species_schema_ts"
     },
@@ -2701,7 +2854,7 @@
       "file_type": "code",
       "source_file": "examples/structured/routes/species/schema.ts",
       "source_location": "L3",
-      "community": 8,
+      "community": 4,
       "norm_label": "species",
       "id": "species_schema_species"
     },
@@ -2710,7 +2863,7 @@
       "file_type": "code",
       "source_file": "examples/structured/routes/species/schema.ts",
       "source_location": "L8",
-      "community": 8,
+      "community": 4,
       "norm_label": "createspecies",
       "id": "species_schema_createspecies"
     },
@@ -2845,7 +2998,7 @@
       "file_type": "code",
       "source_file": "src/schemas.ts",
       "source_location": "L1",
-      "community": 0,
+      "community": 19,
       "norm_label": "schemas.ts",
       "id": "src_schemas_ts"
     },
@@ -2854,7 +3007,7 @@
       "file_type": "code",
       "source_file": "src/schemas.ts",
       "source_location": "L4",
-      "community": 0,
+      "community": 19,
       "norm_label": "isarktype()",
       "id": "src_schemas_isarktype"
     },
@@ -2863,7 +3016,7 @@
       "file_type": "code",
       "source_file": "src/schemas.ts",
       "source_location": "L12",
-      "community": 0,
+      "community": 19,
       "norm_label": "toopenapischema()",
       "id": "src_schemas_toopenapischema"
     },
@@ -2879,97 +3032,6 @@
       "community": 1,
       "norm_label": "peta-hono",
       "id": "peta_hono_package"
-    },
-    {
-      "label": "RouteConfig",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 1,
-      "norm_label": "routeconfig",
-      "id": "types_RouteConfig"
-    },
-    {
-      "label": "RouteEntry",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 1,
-      "norm_label": "routeentry",
-      "id": "types_RouteEntry"
-    },
-    {
-      "label": "RouteScanner",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 1,
-      "norm_label": "routescanner",
-      "id": "types_RouteScanner"
-    },
-    {
-      "label": "StatusCode",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 1,
-      "norm_label": "statuscode",
-      "id": "types_StatusCode"
-    },
-    {
-      "label": "InfoObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 1,
-      "norm_label": "infoobject",
-      "id": "types_InfoObject"
-    },
-    {
-      "label": "OpenAPIObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 1,
-      "norm_label": "openapiobject",
-      "id": "types_OpenAPIObject"
-    },
-    {
-      "label": "SchemaObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 1,
-      "norm_label": "schemaobject",
-      "id": "types_SchemaObject"
     },
     {
       "label": "honoScanner",
@@ -3087,408 +3149,9 @@
       "community": 18,
       "norm_label": "typescript config",
       "id": "tsconfig_typescript"
-    },
-    {
-      "label": "ParameterObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 24,
-      "norm_label": "parameterobject",
-      "id": "types_ParameterObject"
-    },
-    {
-      "label": "PathItemObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 25,
-      "norm_label": "pathitemobject",
-      "id": "types_PathItemObject"
-    },
-    {
-      "label": "OperationObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 19,
-      "norm_label": "operationobject",
-      "id": "types_OperationObject"
-    },
-    {
-      "label": "ResponsesObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 20,
-      "norm_label": "responsesobject",
-      "id": "types_ResponsesObject"
-    },
-    {
-      "label": "ResponseObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 21,
-      "norm_label": "responseobject",
-      "id": "types_ResponseObject"
-    },
-    {
-      "label": "RequestBodyObject",
-      "file_type": "code",
-      "source_file": "src/types.ts",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "community": 22,
-      "norm_label": "requestbodyobject",
-      "id": "types_RequestBodyObject"
     }
   ],
   "links": [
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "pets_schema_createpet"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "pets_schema_listpetsquery"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "pets_schema_pet"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L4",
-      "weight": 1.0,
-      "source": "index_ts",
-      "target": "pets_schema_updatepet",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L6",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "pets_index_pets"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L12",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "pets_index_app"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L38",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "pets_index_q"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L39",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "pets_index_filtered"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L53",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "pets_index_body"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L54",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "pets_index_pet"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L100",
-      "weight": 1.0,
-      "source": "index_ts",
-      "target": "pets_index_idx",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/comments/index.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "id_comments_index_ts",
-      "target": "index_ts"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/index.ts",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "id_index_ts",
-      "target": "index_ts"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "src_index_ts"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "peta_hono_index_app"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L7",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "peta_hono_index_pet"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L16",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "peta_hono_index_pets"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L33",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "peta_hono_index_all"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L37",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "peta_hono_index_limit"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L38",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "peta_hono_index_offset"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "index.ts",
-      "source_location": "L54",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "index_ts",
-      "target": "peta_hono_index_info"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/comments/index.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "id_comments_index_ts",
-      "target": "pets_index_pets"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/index.ts",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "id_index_ts",
-      "target": "pets_index_pets"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/comments/index.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "id_comments_index_ts",
-      "target": "comments_index_app"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/comments/index.ts",
-      "source_location": "L30",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "id_comments_index_ts",
-      "target": "comments_index_pet"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/index.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "id_index_ts",
-      "target": "pets_schema_pet"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/index.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "id_index_ts",
-      "target": "pets_schema_updatepet"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/index.ts",
-      "source_location": "L7",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "id_index_ts",
-      "target": "id_index_app"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/index.ts",
-      "source_location": "L31",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "id_index_ts",
-      "target": "id_index_pet"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/index.ts",
-      "source_location": "L33",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "id_index_ts",
-      "target": "id_index_body"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "[id]/index.ts",
-      "source_location": "L48",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "id_index_ts",
-      "target": "id_index_idx"
-    },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
@@ -3693,6 +3356,36 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
+      "source_location": "L159",
+      "weight": 1.0,
+      "source": "peta_hono_readme_route_chain_api",
+      "target": "peta_hono_readme_filter_name_schema_options",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L188",
+      "weight": 1.0,
+      "source": "peta_hono_readme_route_chain_api",
+      "target": "peta_hono_readme_sort_fields",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L200",
+      "weight": 1.0,
+      "source": "peta_hono_readme_route_chain_api",
+      "target": "peta_hono_readme_include_relations",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
       "source_location": "L110",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -3773,6 +3466,16 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
+      "source_location": "L163",
+      "weight": 1.0,
+      "source": "peta_hono_readme_filter_name_schema_options",
+      "target": "peta_hono_readme_codeblock_8",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
       "source_location": "L160",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -3788,6 +3491,16 @@
       "confidence_score": 1.0,
       "source": "peta_hono_readme_loadroutes_app_dir_options",
       "target": "peta_hono_readme_codeblock_8"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L192",
+      "weight": 1.0,
+      "source": "peta_hono_readme_sort_fields",
+      "target": "peta_hono_readme_codeblock_9",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -3823,21 +3536,21 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L193",
+      "source_location": "L204",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "peta_hono_readme_loadroutes_app_dir_options",
-      "target": "peta_hono_readme_codeblock_10"
+      "source": "peta_hono_readme_include_relations",
+      "target": "peta_hono_readme_codeblock_10",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L203",
+      "source_location": "L193",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "peta_hono_readme_loadroutes_app_dir_options",
-      "target": "peta_hono_readme_codeblock_11"
+      "target": "peta_hono_readme_codeblock_10"
     },
     {
       "relation": "contains",
@@ -3858,6 +3571,26 @@
       "confidence_score": 1.0,
       "source": "peta_hono_readme_statuscode",
       "target": "peta_hono_readme_codeblock_10"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L216",
+      "weight": 1.0,
+      "source": "peta_hono_readme_getopenapispec_app_info_scanner_options",
+      "target": "peta_hono_readme_codeblock_11",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L203",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "peta_hono_readme_loadroutes_app_dir_options",
+      "target": "peta_hono_readme_codeblock_11"
     },
     {
       "relation": "contains",
@@ -3895,19 +3628,19 @@
       "source_file": "README.md",
       "source_location": "L231",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "peta_hono_readme_setonvalidationerror_handler",
-      "target": "peta_hono_readme_codeblock_12"
+      "source": "peta_hono_readme_servescalarui_options",
+      "target": "peta_hono_readme_codeblock_12",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L243",
+      "source_location": "L231",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "peta_hono_readme_setonvalidationerror_handler",
-      "target": "peta_hono_readme_codeblock_13"
+      "target": "peta_hono_readme_codeblock_12"
     },
     {
       "relation": "contains",
@@ -3933,6 +3666,36 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
+      "source_location": "L249",
+      "weight": 1.0,
+      "source": "peta_hono_readme_loadroutes_app_dir_options",
+      "target": "peta_hono_readme_codeblock_13",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L259",
+      "weight": 1.0,
+      "source": "peta_hono_readme_loadroutes_app_dir_options",
+      "target": "peta_hono_readme_codeblock_14",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L243",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "peta_hono_readme_setonvalidationerror_handler",
+      "target": "peta_hono_readme_codeblock_13"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
       "source_location": "L235",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -3953,6 +3716,26 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
+      "source_location": "L287",
+      "weight": 1.0,
+      "source": "peta_hono_readme_setonvalidationerror_handler",
+      "target": "peta_hono_readme_codeblock_15",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L299",
+      "weight": 1.0,
+      "source": "peta_hono_readme_setonvalidationerror_handler",
+      "target": "peta_hono_readme_codeblock_16",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
       "source_location": "L274",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -3962,86 +3745,232 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "src/loader.ts",
-      "source_location": "L15",
+      "source_file": "README.md",
+      "source_location": "L312",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_loader_ts",
-      "target": "src_loader_topathsegment"
+      "source": "peta_hono_readme_statuscode",
+      "target": "peta_hono_readme_codeblock_17",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "src/loader.ts",
-      "source_location": "L20",
+      "source_file": "README.md",
+      "source_location": "L330",
       "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_loader_ts",
-      "target": "src_loader_hasindex"
+      "source": "peta_hono_readme_build",
+      "target": "peta_hono_readme_codeblock_18",
+      "confidence_score": 1.0
     },
     {
-      "relation": "contains",
+      "relation": "imports_from",
+      "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "src/loader.ts",
-      "source_location": "L36",
+      "source_file": "src/route.ts",
+      "source_location": "L3",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "src_loader_ts",
-      "target": "src_loader_walkdir"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/loader.ts",
-      "source_location": "L18",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_loader_ts",
-      "target": "src_loader_loadroutes"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/loader.ts",
-      "source_location": "L53",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_loader_walkdir",
-      "target": "src_loader_topathsegment"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/loader.ts",
-      "source_location": "L55",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_loader_walkdir",
-      "target": "src_loader_hasindex"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/loader.ts",
-      "source_location": "L134",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_loader_loadroutes",
-      "target": "src_loader_walkdir"
+      "source": "src_route_ts",
+      "target": "src_types_ts"
     },
     {
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_ts",
+      "target": "src_types_arktypeschema"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_route_ts",
+      "target": "src_types_filterdef",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_route_ts",
+      "target": "src_types_filterfields",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_route_ts",
+      "target": "src_types_filteroperator",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "source": "src_route_ts",
+      "target": "src_types_pagination",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_ts",
+      "target": "src_types_routeconfig"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_ts",
+      "target": "src_types_typedcontext"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_ts",
+      "target": "src_route_openapi_meta"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_ts",
+      "target": "src_route_handlerwithmeta"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "src_route_ts",
+      "target": "src_route_paginationoptions",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_ts",
+      "target": "src_route_validationerrorhandler"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L23",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_ts",
+      "target": "src_route_onvalidationerror"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L27",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_ts",
+      "target": "src_route_setonvalidationerror"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L58",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_ts",
+      "target": "src_route_createvalidator"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L63",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_ts",
+      "target": "src_route_routebuilder"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L209",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_ts",
+      "target": "src_route_route"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L130",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_ts",
+      "target": "src_route_getroutemeta"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
       "source_file": "test/index.test.ts",
-      "source_location": "L4",
+      "source_location": "L6",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "test_index_test_ts",
-      "target": "src_hono_scanner_honoscanner"
+      "target": "src_route_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hono-scanner.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_hono_scanner_ts",
+      "target": "src_route_ts"
     },
     {
       "relation": "imports",
@@ -4052,7 +3981,272 @@
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "test_index_test_ts",
-      "target": "src_route_getroutemeta"
+      "target": "src_route_setonvalidationerror"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L162",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder_buildvalidators",
+      "target": "src_route_createvalidator"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L85",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_summary"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L90",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_description"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L95",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_operationid"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L100",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_tags"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L105",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_deprecated"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L110",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_requestbody"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L115",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_query"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L120",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_params"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L125",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_headers"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L130",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_response"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L176",
+      "weight": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_auth",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L183",
+      "weight": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_filter",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L211",
+      "weight": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_sort",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L227",
+      "weight": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_include",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L138",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_onvalidationerror"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L248",
+      "weight": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_paginated",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L143",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_handle"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L155",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_buildvalidators"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L168",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_buildrouteconfig"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L178",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_composehandler"
+    },
+    {
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L197",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder",
+      "target": "src_route_routebuilder_attachroutemeta"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L147",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder_handle",
+      "target": "src_route_routebuilder_buildvalidators"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L148",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder_handle",
+      "target": "src_route_routebuilder_buildrouteconfig"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L151",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder_handle",
+      "target": "src_route_routebuilder_composehandler"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/route.ts",
+      "source_location": "L152",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_route_routebuilder_handle",
+      "target": "src_route_routebuilder_attachroutemeta"
     },
     {
       "relation": "imports",
@@ -4074,329 +4268,18 @@
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "test_index_test_ts",
-      "target": "src_route_setonvalidationerror"
+      "target": "src_route_getroutemeta"
     },
     {
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L11",
+      "source_file": "src/hono-scanner.ts",
+      "source_location": "L1",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_scalar_servescalarui"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L12",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_spec_buildopenapispec"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L12",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_spec_getopenapispec"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L13",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_types_routescanner"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L13",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_linknodemodules"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L499",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_handler"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L73",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_meta"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L942",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_pet"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L963",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_spec"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L166",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_schema"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L964",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_s"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L941",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_app"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L374",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_scanner"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L426",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_entries"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L569",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_cwd"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L465",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_mockhtml"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L513",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_divpos"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L514",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_scriptpos"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L792",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_body"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L875",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_restore"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L1120",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_q"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L1047",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_page_limit"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L943",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "test_index_test_createpet"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L9",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_spec_ts"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L11",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_scalar_ts"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_index_ts"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L4",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_hono_scanner_ts"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L13",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_types_ts"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L6",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_ts",
-      "target": "src_route_ts"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "test/index.test.ts",
-      "source_location": "L15",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "test_index_test_linknodemodules",
-      "target": "test_index_test_cwd"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "INFERRED",
-      "confidence_score": 0.8,
-      "source_file": "src/spec.ts",
-      "source_location": "L163",
-      "weight": 1.0,
-      "source": "src_spec_buildopenapispec",
-      "target": "test_index_test_s"
+      "source": "src_hono_scanner_ts",
+      "target": "src_route_getroutemeta"
     },
     {
       "relation": "imports",
@@ -4408,6 +4291,17 @@
       "confidence_score": 1.0,
       "source": "src_spec_ts",
       "target": "src_hono_scanner_honoscanner"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/spec.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_spec_ts",
+      "target": "src_types_ts"
     },
     {
       "relation": "imports",
@@ -4653,23 +4547,23 @@
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "src/spec.ts",
-      "source_location": "L1",
+      "source_file": "test/index.test.ts",
+      "source_location": "L9",
       "weight": 1.0,
       "confidence_score": 1.0,
-      "source": "src_spec_ts",
-      "target": "src_hono_scanner_ts"
+      "source": "test_index_test_ts",
+      "target": "src_spec_ts"
     },
     {
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/spec.ts",
-      "source_location": "L2",
+      "source_location": "L1",
       "weight": 1.0,
       "confidence_score": 1.0,
       "source": "src_spec_ts",
-      "target": "src_types_ts"
+      "target": "src_hono_scanner_ts"
     },
     {
       "relation": "calls",
@@ -4904,6 +4798,28 @@
       "target": "src_spec_buildopenapispec"
     },
     {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_spec_buildopenapispec"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "INFERRED",
+      "confidence_score": 0.8,
+      "source_file": "src/spec.ts",
+      "source_location": "L163",
+      "weight": 1.0,
+      "source": "src_spec_buildopenapispec",
+      "target": "test_index_test_s"
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "spec.ts",
@@ -4914,6 +4830,17 @@
       "target": "src_spec_buildopenapispec"
     },
     {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_spec_getopenapispec"
+    },
+    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "spec.ts",
@@ -4922,6 +4849,1093 @@
       "confidence_score": 1.0,
       "source": "spec_ts",
       "target": "src_spec_getopenapispec"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_arktyperesult"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_arktypeschema"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_pagination",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L19",
+      "weight": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_filteroperator",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L31",
+      "weight": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_filterdef",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L37",
+      "weight": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_filterfields",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L50",
+      "weight": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_honocontext",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_typedcontext"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_schemaobject"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_infoobject"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_serverobject"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_parameterobject"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L24",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_mediatypeobject"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L28",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_requestbodyobject"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_responseobject"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_responsesobject"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L41",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_operationobject"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L52",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_pathitemobject"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L63",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_pathsobject"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L65",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_openapiobject"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L76",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_statuscode"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L96",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_responsevalue"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L101",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_routeconfig"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L120",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_routeentry"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/types.ts",
+      "source_location": "L126",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_types_ts",
+      "target": "src_types_routescanner"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_types_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hono-scanner.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_hono_scanner_ts",
+      "target": "src_types_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/schemas.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_schemas_ts",
+      "target": "src_types_ts"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "spec.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "spec_ts",
+      "target": "src_types_schemaobject"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/schemas.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_schemas_ts",
+      "target": "src_types_schemaobject"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "spec.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "spec_ts",
+      "target": "src_types_infoobject"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "spec.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "spec_ts",
+      "target": "src_types_parameterobject"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "spec.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "spec_ts",
+      "target": "src_types_responsesobject"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "spec.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "spec_ts",
+      "target": "src_types_operationobject"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "spec.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "spec_ts",
+      "target": "src_types_pathitemobject"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "spec.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "spec_ts",
+      "target": "src_types_pathsobject"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "spec.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "spec_ts",
+      "target": "src_types_openapiobject"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hono-scanner.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_hono_scanner_ts",
+      "target": "src_types_routeentry"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "spec.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "spec_ts",
+      "target": "src_types_routeentry"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_types_routescanner"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/hono-scanner.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_hono_scanner_ts",
+      "target": "src_types_routescanner"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "spec.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "spec_ts",
+      "target": "src_types_routescanner"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_hono_scanner_honoscanner"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_scalar_servescalarui"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_linknodemodules"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L499",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_handler"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L73",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_meta"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L942",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_pet"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L963",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_spec"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L166",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_schema"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L964",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_s"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L941",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_app"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L374",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_scanner"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L426",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_entries"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L569",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_cwd"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L465",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_mockhtml"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L513",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_divpos"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L514",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_scriptpos"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L792",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_body"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L875",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_restore"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L1120",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_q"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L1047",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_page_limit"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L943",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "test_index_test_createpet"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_scalar_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_index_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_ts",
+      "target": "src_hono_scanner_ts"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "test/index.test.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "test_index_test_linknodemodules",
+      "target": "test_index_test_cwd"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "pets_schema_createpet"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "pets_schema_listpetsquery"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "pets_schema_pet"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "pets_schema_updatepet"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "pets_index_pets"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "pets_index_app"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L38",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "pets_index_q"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L39",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "pets_index_filtered"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L53",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "pets_index_body"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L54",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "pets_index_pet"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L100",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "pets_index_idx"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_comments_index_ts",
+      "target": "index_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_index_ts",
+      "target": "index_ts"
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "src_index_ts"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "peta_hono_index_app"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "peta_hono_index_pet"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "peta_hono_index_pets"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L33",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "peta_hono_index_all"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L37",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "peta_hono_index_limit"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L38",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "peta_hono_index_offset"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "index.ts",
+      "source_location": "L54",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "index_ts",
+      "target": "peta_hono_index_info"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_comments_index_ts",
+      "target": "pets_index_pets"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_index_ts",
+      "target": "pets_index_pets"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_comments_index_ts",
+      "target": "comments_index_app"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/comments/index.ts",
+      "source_location": "L30",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_comments_index_ts",
+      "target": "comments_index_pet"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_index_ts",
+      "target": "pets_schema_pet"
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_index_ts",
+      "target": "pets_schema_updatepet"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L7",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_index_ts",
+      "target": "id_index_app"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L31",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_index_ts",
+      "target": "id_index_pet"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L33",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_index_ts",
+      "target": "id_index_body"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "[id]/index.ts",
+      "source_location": "L48",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "id_index_ts",
+      "target": "id_index_idx"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/loader.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_loader_ts",
+      "target": "src_loader_topathsegment"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/loader.ts",
+      "source_location": "L20",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_loader_ts",
+      "target": "src_loader_hasindex"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/loader.ts",
+      "source_location": "L36",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_loader_ts",
+      "target": "src_loader_walkdir"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/loader.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_loader_ts",
+      "target": "src_loader_loadroutes"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/loader.ts",
+      "source_location": "L53",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_loader_walkdir",
+      "target": "src_loader_topathsegment"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/loader.ts",
+      "source_location": "L55",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_loader_walkdir",
+      "target": "src_loader_hasindex"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/loader.ts",
+      "source_location": "L134",
+      "weight": 1.0,
+      "confidence_score": 1.0,
+      "source": "src_loader_loadroutes",
+      "target": "src_loader_walkdir"
     },
     {
       "relation": "contains",
@@ -5921,61 +6935,6 @@
       "target": "src_index_ts"
     },
     {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/hono-scanner.ts",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_hono_scanner_ts",
-      "target": "src_route_ts"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/hono-scanner.ts",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_hono_scanner_ts",
-      "target": "src_route_getroutemeta"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/hono-scanner.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_hono_scanner_ts",
-      "target": "src_types_ts"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/hono-scanner.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_hono_scanner_ts",
-      "target": "src_types_routeentry"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/hono-scanner.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_hono_scanner_ts",
-      "target": "src_types_routescanner"
-    },
-    {
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/hono-scanner.ts",
@@ -6005,687 +6964,6 @@
       "confidence_score": 1.0,
       "source": "spec_ts",
       "target": "src_hono_scanner_honoscanner"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_arktyperesult"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_arktypeschema"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L13",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_typedcontext"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_schemaobject"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_infoobject"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L10",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_serverobject"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L15",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_parameterobject"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L24",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_mediatypeobject"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L28",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_requestbodyobject"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L34",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_responseobject"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L39",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_responsesobject"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L41",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_operationobject"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L52",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_pathitemobject"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L63",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_pathsobject"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L65",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_openapiobject"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L76",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_statuscode"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L96",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_responsevalue"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L101",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_routeconfig"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L120",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_routeentry"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/types.ts",
-      "source_location": "L126",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_types_ts",
-      "target": "src_types_routescanner"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_ts",
-      "target": "src_types_ts"
-    },
-    {
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/schemas.ts",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_schemas_ts",
-      "target": "src_types_ts"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_ts",
-      "target": "src_types_arktypeschema"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_ts",
-      "target": "src_types_typedcontext"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "spec.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "spec_ts",
-      "target": "src_types_schemaobject"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/schemas.ts",
-      "source_location": "L1",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_schemas_ts",
-      "target": "src_types_schemaobject"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "spec.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "spec_ts",
-      "target": "src_types_infoobject"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "spec.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "spec_ts",
-      "target": "src_types_parameterobject"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "spec.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "spec_ts",
-      "target": "src_types_responsesobject"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "spec.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "spec_ts",
-      "target": "src_types_operationobject"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "spec.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "spec_ts",
-      "target": "src_types_pathitemobject"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "spec.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "spec_ts",
-      "target": "src_types_pathsobject"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "spec.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "spec_ts",
-      "target": "src_types_openapiobject"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_ts",
-      "target": "src_types_routeconfig"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "spec.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "spec_ts",
-      "target": "src_types_routeentry"
-    },
-    {
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "spec.ts",
-      "source_location": "L2",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "spec_ts",
-      "target": "src_types_routescanner"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L5",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_ts",
-      "target": "src_route_openapi_meta"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L7",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_ts",
-      "target": "src_route_handlerwithmeta"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L18",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_ts",
-      "target": "src_route_validationerrorhandler"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L23",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_ts",
-      "target": "src_route_onvalidationerror"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L27",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_ts",
-      "target": "src_route_setonvalidationerror"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L58",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_ts",
-      "target": "src_route_createvalidator"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L63",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_ts",
-      "target": "src_route_routebuilder"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L209",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_ts",
-      "target": "src_route_route"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L130",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_ts",
-      "target": "src_route_getroutemeta"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L162",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder_buildvalidators",
-      "target": "src_route_createvalidator"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L85",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder",
-      "target": "src_route_routebuilder_summary"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L90",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder",
-      "target": "src_route_routebuilder_description"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L95",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder",
-      "target": "src_route_routebuilder_operationid"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L100",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder",
-      "target": "src_route_routebuilder_tags"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L105",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder",
-      "target": "src_route_routebuilder_deprecated"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L110",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder",
-      "target": "src_route_routebuilder_requestbody"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L115",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder",
-      "target": "src_route_routebuilder_query"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L120",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder",
-      "target": "src_route_routebuilder_params"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L125",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder",
-      "target": "src_route_routebuilder_headers"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L130",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder",
-      "target": "src_route_routebuilder_response"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L138",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder",
-      "target": "src_route_routebuilder_onvalidationerror"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L143",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder",
-      "target": "src_route_routebuilder_handle"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L155",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder",
-      "target": "src_route_routebuilder_buildvalidators"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L168",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder",
-      "target": "src_route_routebuilder_buildrouteconfig"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L178",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder",
-      "target": "src_route_routebuilder_composehandler"
-    },
-    {
-      "relation": "method",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L197",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder",
-      "target": "src_route_routebuilder_attachroutemeta"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L147",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder_handle",
-      "target": "src_route_routebuilder_buildvalidators"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L148",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder_handle",
-      "target": "src_route_routebuilder_buildrouteconfig"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L151",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder_handle",
-      "target": "src_route_routebuilder_composehandler"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/route.ts",
-      "source_location": "L152",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_route_routebuilder_handle",
-      "target": "src_route_routebuilder_attachroutemeta"
     },
     {
       "relation": "contains",
@@ -7325,166 +7603,6 @@
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "README.md",
-      "source_location": "152-154",
-      "weight": 1.0,
-      "source": "peta_hono_package",
-      "target": "types_StatusCode"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/hono-scanner.ts",
-      "source_location": "30",
-      "weight": 1.0,
-      "source": "scanner_honoScanner",
-      "target": "types_RouteConfig"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/types.ts",
-      "source_location": "116",
-      "weight": 1.0,
-      "source": "types_RouteConfig",
-      "target": "types_StatusCode"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/index.ts",
-      "source_location": "12",
-      "weight": 1.0,
-      "source": "index_barrel",
-      "target": "types_RouteConfig"
-    },
-    {
-      "relation": "references",
-      "confidence": "INFERRED",
-      "confidence_score": 0.9,
-      "source_file": "src/types.ts",
-      "source_location": "101-124",
-      "weight": 1.0,
-      "source": "types_RouteConfig",
-      "target": "types_RouteEntry"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/hono-scanner.ts",
-      "source_location": "2",
-      "weight": 1.0,
-      "source": "scanner_honoScanner",
-      "target": "types_RouteEntry"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/index.ts",
-      "source_location": "13",
-      "weight": 1.0,
-      "source": "index_barrel",
-      "target": "types_RouteEntry"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/types.ts",
-      "source_location": "127",
-      "weight": 1.0,
-      "source": "types_RouteScanner",
-      "target": "types_RouteEntry"
-    },
-    {
-      "relation": "implements",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/hono-scanner.ts",
-      "source_location": "4",
-      "weight": 1.0,
-      "source": "scanner_honoScanner",
-      "target": "types_RouteScanner"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/index.ts",
-      "source_location": "14",
-      "weight": 1.0,
-      "source": "index_barrel",
-      "target": "types_RouteScanner"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/index.ts",
-      "source_location": "16",
-      "weight": 1.0,
-      "source": "index_barrel",
-      "target": "types_StatusCode"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/types.ts",
-      "source_location": "67",
-      "weight": 1.0,
-      "source": "types_OpenAPIObject",
-      "target": "types_InfoObject"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/index.ts",
-      "source_location": "9",
-      "weight": 1.0,
-      "source": "index_barrel",
-      "target": "types_InfoObject"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/index.ts",
-      "source_location": "10",
-      "weight": 1.0,
-      "source": "index_barrel",
-      "target": "types_OpenAPIObject"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/schemas.ts",
-      "source_location": "1",
-      "weight": 1.0,
-      "source": "schemas_toOpenAPISchema",
-      "target": "types_SchemaObject"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "src/index.ts",
-      "source_location": "15",
-      "weight": 1.0,
-      "source": "index_barrel",
-      "target": "types_SchemaObject"
-    },
-    {
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
       "source_file": "src/index.ts",
       "source_location": "1",
       "weight": 1.0,
@@ -7577,5 +7695,5 @@
       "source_file": "package.json"
     }
   ],
-  "built_at_commit": "b40b14c294fbf0ec152f28880520539149db22c6"
+  "built_at_commit": "9bc4ccb49b05a97b170a5e26560176b379a29d70"
 }

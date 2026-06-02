@@ -76,6 +76,7 @@ route()
   .filter(name, schema, opts?) // optional: adds a filterable query param (supports operators)
   .sort(fields)                // optional: configures ?sort with ±field enum
   .include(relations)          // optional: configures ?include with related resource enum
+  .fieldsets(resources)        // optional: configures ?fields[type] sparse fieldsets
   .auth(scheme?)               // optional: marks route as requiring auth (default: 'bearerAuth')
   .query(ArkType type)         // validates + documents query params
   .params(ArkType type)        // validates + documents path params
@@ -209,6 +210,18 @@ Declares sideloadable related resources. Adds a `?include` query param with an e
 
 Invalid relation names are rejected with a 400 response. Validated value is available at `c.req.valid("query").include` as a `string[]`.
 
+#### `.fieldsets(resources)`
+
+Declares sparse fieldset resources per the JSON:API spec. Adds `?fields[type]` query params for each resource.
+
+```ts
+.fieldsets(["articles", "people"])
+// → ?fields[articles]=title,body&fields[people]=name
+// → c.req.valid("query")["fields[articles]"] → "title,body"
+```
+
+Each resource generates a `?fields[type]` string parameter in the OpenAPI spec. Values are passed through as strings.
+
 ### `getOpenAPISpec(app, info, scanner?, options?)`
 
 Scans `app.routes` for handlers with OpenAPI metadata and builds the OpenAPI 3.1 document.
@@ -329,7 +342,7 @@ No Hono subclass, no monkey-patching — works with vanilla `new Hono()`.
 
 ```bash
 bun run build    # tsdown → dist/index.mjs + dist/index.d.mts
-bun run test     # 85 tests
+bun run test     # 88 tests
 ```
 
 ## License

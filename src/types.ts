@@ -47,6 +47,10 @@ export type FilterFields<
 	>}`]?: S["infer"];
 };
 
+export type FieldsetParams<R extends string[]> = {
+	[K in R[number] as `fields[${K}]`]?: string;
+};
+
 type HonoContext = import("hono").Context;
 
 export type TypedContext<
@@ -58,6 +62,7 @@ export type TypedContext<
 	F = Record<string, unknown>,
 	Sr = Record<string, unknown>,
 	Ir = Record<string, unknown>,
+	Fs = Record<string, unknown>,
 > = Omit<HonoContext, "req"> & {
 	req: Omit<HonoContext["req"], "valid"> & {
 		valid: {
@@ -66,11 +71,11 @@ export type TypedContext<
 				type: "query",
 			): [Q] extends [ArkTypeSchema]
 				? Pg extends Pagination
-					? Q["infer"] & Pg & F & Sr & Ir
-					: Q["infer"] & F & Sr & Ir
+					? Q["infer"] & Pg & F & Sr & Ir & Fs
+					: Q["infer"] & F & Sr & Ir & Fs
 				: Pg extends Pagination
-					? Pg & F & Sr & Ir
-					: F & Sr & Ir;
+					? Pg & F & Sr & Ir & Fs
+					: F & Sr & Ir & Fs;
 			(type: "param"): [P] extends [ArkTypeSchema] ? P["infer"] : never;
 			(type: "header"): [Hd] extends [ArkTypeSchema] ? Hd["infer"] : never;
 		};
@@ -196,6 +201,7 @@ export interface RouteConfig {
 	filters?: FilterDef[];
 	sort?: string[];
 	include?: string[];
+	fieldsets?: string[];
 	security?: string[];
 	responses: Partial<Record<StatusCode, ResponseValue>>;
 	handler: (...args: unknown[]) => unknown;
