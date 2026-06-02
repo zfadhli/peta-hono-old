@@ -30,6 +30,7 @@
   },
   "scripts": {
     "build": "tsdown",
+    "typecheck": "tsc --noEmit",
     "test": "bun test",
     "lint": "biome check src/ test/ examples/ index.ts",
     "format": "biome check --write src/ test/ examples/ index.ts",

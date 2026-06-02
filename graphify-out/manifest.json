@@ -35,8 +35,8 @@
     "semantic_hash": ""
   },
   "/home/envs4/workspaces/peta-hono/src/index.ts": {
-    "mtime": 1780311377.3982172,
-    "ast_hash": "a6aef1929867705bb16ef9bbcb734507",
+    "mtime": 1780364954.7189312,
+    "ast_hash": "826526a82de2d220dff8cf0036e558eb",
     "semantic_hash": ""
   },
   "/home/envs4/workspaces/peta-hono/src/hono-scanner.ts": {
@@ -45,18 +45,18 @@
     "semantic_hash": ""
   },
   "/home/envs4/workspaces/peta-hono/src/types.ts": {
-    "mtime": 1780314471.34911,
-    "ast_hash": "8e74ad0e1638d5a7c3f1ca57e78a0ea5",
+    "mtime": 1780364900.5309544,
+    "ast_hash": "a33c03f1dd26aa6df8d5a14b4348c64d",
     "semantic_hash": ""
   },
   "/home/envs4/workspaces/peta-hono/src/route.ts": {
-    "mtime": 1780314490.5571032,
-    "ast_hash": "02ef0ecc7e56c0b205d36de45c1d1d12",
+    "mtime": 1780365064.0028899,
+    "ast_hash": "945584fc9838f95e822ba29afd6280c8",
     "semantic_hash": ""
   },
   "/home/envs4/workspaces/peta-hono/src/spec.ts": {
-    "mtime": 1780317892.8038764,
-    "ast_hash": "074adf47f4fd5411dcf7641f206855fb",
+    "mtime": 1780365058.750892,
+    "ast_hash": "1b351081ac36f50cebc35cb7f1b7f3e1",
     "semantic_hash": ""
   },
   "/home/envs4/workspaces/peta-hono/test/types-test.ts": {
@@ -65,8 +65,8 @@
     "semantic_hash": ""
   },
   "/home/envs4/workspaces/peta-hono/test/index.test.ts": {
-    "mtime": 1780341359.8994286,
-    "ast_hash": "e4c39f0dc106e896fc16dfb37ba257b4",
+    "mtime": 1780365058.802892,
+    "ast_hash": "9e6bc30e721719b52f2a2039ae4cdf4e",
     "semantic_hash": ""
   },
   "/home/envs4/workspaces/peta-hono/examples/basic.ts": {
@@ -105,8 +105,8 @@
     "semantic_hash": ""
   },
   "/home/envs4/workspaces/peta-hono/README.md": {
-    "mtime": 1780341411.4234102,
-    "ast_hash": "4dd0db09319c95dfec2abca6bfd1d669",
+    "mtime": 1780365104.302875,
+    "ast_hash": "ab18bfe97f3e92e7dfcc0013e5d547bb",
     "semantic_hash": ""
   },
   "/home/envs4/workspaces/peta-hono/.opencode/package.json": {
@@ -130,7 +130,7 @@
     "semantic_hash": ""
   },
   "/home/envs4/workspaces/peta-hono/.github/workflows/publish.yml": {
-    "mtime": 1780359652.040846,
+    "mtime": 1780365137.854863,
     "ast_hash": "396576589b5edfe03e9e1a4e21a5cc9f",
     "semantic_hash": ""
   },
@@ -140,12 +140,12 @@
     "semantic_hash": ""
   },
   "/home/envs4/workspaces/peta-hono/.github/workflows/ci.yml": {
-    "mtime": 1780359652.040846,
+    "mtime": 1780365137.850863,
     "ast_hash": "594f9fabfdb2435e4a02e054dfb23cd6",
     "semantic_hash": ""
   },
   "/home/envs4/workspaces/peta-hono/.github/workflows/release.yml": {
-    "mtime": 1780359652.040846,
+    "mtime": 1780365137.854863,
     "ast_hash": "1b3039426d1daa2eba2ac7c6e4d0c12f",
     "semantic_hash": ""
   }
