@@ -40,3 +40,50 @@ type _ScanResultType = Expect<AssertEqual<typeof _scanResult, RouteEntry[]>>;
 
 // 5. RouteScanner is structurally typed
 const _customScanner: RouteScanner = { scan: () => [] };
+
+import { type } from "arktype";
+
+// 6. .filter() types c.req.valid("query") without casts
+const _qf = route()
+	.filter("status", type("'active'|'inactive'"))
+	.response(200, { description: "OK" })
+	.handle((c) => {
+		const q: { status?: "active" | "inactive" } = c.req.valid("query");
+		return c.json(q);
+	});
+
+// 7. .filter() with operators types __-suffixed fields
+const _qo = route()
+	.filter("price", type("number"), { operators: ["gte", "lte"] })
+	.response(200, { description: "OK" })
+	.handle((c) => {
+		const q: { price__gte?: number; price__lte?: number } =
+			c.req.valid("query");
+		return c.json(q);
+	});
+
+// 8. .sort() types c.req.valid("query").sort
+const _qs = route()
+	.sort(["name"])
+	.response(200, { description: "OK" })
+	.handle((c) => {
+		const q: { sort?: string[] } = c.req.valid("query");
+		return c.json(q);
+	});
+
+// 9. .filter() + .sort() + .paginated() merges all query types
+const _qc = route()
+	.filter("status", type("'active'|'inactive'"))
+	.sort(["name"])
+	.paginated()
+	.response(200, { description: "OK" })
+	.handle((c) => {
+		const q: {
+			status?: "active" | "inactive";
+			sort?: string[];
+			page: number;
+			limit: number;
+			offset: number;
+		} = c.req.valid("query");
+		return c.json(q);
+	});

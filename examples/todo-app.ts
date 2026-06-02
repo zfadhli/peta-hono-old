@@ -61,12 +61,7 @@ app.get(
 		.paginated()
 		.response(200, type({ items: Todo }))
 		.handle((c) => {
-			const q = c.req.valid("query") as {
-				completed?: boolean;
-				page: number;
-				limit: number;
-				offset: number;
-			};
+			const q = c.req.valid("query");
 			let filtered = [...todos];
 			if (q.completed === true) filtered = filtered.filter((t) => t.completed);
 			if (q.completed === false)

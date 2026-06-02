@@ -37,12 +37,7 @@ app.get(
 			},
 		})
 		.handle((c) => {
-			const q = c.req.valid("query") as {
-				species?: "cat" | "dog" | "bird";
-				page: number;
-				limit: number;
-				offset: number;
-			};
+			const q = c.req.valid("query");
 			let filtered = [...pets];
 			if (q.species) filtered = filtered.filter((p) => p.species === q.species);
 			return c.json(filtered.slice(q.offset, q.offset + q.limit));

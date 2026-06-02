@@ -34,6 +34,19 @@ export interface FilterDef {
 	operators: FilterOperator[];
 }
 
+export type FilterFields<
+	N extends string,
+	S extends ArkTypeSchema,
+	O extends FilterOperator[],
+> = ("eq" extends O[number]
+	? { [K in N]?: S["infer"] }
+	: Record<string, unknown>) & {
+	[K in `${N}__${Extract<
+		O[number],
+		Exclude<FilterOperator, "eq">
+	>}`]?: S["infer"];
+};
+
 type HonoContext = import("hono").Context;
 
 export type TypedContext<
@@ -42,6 +55,8 @@ export type TypedContext<
 	P,
 	Hd,
 	Pg extends Pagination | undefined = undefined,
+	F = Record<string, unknown>,
+	Sr = Record<string, unknown>,
 > = Omit<HonoContext, "req"> & {
 	req: Omit<HonoContext["req"], "valid"> & {
 		valid: {
@@ -50,11 +65,11 @@ export type TypedContext<
 				type: "query",
 			): [Q] extends [ArkTypeSchema]
 				? Pg extends Pagination
-					? Q["infer"] & Pg
-					: Q["infer"]
+					? Q["infer"] & Pg & F & Sr
+					: Q["infer"] & F & Sr
 				: Pg extends Pagination
-					? Pg
-					: never;
+					? Pg & F & Sr
+					: F & Sr;
 			(type: "param"): [P] extends [ArkTypeSchema] ? P["infer"] : never;
 			(type: "header"): [Hd] extends [ArkTypeSchema] ? Hd["infer"] : never;
 		};
